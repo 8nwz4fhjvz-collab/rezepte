@@ -1,0 +1,242 @@
+'use strict';
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9%.,]+/g,' ').trim();
+const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}};
+let speicherOk=true;
+const merk=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){if(speicherOk){speicherOk=false;toast('Speichern auf diesem Gerät ist gerade nicht möglich.')}}};
+const IC={
+ such:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
+ buch:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.500 2H19v20H7.500A2.500 2.500 0 0 1 5 19.500zM5 19.500A2.500 2.500 0 0 1 7.500 17H19"/></svg>',
+ filter:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v8m0 4v6M12 3v3m0 4v11M19 3v11m0 4v3M2.500 15h5M9.500 6.500h5M16.500 18h5"/></svg>',
+ herz:v=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(v?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500S3.500 15.500 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700C20.500 15.500 12 20.500 12 20.500z"/></svg>',
+ zur:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>'};
+const KATS=['Frühstück','Hauptgerichte','Herzhafte Snacks','Desserts','Kuchen & Gebäck'];
+const FAMILIE='Familie';
+const ZUT=['Magerquark','Skyr','Hähnchen','Hack','Haferflocken','Ei','Whey','Hüttenkäse','Streukäse','Himbeeren','Tortilla','Kartoffeln'];
+const TAGS=['Familie','Thermomix','Backofen','Pfanne','Ohne Backen','Meal Prep','Overnight Oats'];
+const LEER={q:'',kat:'',kcal:0,ew:0,tags:[],zut:[],sort:'kat'};
+let D={rezepte:[]}, DB=[], F={...LEER}, nurFav=false, favs=new Set(lies('rz.favs',[])), S=lies('rz.rezepte',{}), scrollY0=0, ladezeit=0;
+
+/* ---------- Zahlen ---------- */
+const de=(v,n)=>v.toLocaleString('de-DE',{maximumFractionDigits:n,useGrouping:v>=1000});
+const mittel=v=>Array.isArray(v)?(v[0]+v[1])/2:v;
+const zahl=s=>{const v=parseFloat(String(s).trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(v)?v:NaN};
+function mengeTxt(v,e){ if(e==='g'||e==='ml') return de(v,v>=100?0:v>=10?(Math.abs(v-Math.round(v))<.05?0:1):1); return de(v,v>=10?1:2)}
+const eingTxt=(v,e)=>mengeTxt(v,e).replace(/\.(?=\d{3})/g,'');
+const PL={Zehe:'Zehen',Scheibe:'Scheiben',Dose:'Dosen','kleine Dose':'kleine Dosen',Packung:'Packungen',Scoop:'Scoops',Kugel:'Kugeln','kleine Tasse':'kleine Tassen',Tasse:'Tassen','gehäufter EL':'gehäufte EL',Cup:'Cups'};
+const SG=Object.fromEntries(Object.entries(PL).map(([a,b])=>[b,a]));
+const einh=(e,v)=>!e?'':v>1.0001?(PL[e]||e):(SG[e]||e);
+// {100} = Gesamtmenge mitrechnen, {p:25} = Menge je Stück/Portion mitrechnen
+const marken=(t,f,pf)=>esc(t).replace(/\{(p:)?([\d.]+)\}/g,(_,p,n)=>{const b=+n,v=b*(p?pf:f);return v===b?de(b,2):mengeTxt(v,b>=5?'g':'')});
+const kc=v=>Array.isArray(v)?de(v[0],0)+'–'+de(v[1],0):de(v,0);
+const gr=v=>Array.isArray(v)?gr(v[0])+'–'+gr(v[1]):de(v,v>=100?0:1);
+const mal=(v,f)=>v==null?v:Array.isArray(v)?v.map(x=>x*f):v*f;
+const plus=(v,x)=>v==null?v:Array.isArray(v)?v.map(y=>y+x):v+x;
+const NK=['kcal','eiweiss','kh','fett'];
+
+/* ---------- Rezept-Zustand (je Rezept auf dem Gerät gespeichert) ---------- */
+const R=id=>D.rezepte.find(r=>r.id===id);
+const Z=r=>({f:1,n:r.portionen.anzahl,v:0,extra:[],...(S[r.id]||{})});
+function setZ(r,z){ if(z.f===1&&z.n===r.portionen.anzahl&&!z.v&&!z.extra.length) delete S[r.id]; else S[r.id]=z; merk('rz.rezepte',S)}
+function basis(r,v=0){ const n0=r.portionen.anzahl, x=r.varianten?.[v]; let p=r.naehrwerte?.portion,g=r.naehrwerte?.gesamt;
+  if(x){p=x.naehrwerte;g=x.gesamt||null} if(!p) return null;
+  const ges={}; for(const k in p) ges[k]=g?.[k]??mal(p[k],n0); return {portion:p,gesamt:ges}}
+function zutaten(r,v=0){ const x=r.varianten?.[v]; let l=r.zutaten; if(x?.ohne) l=l.filter(z=>!x.ohne.includes(z.name)); if(x?.dazu) l=[...l,...x.dazu.map(z=>({...z,gruppe:'Belag & Extras: '+x.titel}))]; if(x?.dazu&&r.id==='high-protein-gurkensalat') l=l.map(z=>({...z,gruppe:undefined})); return l}
+
+/* ---------- Nährwert-Datenbank für eigene Zutaten ---------- */
+const dbFind=n=>{const q=norm(n); return DB.find(d=>d.k.includes(q))};
+function dbSuche(n){const q=norm(n); if(q.length<2) return []; const w=q.split(' ');
+  return DB.map(d=>({d,p:d.k.some(k=>k===q)?0:d.k.some(k=>k.startsWith(q))?1:d.k.some(k=>w.every(x=>k.includes(x)))?2:d.k.some(k=>k.length>3&&(' '+q+' ').includes(' '+k+' '))?3:9})).filter(x=>x.p<9).sort((a,b)=>a.p-b.p||a.d.name.length-b.d.name.length).slice(0,5).map(x=>x.d)}
+function gramm(d,m,e){ const x={g:1,ml:d.dichte,'Stück':d.gStueck,EL:d.gEL,TL:d.gTL}[e]; return x?m*x:null }
+function extraNW(x,f=1){ const d=DB.find(d=>d.name===x.db)||dbFind(x.name); if(!d) return {grund:'Nährwerte unbekannt'};
+  const g=gramm(d,x.menge*f,x.einheit); if(g==null) return {grund:x.einheit==='Stück'?'Stückgewicht unbekannt – bitte in g angeben':'für „'+x.einheit+'“ nicht umrechenbar – bitte in g angeben',d};
+  const o={d,g}; NK.forEach(k=>o[k]=d[k]*g/100); return o }
+
+/* ---------- Suche & Filter ---------- */
+function wortTreffer(text,w){ if(w==='ei'||w==='eier') return /\bei(er|gelb|klar)?\b/.test(text); return w.length<=3?(' '+text).includes(' '+w):text.includes(w) }
+const zutNamen=r=>{const v=r.varianten||[{}]; const l=[...r.zutaten,...v.flatMap(x=>x.dazu||[])]; const e=(S[r.id]?.extra||[]); return [...new Set([...l,...e].map(z=>z.name))]};
+function treffer(r,q){ const w=norm(q).split(' ').filter(Boolean); if(!w.length) return {ok:true,z:[]};
+  const zn=zutNamen(r).map(n=>[n,norm(n)]), kopf=norm(r.titel+' '+r.kategorie+' '+r.tags.join(' '));
+  const ok=w.every(x=>wortTreffer(kopf,x)||zn.some(([,n])=>wortTreffer(n,x)));
+  return {ok,z:ok?zn.filter(([,n])=>w.some(x=>wortTreffer(n,x))).map(x=>x[0]).slice(0,2):[]} }
+const nwL=r=>basis(r)?.portion;
+function gefiltert(){ let l=D.rezepte.map(r=>({r,t:treffer(r,F.q)})).filter(({r,t})=>t.ok
+   &&(!nurFav||favs.has(r.id))&&(!F.kat||r.kategorie===F.kat)&&F.tags.every(t=>r.tags.includes(t))
+   &&F.zut.every(z=>zutNamen(r).some(n=>wortTreffer(norm(n),norm(z))))
+   &&(!F.kcal||(nwL(r)&&mittel(nwL(r).kcal)<=F.kcal))&&(!F.ew||(nwL(r)&&mittel(nwL(r).eiweiss)>=F.ew)));
+  const k=(a,b)=>a.r.titel.localeCompare(b.r.titel,'de'), v=(x,n)=>nwL(x.r)?mittel(nwL(x.r)[n]):null;
+  const s={kcal:(a,b)=>(v(a,'kcal')??1e9)-(v(b,'kcal')??1e9),ew:(a,b)=>(v(b,'eiweiss')??-1)-(v(a,'eiweiss')??-1),neu:(a,b)=>b.r.hinzugefuegt.localeCompare(a.r.hinzugefuegt)||k(a,b)}[F.sort]||k;
+  return l.sort(s) }
+const anzFilter=()=>(F.kat?1:0)+(F.kcal?1:0)+(F.ew?1:0)+F.tags.length+F.zut.length;
+
+function karte({r,t}){ const n=nwL(r), ez=r.portionen.einheit, z=S[r.id];
+  const tags=[...t.z.map(x=>'<span class="tag hit">'+esc(x)+'</span>'),...(z?.extra?.length?['<span class="tag hit">+ eigene Zutaten</span>']:[]),...(F.kat?[]:['<span class="tag">'+esc(r.kategorie)+'</span>']),...r.tags.map(x=>'<span class="tag">'+esc(x==='Thermomix'?'TM6':x)+'</span>')].slice(0,t.z.length?4:3);
+  return `<a class="karte" href="#/r/${r.id}">
+  ${r.foto?`<img src="fotos/klein/${r.foto}" alt="" loading="lazy" width="94" height="94">`:''}
+  <div class="t"><b class="n" lang="de">${esc(r.titel)}</b>
+  <div class="w">${n?`<span>${kc(n.kcal)} kcal <small>/ ${esc(ez)}</small></span><span class="e">${gr(n.eiweiss)} g Eiweiß</span>`:'<small>Nährwerte nicht angegeben</small>'}</div>
+  <div class="tags">${tags.join('')}</div></div>${favs.has(r.id)?'<span class="h" aria-label="Favorit">'+IC.herz(1).replace(/24"/g,'18"')+'</span>':''}</a>` }
+
+function listeZeichnen(){ const el=$('#liste');
+  el.innerHTML=`<div class="kopf"><h1>${nurFav?'Favoriten':'Mein Rezeptbuch'}</h1><span class="zahl">${nurFav?favs.size+(favs.size===1?' Rezept':' Rezepte'):D.rezepte.length+' Rezepte'}</span></div>
+  <div class="suche"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen">${IC.such}<button id="qx" aria-label="Suche löschen"><i>✕</i></button></div>
+  <div class="chips" id="chips"></div><div class="zeile" id="zeile"></div><div id="treffer"></div>`;
+  const q=$('#q'); q.value=F.q; q.oninput=()=>{F.q=q.value;ergebnis()}; q.onkeydown=e=>{if(e.key==='Enter')q.blur()};
+  $('#qx').onclick=()=>{F.q=q.value='';ergebnis();q.focus()};
+  ergebnis(); tabs() }
+function ergebnis(vonChip){
+  const c=[['','Alle',!F.kat&&!anzFilter()],...KATS.map(k=>['k:'+k,k,F.kat===k]),['t:'+FAMILIE,FAMILIE,F.tags.includes(FAMILIE)],['c:200','≤ 200 kcal',F.kcal===200],['c:300','≤ 300 kcal',F.kcal===300],['c:400','≤ 400 kcal',F.kcal===400],['e:30','≥ 30 g Eiweiß',F.ew===30]];
+  const box=$('#chips'), sx=box.scrollLeft;
+  box.innerHTML=c.map(([v,t,a])=>`<button class="chip ${a?'an':''}" data-v="${esc(v)}" aria-pressed="${!!a}">${esc(t)}</button>`).join(''); box.scrollLeft=sx; if(!vonChip){const an=$('.chip.an',box); if(an&&(an.offsetLeft<sx||an.offsetLeft+an.offsetWidth>sx+box.clientWidth)) box.scrollLeft=an.offsetLeft-16}
+  box.onclick=e=>{const v=e.target.closest('button')?.dataset.v; if(v==null)return; const [a,b]=[v[0],v.slice(2)];
+    if(!v){const s=F.sort,q=F.q;F={...LEER,tags:[],zut:[],sort:s,q}} else if(a==='k')F.kat=F.kat===b?'':b; else if(a==='c')F.kcal=F.kcal===+b?0:+b; else if(a==='e')F.ew=F.ew===+b?0:+b; else tog(F.tags,b); ergebnis(true);tabs()};
+  $('.suche').classList.toggle('an',!!F.q); $('#qx').hidden=!F.q;
+  const l=gefiltert(), akt=!!F.q||anzFilter();
+  $('#zeile').innerHTML=`<span>${l.length===1?'1 passendes Rezept':l.length+(akt?' passende Rezepte':' Rezepte')}</span><button id="so">Sortiert: ${({kat:akt||nurFav?'A–Z':'Kategorie',kcal:'wenig kcal',ew:'viel Eiweiß',neu:'Neueste'})[F.sort]}</button>`;
+  $('#so').onclick=filterSheet;
+  const t=$('#treffer');
+  if(!l.length){ t.innerHTML=nurFav&&!favs.size?'<div class="leer"><b>Noch keine Favoriten</b>Tippe in einem Rezept auf das Herz, dann findest du es hier.</div>':'<div class="leer"><b>Kein passendes Rezept</b>Ändere die Suche oder setze die Filter zurück.<br><button class="chip" id="alle" style="margin-top:14px">Alles zurücksetzen</button></div>';
+    const a=$('#alle'); if(a)a.onclick=()=>{F={...LEER,tags:[],zut:[]};listeZeichnen()}; return }
+  if(F.sort==='kat'&&!akt&&!nurFav) t.innerHTML=[...KATS,...new Set(l.map(x=>x.r.kategorie).filter(k=>!KATS.includes(k)))].map(k=>{const x=l.filter(y=>y.r.kategorie===k); return x.length?`<h2 class="kat">${esc(k)}<span>${x.length}</span></h2><div class="karten">${x.map(karte).join('')}</div>`:''}).join('');
+  else t.innerHTML='<div class="karten">'+l.map(karte).join('')+'</div>' }
+const tog=(a,v)=>{const i=a.indexOf(v); i<0?a.push(v):a.splice(i,1)};
+function tabs(){ const n=anzFilter(); $('#tabs').innerHTML=`<button class="${nurFav?'':'an'}" data-t="r">${IC.buch}Rezepte</button><button data-t="f">${IC.filter}Filter${n?'<em>'+n+'</em>':''}</button><button class="${nurFav?'an':''}" data-t="v">${IC.herz(0)}Favoriten</button>`;
+  $('#tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t; if(t==='f')filterSheet(); else if(t){nurFav=t==='v';listeZeichnen();scrollTo(0,0)}} }
+
+/* ---------- Sheets ---------- */
+let zuletzt=null;
+function sheet(html,oben){ zuletzt=document.activeElement; const s=$('#sheet'); s.className=oben?'oben':''; s.innerHTML='<div class="sh" role="dialog" aria-modal="true">'+html+'</div>'; s.hidden=false; document.body.style.overflow='hidden'; s.onclick=e=>{if(e.target===s)zu()}; $$('[data-zu]',s).forEach(b=>b.onclick=zu)}
+function zu(){ $('#sheet').hidden=true; document.body.style.overflow=''; zuletzt?.isConnected&&zuletzt.focus?.({preventScroll:true}) }
+addEventListener('keydown',e=>{if(e.key==='Escape')zu()});
+function filterSheet(){
+  const ch=(g,v,t,a)=>`<button class="chip ${a?'an':''}" data-g="${g}" data-v="${esc(v)}" aria-pressed="${!!a}">${esc(t)}</button>`;
+  const mal=()=>{ const kc=[200,300,400,600],ew=[20,30,40,50];
+   const st=$('.sh')?.scrollTop||0;
+   const h=`<div class="shk"><h2>Filter</h2><button id="fr">Zurücksetzen</button></div>
+   <h3>Kategorie</h3><div class="umbruch">${KATS.map(k=>ch('kat',k,k,F.kat===k)).join('')}</div>
+   <h3>Kalorien pro Portion bzw. Stück</h3><div class="umbruch">${kc.map(k=>ch('kcal',k,'bis '+k,F.kcal===k)).join('')}</div>
+   <div class="eing">oder bis <input class="feld" id="fk" inputmode="numeric" aria-label="Kalorien höchstens" value="${F.kcal&&!kc.includes(F.kcal)?F.kcal:''}"> kcal</div>
+   <h3>Eiweiß pro Portion bzw. Stück</h3><div class="umbruch">${ew.map(k=>ch('ew',k,'ab '+k+' g',F.ew===k)).join('')}</div>
+   <div class="eing">oder ab <input class="feld" id="fe" inputmode="numeric" aria-label="Eiweiß mindestens" value="${F.ew&&!ew.includes(F.ew)?F.ew:''}"> g</div>
+   <h3>Enthält Zutat</h3><div class="umbruch">${ZUT.map(k=>ch('zut',k,k==='Ei'?'Eier':k,F.zut.includes(k))).join('')}</div>
+   <h3>Art & Zubereitung</h3><div class="umbruch">${TAGS.map(k=>ch('tags',k,k==='Thermomix'?'Thermomix TM6':k,F.tags.includes(k))).join('')}</div>
+   <h3>Sortieren</h3><div class="umbruch">${[['kat','Kategorie / A–Z'],['kcal','Wenig kcal'],['ew','Viel Eiweiß'],['neu','Neueste']].map(([v,t])=>ch('sort',v,t,F.sort===v)).join('')}</div>
+   <button class="gross" id="fok"></button>`;
+   if($('#sheet').hidden) sheet(h); else $('.sh').innerHTML=h; $('.sh').scrollTop=st;
+   const nr=()=>{const n=gefiltert().length;$('#fok').textContent=n===1?'1 Rezept anzeigen':n+' Rezepte anzeigen'}; nr();
+   $('#fok').onclick=()=>{zu();scrollTo(0,0)}; $('#fr').onclick=()=>{F={...LEER,tags:[],zut:[],q:F.q};neu()};
+   $('#fk').oninput=e=>{F.kcal=Math.max(0,zahl(e.target.value)||0);$$('[data-g=kcal]').forEach(b=>b.classList.toggle('an',+b.dataset.v===F.kcal));nr();ergebnis();tabs()};
+   $('#fe').oninput=e=>{F.ew=Math.max(0,zahl(e.target.value)||0);$$('[data-g=ew]').forEach(b=>b.classList.toggle('an',+b.dataset.v===F.ew));nr();ergebnis();tabs()};
+   $('.sh').onclick=e=>{const b=e.target.closest('[data-g]'); if(!b)return; const {g,v}=b.dataset;
+     if(g==='kat')F.kat=F.kat===v?'':v; else if(g==='kcal'||g==='ew')F[g]=F[g]===+v?0:+v; else if(g==='sort')F.sort=v; else tog(F[g],v); neu()} };
+  const neu=()=>{mal();ergebnis();tabs()}; mal() }
+
+/* ---------- Detail ---------- */
+let akt=null; // {r, zeile} aktives Rezept, zuletzt geänderte Zutat
+function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
+  akt={r,i:null,seg:0}; let z=Z(r); const el=$('#detail'); $('#liste').hidden=$('#tabs').hidden=true; el.hidden=false;
+  const info=r.info.filter(x=>!/^(ca\. )?\d+ (Portion|Portionen|Burger|Stück|Rollen|Bites|Bagels|Brezeln|Mini-Pizzen|Burritos|Quesadillas|Bowl)$/.test(x)&&!/^Thermomix/.test(x));
+  el.innerHTML=`<div class="hero">${r.foto?`<img src="fotos/${r.foto}" alt="${esc(r.titel)}">`:''}</div>
+  <button class="rund zur" aria-label="Zurück">${IC.zur}</button><button class="rund fav"></button>
+  <div class="blatt"><h1 lang="de">${esc(r.titel)}</h1><p class="meta">${info.map(esc).join(' · ')}</p>
+  <div class="tags">${[r.kategorie,...r.tags].map(t=>'<span class="tag">'+esc(t==='Thermomix'?'Thermomix TM6':t)+'</span>').join('')}</div>
+  ${r.varianten?`<h2 class="ab" style="margin-top:18px">Variante</h2><div class="umbruch" id="var">${r.varianten.map((v,i)=>'<button class="chip" data-i="'+i+'">'+esc(v.titel)+'</button>').join('')}</div><p class="fuss" id="vt"></p>`:''}
+  <div class="naehr" id="naehr" aria-live="polite"></div>
+  <div class="box"><div class="port"><b>${esc(r.portionen.mehrzahl)}</b><div class="step"><button id="pm" aria-label="Weniger">−</button><input id="pn" inputmode="decimal" aria-label="Anzahl ${esc(r.portionen.mehrzahl)}"><button id="pp" aria-label="Mehr">+</button></div></div><div id="ph"></div></div>
+  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button></div>
+  <div class="box" id="werte"></div>
+  <h2 class="ab">Zubereitung</h2><div id="zb"></div>
+  ${r.tipps?.length?'<h2 class="ab">Tipps</h2><div class="box"><ul class="tipps">'+r.tipps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':''}
+  ${r.hinweis?'<h2 class="ab">Zu den Nährwerten</h2><p class="fuss" style="font-size:14px">'+esc(r.hinweis)+'</p>':''}
+  <p class="fuss">${r.quelle?'Quelle: '+esc(r.quelle)+'. ':''}Nährwerte sind Schätzwerte.</p></div>`;
+  $('.zur').onclick=()=>{ if(history.state?.ausListe) history.back(); else location.hash='#/' };
+  const h=$('.fav'); const hz=()=>{const a=favs.has(id);h.innerHTML=IC.herz(a);h.classList.toggle('an',a);h.setAttribute('aria-label',a?'Aus Favoriten entfernen':'Zu Favoriten');h.setAttribute('aria-pressed',a)}; hz();
+  h.onclick=()=>{favs.has(id)?favs.delete(id):favs.add(id);merk('rz.favs',[...favs]);hz();toast(favs.has(id)?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt')};
+  const port=n=>{z=Z(r); if(!(n>0)||n>999)return; z.f*=n/z.n; z.n=n; glatt(r,z); akt.i=null; setZ(r,z); auffrischen()};
+  $('#pm').onclick=()=>{const n=Z(r).n; port(n>1?Math.ceil(n)-1:n)}; $('#pp').onclick=()=>port(Math.floor(Z(r).n)+1);
+  const pn=$('#pn'); pn.onfocus=()=>pn.select(); pn.oninput=()=>port(zahl(pn.value)); pn.onblur=()=>auffrischen(); pn.onkeydown=e=>{if(e.key==='Enter')pn.blur()};
+  if(r.varianten) $('#var').onclick=e=>{const b=e.target.closest('button'); if(!b)return; z=Z(r); z.v=+b.dataset.i; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen()};
+  $('#neu').onclick=()=>zutatSheet(r);
+  zutatenZeichnen(); auffrischen(); scrollTo(0,0) }
+// Rundungsreste wegräumen, damit "zurück auf Original" wirklich exakt 1 ergibt
+function glatt(r,z){ if(Math.abs(z.f-1)<1e-9) z.f=1; if(Math.abs(z.n-r.portionen.anzahl)<1e-9) z.n=r.portionen.anzahl }
+function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
+  zutaten(r,z.v).forEach((x,i)=>{ if(x.gruppe!==g){g=x.gruppe; if(g)h+='<h3 class="gr">'+esc(g)+'</h3>'; else if(i)h+='<h3 class="gr">Außerdem</h3>'}
+    const editierbar=x.menge&&!x.fix&&!x.mengeBis;
+    h+=`<div class="z" data-i="${i}"><div class="n">${esc(x.name)}<small></small></div>${editierbar?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(x.name)}"><span></span></label>`:'<div class="f"></div>'}</div>` });
+  if(z.extra.length) h+='<h3 class="gr">Selbst hinzugefügt</h3>'+z.extra.map(x=>`<div class="z eig" data-x="${esc(x.id)}"><div class="n">${esc(x.name)}<small></small></div><label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(x.name)}"><span>${esc(x.einheit)}</span></label><button class="weg" aria-label="${esc(x.name)} entfernen">✕</button></div>`).join('');
+  const l=$('#zl'); l.innerHTML=h;
+  $$('input',l).forEach(inp=>{ const row=inp.closest('.z');
+    inp.onfocus=()=>inp.select(); inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+    inp.oninput=()=>{ const v=zahl(inp.value); if(!(v>0)||v>1e5) return; const z=Z(r);
+      if(row.dataset.x){ const x=z.extra.find(x=>x.id===row.dataset.x); x.menge=v/z.f }   // eigene Zutat: nur sie selbst
+      else { const x=zutaten(r,z.v)[+row.dataset.i]; z.f=v/x.menge; glatt(r,z); akt.i=+row.dataset.i } // Rezept-Zutat: alles proportional
+      setZ(r,z); auffrischen(inp) };
+    inp.onblur=()=>auffrischen() });
+  $$('.weg',l).forEach(b=>b.onclick=()=>{ const z=Z(r), id=b.closest('.z').dataset.x, x=z.extra.find(x=>x.id===id); z.extra=z.extra.filter(x=>x.id!==id); setZ(r,z); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ entfernt') }) }
+function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.f*n0/z.n, neu=z.f!==1||z.n!==n0;
+  if(document.activeElement!==$('#pn')) $('#pn').value=de(z.n,2);
+  zutaten(r,z.v).forEach((x,i)=>{ const row=$('.z[data-i="'+i+'"]'), f=x.fix?1:z.f; row.classList.toggle('akt',akt.i===i&&z.f!==1);
+    const s=$('small',row), extra=[x.zusatz?marken(x.zusatz,z.f,pf):'',x.optional?'optional':''].filter(Boolean).join(', '); s.innerHTML=extra; s.hidden=!extra;
+    if(x.menge){ const v=x.menge*f; const inp=$('input',row);
+      if(inp){ if(inp!==fokus) inp.value=eingTxt(v,x.einheit); $('.m span',row).textContent=einh(x.einheit,v); inp.style.width=Math.max(34,Math.min(92,inp.value.length*10.5+8))+'px' }
+      else $('.f',row).textContent=(x.ca?'ca. ':'')+mengeTxt(v,x.einheit)+(x.mengeBis?'–'+mengeTxt(x.mengeBis*f,x.einheit):'')+' '+einh(x.einheit,x.mengeBis?x.mengeBis*f:v) } });
+  let ohne=0,mit=0; const add={kcal:0,eiweiss:0,kh:0,fett:0};
+  z.extra.forEach(x=>{ const row=$('.z[data-x="'+CSS.escape(x.id)+'"]'), v=extraNW(x,z.f), s=$('small',row), inp=$('input',row);
+    if(inp!==fokus) inp.value=eingTxt(x.menge*z.f,x.einheit); inp.style.width=Math.max(34,Math.min(92,inp.value.length*10.5+8))+'px';
+    if(v.grund){ohne++; s.className='un'; s.textContent='⚠ '+v.grund+' · nicht mitgezählt'} else {mit++; NK.forEach(k=>add[k]+=v[k]); s.className='ok'; s.textContent='+ '+kc(v.kcal)+' kcal · '+gr(v.eiweiss)+' g Eiweiß'} });
+  // Nährwerte
+  const b=basis(r,z.v), P={},G={}; let hatNW=!!b;
+  if(b){ for(const k in b.portion){ P[k]=mal(b.portion[k],pf); G[k]=mal(b.gesamt[k],z.f) } NK.forEach(k=>{P[k]=plus(P[k],add[k]/z.n);G[k]=plus(G[k],add[k])}) }
+  const ein=r.portionen.einheit;
+  $('#naehr').innerHTML=hatNW?[['kcal','kcal',kc(P.kcal)],['eiweiss','Eiweiß',gr(P.eiweiss)+' g'],['kh','Kohlenh.',gr(P.kh)+' g'],['fett','Fett',gr(P.fett)+' g']].map(([k,t,v])=>`<div class="${k==='eiweiss'?'p':''}"><b${v.length>7?' style="font-size:14px"':''}>${v}</b><span>${t}</span></div>`).join(''):'<div style="grid-column:1/-1">Nährwerte nicht angegeben</div>';
+  const w=r.weiterePortion, zl=(t,f,o,c)=>`<tr class="${c||''}"><td>${t}</td>${NK.map(k=>'<td>'+(k==='kcal'?kc:gr)(mal(o[k],f))+(k==='kcal'?'':' g')+'</td>').join('')}</tr>`;
+  $('#werte').innerHTML=`<div class="zk"><h2>Nährwerte</h2></div>`+(hatNW?`<table class="werte"><tr><th></th><th>kcal</th><th>Eiweiß</th><th>KH</th><th>Fett</th></tr>${zl('Pro '+esc(ein),1,P)}${w?zl('Pro '+esc(w.name),w.faktor,P):''}${zl('Gesamt',1,G)}</table>
+   ${P.gesFett!=null?`<p class="fuss">Pro ${esc(ein)}: ${gr(P.gesFett)} g gesättigte Fettsäuren${P.ballast!=null?', '+gr(P.ballast)+' g Ballaststoffe':''}${mit?' (ohne eigene Zutaten)':''}</p>`:''}`:'<p class="fuss">Für dieses Rezept sind keine Nährwerte angegeben.</p>')
+   +(mit?`<p class="fuss">${mit===1?'1 eigene Zutat ist':mit+' eigene Zutaten sind'} mit Richtwerten eingerechnet.</p>`:'')+(ohne?`<div class="warn">⚠ ${ohne===1?'1 eigene Zutat ist':ohne+' eigene Zutaten sind'} nicht mitgezählt. Die echten Werte liegen höher.</div>`:'');
+  // Hinweis bei geänderter Portionsgröße
+  const soll=z.f*n0; $('#ph').innerHTML=Math.abs(soll-z.n)>.02*z.n?`<div class="hinw"><span>Die Menge reicht für ca. ${de(soll,1)} normale ${esc(soll>1?r.portionen.mehrzahl:ein)}.</span><button>So aufteilen</button></div>`:'';
+  const pb=$('#ph button'); if(pb)pb.onclick=()=>{const z=Z(r);z.n=Math.round(soll*10)/10||soll;setZ(r,z);auffrischen()};
+  $('#zr').innerHTML=neu?'<button>Zurücksetzen</button>':'<small>Menge antippen zum Ändern</small>';
+  const rb=$('#zr button'); if(rb)rb.onclick=()=>{const z=Z(r);z.f=1;z.n=n0;akt.i=null;setZ(r,z);auffrischen();toast(z.extra.length?'Originalmengen – eigene Zutaten bleiben dabei':'Originalmengen wiederhergestellt')};
+  if(r.varianten){ $$('#var button').forEach((b,i)=>{b.classList.toggle('an',i===z.v);b.setAttribute('aria-pressed',i===z.v)}); const t=r.varianten[z.v].text; $('#vt').textContent=t||''; $('#vt').hidden=!t }
+  // Schritte
+  const zb=r.zubereitung, seg=zb[akt.seg]; const mz=/\{/.test(seg.schritte.map(s=>s.text).join(''));
+  $('#zb').innerHTML=(zb.length>1?'<div class="seg">'+zb.map((x,i)=>'<button class="'+(i===akt.seg?'an':'')+'" data-i="'+i+'">'+esc(x.titel)+'</button>').join('')+'</div>':'')
+   +(z.f!==1?'<div class="hinw" style="margin:0 0 10px"><span>'+(mz?'Gramm-, ml- und Löffelmengen in den Schritten sind umgerechnet. ':'')+'Stückzahlen und Zeiten im Text gelten für das Originalrezept.</span></div>':'')
+   +seg.schritte.map((s,i)=>`<div class="schritt"><i>${i+1}</i><div>${marken(s.text,z.f,pf)}${zb.length<2&&s.tm===true?'<br><span class="tm">Thermomix TM6</span>':zb.length<2&&s.tm===false?'<br><span class="tm o">ohne Thermomix</span>':''}</div></div>`).join('');
+  if(zb.length>1)$('#zb .seg').onclick=e=>{const b=e.target.closest('button');if(b){akt.seg=+b.dataset.i;auffrischen()}} }
+
+/* ---------- Zutat hinzufügen ---------- */
+function zutatSheet(r){ let e='g', gewaehlt=null; const n0=r.portionen.anzahl;
+  sheet(`<div class="shk"><h2>Zutat hinzufügen</h2><button data-zu>Abbrechen</button></div>
+  <h3>Name</h3><input class="feld" id="an" autocomplete="off" autocorrect="off" maxlength="60" placeholder="z. B. Magerquark" aria-label="Name der Zutat"><div class="vor" id="av"></div>
+  <h3>Menge <span style="font-weight:500;color:var(--sub)">(für alle ${esc(de(Z(r).n,1))} ${esc(Z(r).n>1?r.portionen.mehrzahl:r.portionen.einheit)} zusammen)</span></h3><input class="feld" id="am" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="z. B. 100" aria-label="Menge">
+  <div class="seg" id="ae">${['g','ml','Stück','EL','TL'].map(x=>'<button data-e="'+x+'">'+x+'</button>').join('')}</div>
+  <div class="vorschau" id="ap" aria-live="polite"></div><button class="gross" id="ao">Hinzufügen</button>`,true);
+  const an=$('#an'),am=$('#am');
+  const neu=()=>{ const n=an.value.trim(), m=zahl(am.value), d=gewaehlt||dbFind(n), p=$('#ap'); $$('#ae button').forEach(b=>b.classList.toggle('an',b.dataset.e===e));
+    const v=d?[]:dbSuche(n); $('#av').innerHTML=v.map(d=>'<button>'+esc(d.name)+'</button>').join('');
+    $$('#av button').forEach((b,i)=>b.onclick=()=>{gewaehlt=v[i];an.value=v[i].name;if(e==='g'&&v[i].dichte&&!am.value)e='ml';neu();am.focus()});
+    $('#ao').disabled=!(n&&m>0&&m<=1e5); p.className='vorschau';
+    if(!n) p.textContent='Name eingeben – bekannte Zutaten werden mit Nährwerten vorgeschlagen.';
+    else if(!d){p.classList.add('un');p.textContent=v.length?'Meinst du eine der Zutaten oben? Sonst wird „'+n+'“ ohne Nährwerte hinzugefügt.':'„'+n+'“ kenne ich nicht. Die Zutat wird hinzugefügt, ihre Nährwerte werden aber nicht mitgezählt.'}
+    else if(!(m>0)) p.textContent=d.name+': '+de(d.kcal,0)+' kcal · '+de(d.eiweiss,1)+' g Eiweiß je 100 g (Richtwert)';
+    else {const w=extraNW({name:n,db:d.name,menge:m,einheit:e}); if(w.grund){p.classList.add('un');p.textContent=(w.grund+' – sonst nicht mitgezählt.').replace(/^./,c=>c.toUpperCase())} else p.textContent='+ '+kc(w.kcal)+' kcal · '+gr(w.eiweiss)+' g Eiweiß · '+gr(w.kh)+' g KH · '+gr(w.fett)+' g Fett'+(e==='g'?'':' (ca. '+de(w.g,0)+' g)')} };
+  an.oninput=()=>{gewaehlt=null;neu()}; am.oninput=neu; $('#ae').onclick=x=>{const b=x.target.closest('button');if(b){e=b.dataset.e;neu()}};
+  const ok=()=>{ if($('#ao').disabled)return; const z=Z(r), d=gewaehlt||dbFind(an.value), n=an.value.trim(), m=zahl(am.value); z.extra=[...z.extra,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,menge:m/z.f,einheit:e,...(d?{db:d.name}:{})}]; setZ(r,z); zu(); zutatenZeichnen(); auffrischen(); const l=$$('.z.eig').pop(); l?.scrollIntoView({block:'center'}); toast('„'+n+'“ hinzugefügt') };
+  $('#ao').onclick=ok; am.onkeydown=x=>{if(x.key==='Enter')ok()}; neu(); an.focus() }
+
+let tt; function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('an');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('an'),2400)}
+
+/* ---------- Navigation & Start ---------- */
+function route(){ zu(); const m=location.hash.match(/^#\/r\/(.+)$/); if(m) detail(decodeURIComponent(m[1])); else { akt=null; $('#detail').hidden=true; $('#detail').innerHTML=''; $('#liste').hidden=$('#tabs').hidden=false; listeZeichnen(); scrollTo(0,scrollY0) } }
+document.addEventListener('click',e=>{const a=e.target.closest('a.karte'); if(a){e.preventDefault();scrollY0=scrollY;history.pushState({ausListe:1},'',a.getAttribute('href'));route()}});
+addEventListener('popstate',route); addEventListener('hashchange',route);
+async function laden(){ const [a,b]=await Promise.all(['data/rezepte.json','data/naehrwerte-db.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))); D=a; DB=b.zutaten.map(d=>({...d,k:[d.name,...d.alias].map(norm)})); ladezeit=Date.now() }
+history.scrollRestoration='manual';
+laden().then(()=>{route(); if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active?.postMessage('fotos'),1500)).catch(()=>{}); navigator.storage?.persist?.().catch(()=>{}) })
+ .catch(()=>{$('#liste').innerHTML='<div class="leer"><b>Rezepte konnten nicht geladen werden</b>Prüfe die Internetverbindung.<br><button class="chip" style="margin-top:14px" onclick="location.reload()">Neu laden</button></div>'});
+// Beim Zurückkehren in die App nach neuen Rezepten schauen
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ladezeit&&Date.now()-ladezeit>6e5){ const alt=JSON.stringify(D); laden().then(()=>{ if(JSON.stringify(D)!==alt){ if(!akt&&$('#sheet').hidden) listeZeichnen(); navigator.serviceWorker?.controller?.postMessage('fotos') } }).catch(()=>{}) } });
