@@ -10,13 +10,15 @@ const IC={
  buch:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.500 2H19v20H7.500A2.500 2.500 0 0 1 5 19.500zM5 19.500A2.500 2.500 0 0 1 7.500 17H19"/></svg>',
  filter:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v8m0 4v6M12 3v3m0 4v11M19 3v11m0 4v3M2.500 15h5M9.500 6.500h5M16.500 18h5"/></svg>',
  herz:v=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(v?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500S3.500 15.500 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700C20.500 15.500 12 20.500 12 20.500z"/></svg>',
+ zut:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-3-2.500-8-1-8 4.500C4 17 7 21.500 9.500 21.500c1 0 1.500-.5 2.500-.5s1.500.5 2.500.5c2.500 0 5.500-4.500 5.500-9C20 7 15 5.500 12 8zM12 8c0-2.500 1-4.500 3.500-5.500"/></svg>',
+ scan:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.500 8v8M11 8v8M14 8v8M17 8v8"/></svg>',
  zur:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>'};
 const KATS=['Frühstück','Hauptgerichte','Herzhafte Snacks','Desserts','Kuchen & Gebäck'];
 const FAMILIE='Familie';
 const ZUT=['Magerquark','Skyr','Hähnchen','Hack','Haferflocken','Ei','Whey','Hüttenkäse','Streukäse','Himbeeren','Tortilla','Kartoffeln'];
 const TAGS=['Familie','Thermomix','Backofen','Pfanne','Ohne Backen','Meal Prep','Overnight Oats'];
 const LEER={q:'',kat:'',kcal:0,ew:0,tags:[],zut:[],sort:'kat'};
-let D={rezepte:[]}, DB=[], TG={}, F={...LEER}, nurFav=false, favs=new Set(lies('rz.favs',[])), S=lies('rz.rezepte',{}), scrollY0=0, ladezeit=0;
+let D={rezepte:[]}, DB=[], DB0=[], TG={}, EP=lies('rz.produkte',[]), seite='r', ZQ='', beimZu=null, F={...LEER}, nurFav=false, favs=new Set(lies('rz.favs',[])), S=lies('rz.rezepte',{}), scrollY0=0, ladezeit=0;
 
 /* ---------- Zahlen ---------- */
 const de=(v,n)=>v.toLocaleString('de-DE',{maximumFractionDigits:n,useGrouping:v>=1000});
@@ -54,7 +56,7 @@ const tauschbar=x=>!!(x.tausch&&TG[x.tausch]&&sicher(x));
 // Änderung einer Rezept-Zutat: null | {art, d (Differenz bei Originalmenge) | undefined, t}
 function aenderung(z,x){
   if(z.aus.includes(x.k)&&x.weg===true){ const d=sicher(x); if(!d) return {art:'aus'}; const o=nwG(d,x.nw.g); return {art:'aus',d:Object.fromEntries(NK.map(k=>[k,-o[k]]))} }
-  const t=z.tausch[x.k]; if(!t||!tauschbar(x)||!TG[x.tausch].zutaten.includes(t.db)) return null;
+  const t=z.tausch[x.k]; if(!t||!tauschbar(x)||!(TG[x.tausch].zutaten.includes(t.db)||dbVon(t.db)?.eigen)) return null;
   const n=dbVon(t.db), g=n&&gramm(n,t.menge,t.einheit); if(!g) return null;
   const a=nwG(sicher(x),x.nw.g), b=nwG(n,g); return {art:'tausch',t,d:Object.fromEntries(NK.map(k=>[k,b[k]-a[k]]))} }
 const vz=(v,f)=>{const s=f(Math.abs(v)); return s==='0'?'±0':(v<0?'−':'+')+s};
@@ -64,6 +66,7 @@ function weglassen(r,x){ const z=Z(r); z.aus=[...new Set([...z.aus,x.k])]; z.tau
 function zurueck(r,x){ const z=Z(r); z.aus=z.aus.filter(k=>k!==x.k); z.tausch={...z.tausch}; delete z.tausch[x.k]; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ wie im Original') }
 
 /* ---------- Nährwert-Datenbank für eigene Zutaten ---------- */
+const dbNeu=()=>{DB=[...DB0,...EP].map(d=>({...d,k:[d.name,...(d.alias||[])].map(norm)}))};
 const dbFind=n=>{const q=norm(n); return DB.find(d=>d.k.includes(q))};
 function dbSuche(n){const q=norm(n); if(q.length<2) return []; const w=q.split(' ');
   return DB.map(d=>({d,p:d.k.some(k=>k===q)?0:d.k.some(k=>k.startsWith(q))?1:d.k.some(k=>w.every(x=>k.includes(x)))?2:d.k.some(k=>k.length>3&&(' '+q+' ').includes(' '+k+' '))?3:9})).filter(x=>x.p<9).sort((a,b)=>a.p-b.p||a.d.name.length-b.d.name.length).slice(0,5).map(x=>x.d)}
@@ -97,7 +100,7 @@ function karte({r,t}){ const n=nwL(r), ez=r.portionen.einheit, z=S[r.id];
   <div class="w">${n?`<span>${kc(n.kcal)} kcal <small>/ ${esc(ez)}</small></span><span class="e">${gr(n.eiweiss)} g Eiweiß</span>`:'<small>Nährwerte nicht angegeben</small>'}</div>
   <div class="tags">${tags.join('')}</div></div>${favs.has(r.id)?'<span class="h" aria-label="Favorit">'+IC.herz(1).replace(/24"/g,'18"')+'</span>':''}</a>` }
 
-function listeZeichnen(){ const el=$('#liste');
+function listeZeichnen(){ if(seite==='z') return zutatenSeite(); const el=$('#liste');
   el.innerHTML=`<div class="kopf"><h1>${nurFav?'Favoriten':'Mein Rezeptbuch'}</h1><span class="zahl">${nurFav?favs.size+(favs.size===1?' Rezept':' Rezepte'):D.rezepte.length+' Rezepte'}</span></div>
   <div class="suche"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen">${IC.such}<button id="qx" aria-label="Suche löschen"><i>✕</i></button></div>
   <div class="chips" id="chips"></div><div class="zeile" id="zeile"></div><div id="treffer"></div>`;
@@ -120,13 +123,15 @@ function ergebnis(vonChip){
   if(F.sort==='kat'&&!akt&&!nurFav) t.innerHTML=[...KATS,...new Set(l.map(x=>x.r.kategorie).filter(k=>!KATS.includes(k)))].map(k=>{const x=l.filter(y=>y.r.kategorie===k); return x.length?`<h2 class="kat">${esc(k)}<span>${x.length}</span></h2><div class="karten">${x.map(karte).join('')}</div>`:''}).join('');
   else t.innerHTML='<div class="karten">'+l.map(karte).join('')+'</div>' }
 const tog=(a,v)=>{const i=a.indexOf(v); i<0?a.push(v):a.splice(i,1)};
-function tabs(){ const n=anzFilter(); $('#tabs').innerHTML=`<button class="${nurFav?'':'an'}" data-t="r">${IC.buch}Rezepte</button><button data-t="f">${IC.filter}Filter${n?'<em>'+n+'</em>':''}</button><button class="${nurFav?'an':''}" data-t="v">${IC.herz(0)}Favoriten</button>`;
-  $('#tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t; if(t==='f')filterSheet(); else if(t){nurFav=t==='v';listeZeichnen();scrollTo(0,0)}} }
+function tabs(){ const n=anzFilter(), z=seite==='z', b=(t,an,ic,tx)=>`<button class="${an?'an':''}" data-t="${t}"${an?' aria-current="page"':''}>${ic}${tx}</button>`;
+  $('#tabs').innerHTML=b('r',!z&&!nurFav,IC.buch,'Rezepte')+b('z',z,IC.zut,'Zutaten')+b('f',false,IC.filter,'Filter'+(n?'<em>'+n+'</em>':''))+b('v',!z&&nurFav,IC.herz(0),'Favoriten');
+  $('#tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t; if(!t)return; if(t==='f'){if(seite==='z'){seite='r';listeZeichnen();scrollTo(0,0)}filterSheet();return} seite=t==='z'?'z':'r'; if(t!=='z')nurFav=t==='v'; listeZeichnen();scrollTo(0,0)} }
 
 /* ---------- Sheets ---------- */
 let zuletzt=null;
-function sheet(html,oben){ zuletzt=document.activeElement; const s=$('#sheet'); s.className=oben?'oben':''; s.innerHTML='<div class="sh" role="dialog" aria-modal="true">'+html+'</div>'; s.hidden=false; document.body.style.overflow='hidden'; s.onclick=e=>{if(e.target===s)zu()}; $$('[data-zu]',s).forEach(b=>b.onclick=zu)}
-function zu(){ $('#sheet').hidden=true; document.body.style.overflow=''; zuletzt?.isConnected&&zuletzt.focus?.({preventScroll:true}) }
+function sheet(html,oben){ ende(); if($('#sheet').hidden) zuletzt=document.activeElement; const s=$('#sheet'); s.className=oben?'oben':''; s.innerHTML='<div class="sh" role="dialog" aria-modal="true">'+html+'</div>'; s.hidden=false; document.body.style.overflow='hidden'; s.onclick=e=>{if(e.target===s)zu()}; $$('[data-zu]',s).forEach(b=>b.onclick=zu)}
+const ende=()=>{const f=beimZu;beimZu=null;f?.()};
+function zu(){ ende(); $('#sheet').hidden=true; document.body.style.overflow=''; zuletzt?.isConnected&&zuletzt.focus?.({preventScroll:true}) }
 addEventListener('keydown',e=>{if(e.key==='Escape')zu()});
 function filterSheet(){
   const ch=(g,v,t,a)=>`<button class="chip ${a?'an':''}" data-g="${g}" data-v="${esc(v)}" aria-pressed="${!!a}">${esc(t)}</button>`;
@@ -163,7 +168,7 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   ${r.varianten?`<h2 class="ab" style="margin-top:18px">Variante</h2><div class="umbruch" id="var">${r.varianten.map((v,i)=>'<button class="chip" data-i="'+i+'">'+esc(v.titel)+'</button>').join('')}</div><p class="fuss" id="vt"></p>`:''}
   <div class="naehr" id="naehr" aria-live="polite"></div>
   <div class="box"><div class="port"><b>${esc(r.portionen.mehrzahl)}</b><div class="step"><button id="pm" aria-label="Weniger">−</button><input id="pn" inputmode="decimal" aria-label="Anzahl ${esc(r.portionen.mehrzahl)}"><button id="pp" aria-label="Mehr">+</button></div></div><div id="ph"></div></div>
-  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><p class="fuss" style="margin:0 0 8px">Name antippen: weglassen, bei <b class="tau">⇄</b> auch ersetzen.</p><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button></div>
+  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><p class="fuss" style="margin:0 0 8px">Name antippen: weglassen, bei <b class="tau">⇄</b> auch ersetzen.</p><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button><button class="scanb" id="nscan">${IC.scan} Zutat scannen</button></div>
   <div class="box" id="werte"></div>
   <h2 class="ab">Zubereitung</h2><div id="zb"></div>
   ${r.tipps?.length?'<h2 class="ab">Tipps</h2><div class="box"><ul class="tipps">'+r.tipps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':''}
@@ -176,7 +181,7 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   $('#pm').onclick=()=>{const n=Z(r).n; port(n>1?Math.ceil(n)-1:n)}; $('#pp').onclick=()=>port(Math.floor(Z(r).n)+1);
   const pn=$('#pn'); pn.onfocus=()=>pn.select(); pn.oninput=()=>port(zahl(pn.value)); pn.onblur=()=>auffrischen(); pn.onkeydown=e=>{if(e.key==='Enter')pn.blur()};
   if(r.varianten) $('#var').onclick=e=>{const b=e.target.closest('button'); if(!b)return; z=Z(r); z.v=+b.dataset.i; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen()};
-  $('#neu').onclick=()=>zutatSheet(r);
+  $('#neu').onclick=()=>zutatSheet(r); $('#nscan').onclick=()=>scanSheet(p=>zutatSheet(r,p),'Für dieses Rezept verwenden');
   zutatenZeichnen(); auffrischen(); scrollTo(0,0) }
 // Rundungsreste wegräumen, damit "zurück auf Original" wirklich exakt 1 ergibt
 function glatt(r,z){ if(Math.abs(z.f-1)<1e-9) z.f=1; if(Math.abs(z.n-r.portionen.anzahl)<1e-9) z.n=r.portionen.anzahl }
@@ -245,18 +250,123 @@ function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.
    +seg.schritte.map((s,i)=>`<div class="schritt"><i>${i+1}</i><div>${marken(s.text,z.f,pf)}${zb.length<2&&s.tm===true?'<br><span class="tm">Thermomix TM6</span>':zb.length<2&&s.tm===false?'<br><span class="tm o">ohne Thermomix</span>':''}</div></div>`).join('');
   if(zb.length>1)$('#zb .seg').onclick=e=>{const b=e.target.closest('button');if(b){akt.seg=+b.dataset.i;auffrischen()}} }
 
+/* ---------- Reiter „Zutaten“ ---------- */
+const bildVon=d=>d?.img||(d?.bild?'fotos/zutaten/'+d.bild.datei:'');
+const bildHtml=(d,c)=>bildVon(d)?'<img class="'+c+'" src="'+esc(bildVon(d))+'" alt="" loading="lazy">':'<span class="'+c+' sym" aria-hidden="true">'+IC.zut+'</span>';
+const je=d=>'je 100 '+(d.ml?'ml':'g');
+// alle Zutaten: Datenbank + eigene Produkte + alles, was in Rezepten steht
+const ZNAME={'Aroma / Geschmackspulver oder Zimt':'Geschmackspulver','Ein Spritzer Zitronensaft':'Zitronensaft','Chipotle- oder Mexiko-Gewürz':'Chipotle-Gewürz','Flüssiger Süßstoff':'Süßstoff','Getr. Petersilie':'Petersilie','Getrocknete Petersilie':'Petersilie','Petersilie/Koriander':'Petersilie','Mildes Paprikapulver':'Paprikapulver','Paprikapulver edelsüß':'Paprikapulver','Knoblauch (Paste & Pulver)':'Knoblauchpulver','Ölspray + Paprikapulver':'Ölspray','Nach Wunsch Gewürzgurkenscheiben':'Gewürzgurken','Prise Salz':'Salz','Z. B. Salz':'Salz','Z. B. Oregano':'Oregano','Z. B. etwas Honig':'Honig','Honig oder Süßungsmittel':'Honig','Kaffee oder 1 Espresso':'Kaffee','Mehl für die Arbeitsfläche':'Mehl','Milch 1,5 % zum Eintunken':'Milch 1,5 %','Pastawasser':'Wasser','Wasser mit Gemüsebrühe':'Gemüsebrühe','Guarkernmehl oder Xanthan':'Xanthan','Tomatenscheiben':'Tomate','Brühepulver':'Gemüsebrühe-Pulver','Vanille':'Vanilleextrakt','Vanillepaste':'Vanilleextrakt','Zucker oder Süßstoff':'Süßstoff','Süßstoff oder Erythrit':'Süßstoff','Süßungsmittel':'Süßstoff','Süße':'Süßstoff','Mönchsfrucht':'Mönchsfrucht-Süße','Zuckerfreie Schokodrops':'Schokodrops, zuckerreduziert','Light-Schokodrops':'Schokodrops, zuckerreduziert','Zartbitter-Topping oder Backkakao':'Zartbitter-Topping','Zerup oder Chunky Flavour zum Süßen':'Chunky Flavour','Chunky Flavour „Hazelnut Milky Cream“ oder „Ultra Dark Chocolate“':'Chunky Flavour','Süße wie ca. 1 TL Zucker':'Süßstoff','Süße wie ca. 4 TL Zucker':'Süßstoff','Geschmolzen':'','Kalorienfrei':'','Wer es süßer mag':'','Von der fertigen Creme':'','Gewürze':''};
+function zutatenAlle(){ const m=new Map(), hol=(n,d)=>{const k=d?'d:'+d.name:'n:'+norm(n); if(!m.has(k))m.set(k,{k,name:d?d.name:n,d,r:new Map()}); return m.get(k)};
+  DB.forEach(d=>hol(d.name,d));
+  for(const r of D.rezepte){ const l=[...r.zutaten,...(r.varianten||[]).flatMap(v=>v.dazu||[])];
+    for(const x of l){ const d=x.nw?dbVon(x.nw.db):null;
+      const teile=d||x.menge||/\(/.test(x.name)?[x.name]:x.name.split(/, | und | & /);
+      for(let n of teile){ n=n.replace(/^(etwas|frisch gemahlener|ein kleiner Schluck|kleine Löffelspitze|winzige Prise|daumengroßes Stück|geriebener|frische[rs]?|heißes|kaltes|kochendes|starker|gemahlener?|kleine|optional) /i,'').replace(/ (nach Geschmack|nach Wahl|nach Belieben|bei Bedarf|zum Verdünnen|zum Bestäuben|zum Bepinseln|zum Toppen|zum Garnieren)$/,'').trim(); n=n[0].toUpperCase()+n.slice(1); if(!d&&n in ZNAME)n=ZNAME[n]; if(n)hol(n,d||dbFind(n)).r.set(r.id,x.name) } }
+    const z=S[r.id]; if(z) [...(z.extra||[]).map(x=>x.db),...Object.values(z.tausch||{}).map(x=>x.db)].forEach(n=>{const d=n&&dbVon(n); if(d&&!hol(n,d).r.has(r.id))hol(n,d).r.set(r.id,'von dir eingetragen')}) }
+  return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'de')) }
+function zutatenSeite(){ const el=$('#liste'), alle=zutatenAlle();
+  el.innerHTML=`<div class="kopf"><h1>Zutaten</h1><span class="zahl">${alle.length} Zutaten</span></div>
+  <div class="suche"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Zutat suchen" aria-label="Zutat suchen">${IC.such}<button id="qx" aria-label="Suche löschen"><i>✕</i></button></div>
+  <button class="scanb voll" id="zs">${IC.scan} Zutat scannen</button><div id="zliste"></div>`;
+  const q=$('#q'); q.value=ZQ; const neu=()=>{ const w=norm(ZQ).split(' ').filter(Boolean); $('.suche').classList.toggle('an',!!ZQ); $('#qx').hidden=!ZQ;
+    const l=alle.filter(x=>{ const t=norm([x.name,x.d?.marke||'',...(x.d?.alias||[]),...x.r.values()].join(' ')); return w.every(y=>wortTreffer(t,y)) });
+    if(w.length) l.sort((a,b)=>!norm(a.name).includes(norm(ZQ))-!norm(b.name).includes(norm(ZQ))||a.name.localeCompare(b.name,'de'));
+    let g=''; $('#zliste').innerHTML=l.length?l.map(x=>{ const c=x.name.normalize('NFD')[0].toUpperCase(), kopf=!w.length&&c!==g?(g&&'</div>')+'<h2 class="kat">'+esc(c)+'</h2><div class="zkarten">':''; g=c;
+      return kopf+'<button class="zkarte" data-k="'+esc(x.k)+'">'+bildHtml(x.d,'zb')+'<span class="zt"><b>'+esc(x.name)+'</b><small>'+(x.d?de(x.d.kcal,0)+' kcal · '+de(x.d.eiweiss,1)+' g Eiweiß':'Nährwerte nicht hinterlegt')+'</small></span><span class="za">'+(x.d?.eigen?'<i>eigenes</i>':'')+(x.r.size?x.r.size+(x.r.size===1?' Rezept':' Rezepte'):'')+'</span></button>'}).join('')+'</div>':'<div class="leer"><b>Keine Zutat gefunden</b>Du kannst das Produkt scannen und selbst anlegen.</div>';
+    if(w.length&&l.length) $('#zliste').innerHTML='<div class="zkarten" style="margin-top:14px">'+$('#zliste').innerHTML+'</div>' };
+  q.oninput=()=>{ZQ=q.value;neu()}; q.onkeydown=e=>{if(e.key==='Enter')q.blur()}; $('#qx').onclick=()=>{ZQ=q.value='';neu();q.focus()};
+  $('#zliste').onclick=e=>{const b=e.target.closest('.zkarte'); if(b) zutatInfo(alle.find(x=>x.k===b.dataset.k))};
+  $('#zs').onclick=()=>scanSheet(p=>{zutatenSeite();zutatInfo(zutatenAlle().find(x=>x.k==='d:'+p.name))},'Fertig'); neu(); tabs() }
+const nwTab=d=>'<table class="werte zwei">'+[['Kalorien',kc(d.kcal)+' kcal'],['Eiweiß',de(d.eiweiss,1)+' g'],['Kohlenhydrate',de(d.kh,1)+' g'],['Fett',de(d.fett,1)+' g'],...(d.gesFett!=null?[['davon gesättigte Fettsäuren',de(d.gesFett,1)+' g']]:[]),...(d.ballast!=null?[['Ballaststoffe',de(d.ballast,1)+' g']]:[])].map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table>';
+function zutatInfo(x){ if(!x)return; const d=x.d, l=[...x.r].map(([id,n])=>({r:R(id),n})).sort((a,b)=>a.r.titel.localeCompare(b.r.titel,'de'));
+  sheet(`<div class="shk"><h2>${esc(x.name)}</h2><button data-zu>Schließen</button></div>
+  <div class="zkopf">${bildHtml(d,'zgross')}<div>${d?.eigen?'<b>Eigenes Produkt</b><small>'+esc([d.marke,d.code].filter(Boolean).join(' · '))+'</small>':d?.bild?'<b>Beispielprodukt</b><small>'+esc([d.bild.marke,d.bild.produkt].filter(Boolean).join(': '))+'</small>':'<small>Kein passendes Produktbild vorhanden.</small>'}</div></div>
+  ${d?'<div class="box"><div class="zk"><h2>Nährwerte '+je(d)+'</h2></div>'+nwTab(d)+(d.eigen?'':'<p class="fuss">Richtwerte. Je nach Marke können sie leicht abweichen.</p>')+'</div>':'<div class="box"><p class="fuss" style="margin:0">Für diese Zutat sind keine Nährwerte hinterlegt.</p></div>'}
+  ${d?.eigen?'<div class="zweier"><button class="zweit" id="pb">Bearbeiten</button><button class="zweit rot" id="pl">Löschen</button></div>':''}
+  <h3>${l.length?'Kommt vor in '+l.length+(l.length===1?' Rezept':' Rezepten'):'Kommt in keinem Rezept vor'}</h3><div class="karten">${l.map(({r,n})=>'<a class="karte klein" href="#/r/'+r.id+'">'+(r.foto?'<img src="fotos/klein/'+r.foto+'" alt="" loading="lazy">':'')+'<div class="t"><b class="n" lang="de">'+esc(r.titel)+'</b>'+(norm(n)!==norm(x.name)?'<small>'+esc(n)+'</small>':'')+'</div></a>').join('')}</div>
+  ${d?.bild||d?.img?'<p class="fuss">Foto: Open Food Facts, Lizenz CC BY-SA 3.0</p>':''}`);
+  if(d?.eigen){ $('#pb').onclick=()=>produktForm(d,p=>{listeZeichnen();zutatInfo(zutatenAlle().find(y=>y.k==='d:'+p.name))});
+    $('#pl').onclick=()=>{ if(!confirm('„'+d.name+'“ löschen?'+(l.length?' Es wird in '+l.length+(l.length===1?' Rezept':' Rezepten')+' verwendet und zählt dort dann nicht mehr mit.':'')))return; EP=EP.filter(p=>p.name!==d.name); merk('rz.produkte',EP); dbNeu(); zu(); listeZeichnen(); toast('Produkt gelöscht') } } }
+
+/* ---------- Barcode & eigene Produkte (Daten: Open Food Facts) ---------- */
+const pruefziffer=c=>{const z=[...c].map(Number), p=z.pop(); return (10-z.reverse().reduce((s,x,i)=>s+x*(i%2?1:3),0)%10)%10===p};
+const codeOk=c=>/^(\d{8}|\d{12,14})$/.test(c)&&pruefziffer(c);
+let leser=null;
+async function leserLaden(){ if(leser) return leser;
+  try{ if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('ean_13')){ const b=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']}); return leser=async c=>(await b.detect(c)).map(x=>x.rawValue) } }catch(_){}
+  if(!window.ZXingWASM) await new Promise((ok,nein)=>{const s=document.createElement('script');s.src='lib/zxing-reader-3.1.9.js';s.onload=ok;s.onerror=()=>{s.remove();nein(new Error('leser'))};document.head.append(s)});
+  const Zx=window.ZXingWASM; await Zx.prepareZXingModule({overrides:{locateFile:p=>new URL('lib/'+p.replace('.wasm','-3.1.9.wasm'),document.baseURI).href},fireImmediately:true});
+  return leser=async c=>(await Zx.readBarcodes(c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height),{formats:['EAN13','EAN8','UPCA','UPCE'],tryHarder:true,maxNumberOfSymbols:1})).filter(x=>x.isValid!==false&&x.text).map(x=>x.text) }
+async function produktHolen(code){ const ab=new AbortController(), t=setTimeout(()=>ab.abort(),15000);
+  try{ const a=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=code,product_name,product_name_de,brands,nutriments,image_front_small_url,product_quantity_unit',{signal:ab.signal});
+    if(a.status===404) return null; if(!a.ok) throw 0; const j=await a.json(); if(!j.product||j.status===0) return null; const p=j.product, n=p.nutriments||{}, w=k=>{const v=n[k+'_100g'];return v==null||v===''||!isFinite(+v)?null:Math.round(v*10)/10};
+    let img=''; if(p.image_front_small_url) try{ const b=await (await fetch(p.image_front_small_url,{signal:ab.signal})).blob(); if(b.size<6e4&&/^image\//.test(b.type)) img=await new Promise(o=>{const f=new FileReader();f.onload=()=>o(f.result);f.onerror=()=>o('');f.readAsDataURL(b)}) }catch(_){}
+    return {code,name:(p.product_name_de||p.product_name||'').trim(),marke:(Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0]||'').trim(),kcal:w('energy-kcal')??(w('energy')!=null?Math.round(w('energy')/4.184):null),eiweiss:w('proteins'),kh:w('carbohydrates'),fett:w('fat'),gesFett:w('saturated-fat'),ballast:w('fiber'),ml:p.product_quantity_unit==='ml',img} }
+  finally{clearTimeout(t)} }
+const vollst=p=>!!p.name&&NK.every(k=>p[k]!=null);
+const stimmig=p=>{const k=4*p.eiweiss+4*p.kh+9*p.fett; return Math.abs(k-p.kcal)<=Math.max(25,.2*p.kcal)};
+function produktSichern(p,alt){ let n=p.name.trim(); const belegt=x=>DB.some(d=>norm(d.name)===norm(x)&&!(d.eigen&&(d.name===alt?.name||p.code&&d.code===p.code)));
+  if(belegt(n)) n=n+' ('+(p.marke||p.code||'eigenes')+')'; if(belegt(n)) n=n+' '+(p.code||Date.now().toString(36));
+  const q={...p,name:n,eigen:true,alias:[]}; if(q.ml)q.dichte=1; else delete q.dichte; for(const k of['gesFett','ballast'])if(q[k]==null)delete q[k];
+  const weg=EP.filter(d=>d.name===alt?.name||p.code&&d.code===p.code), namen=weg.map(d=>d.name); EP=[...EP.filter(d=>!weg.includes(d)),q];
+  if(namen.some(x=>x!==n)){ for(const z of Object.values(S)){ (z.extra||[]).forEach(x=>{if(namen.includes(x.db))x.db=n}); Object.values(z.tausch||{}).forEach(x=>{if(namen.includes(x.db))x.db=n}) } merk('rz.rezepte',S) }
+  merk('rz.produkte',EP); dbNeu(); return dbVon(n) }
+function scanSheet(fertig,knopf){ let laeuft=true, strom=null;
+  sheet(`<div class="shk"><h2>Zutat scannen</h2><button data-zu>Abbrechen</button></div>
+  <div class="kamera" id="ka"><video id="kv" playsinline muted autoplay></video><i class="rahmen"></i><span id="ks">Kamera wird gestartet …</span></div><div id="kf"></div>
+  <h3>Oder Barcode eintippen</h3><form class="codez" id="cf"><input class="feld" id="cc" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="z. B. 4250519647258" aria-label="Barcode-Nummer"><button class="gross" type="submit">Suchen</button></form><div id="cm" role="alert"></div>
+  <button class="scanb" id="ch">Ohne Barcode von Hand eintragen</button>`,true);
+  const stopp=()=>{laeuft=false; strom?.getTracks().forEach(t=>t.stop())}; beimZu=stopp;
+  const fehler=t=>{ if(!laeuft)return; $('#ka').hidden=true; $('#kf').innerHTML='<div class="warn">'+t+'</div>' };
+  const los=c=>{ stopp(); produktSuchen(c,fertig,knopf) };
+  $('#cf').onsubmit=e=>{e.preventDefault(); const c=$('#cc').value.replace(/\D/g,''); if(!codeOk(c)){$('#cm').innerHTML='<div class="warn">⚠ Diese Nummer stimmt nicht. Bitte alle Ziffern unter dem Strichcode eintippen (8 oder 13 Stellen).</div>';return} los(c)};
+  $('#ch').onclick=()=>produktForm({},fertig);
+  (async()=>{ if(!navigator.mediaDevices?.getUserMedia) return fehler('Die Kamera ist hier nicht verfügbar. Du kannst den Barcode unten eintippen.');
+    try{ strom=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}}) }
+    catch(e){ return fehler(e.name==='NotAllowedError'||e.name==='SecurityError'?'<b>Kamera-Zugriff nicht erlaubt.</b> Auf dem iPhone: Einstellungen → Apps → Safari → Kamera auf „Fragen“ oder „Erlauben“ stellen, dann die App neu öffnen. Den Barcode kannst du auch unten eintippen.':e.name==='NotFoundError'||e.name==='OverconstrainedError'?'Keine Kamera gefunden. Du kannst den Barcode unten eintippen.':'Die Kamera konnte nicht gestartet werden. Schließe andere Apps, die sie benutzen, oder tippe den Barcode unten ein.') }
+    if(!laeuft) return strom.getTracks().forEach(t=>t.stop());
+    const v=$('#kv'); v.srcObject=strom; try{await v.play()}catch(_){} let lesen; try{lesen=await leserLaden()}catch(_){strom.getTracks().forEach(t=>t.stop());return fehler('Der Barcode-Leser konnte nicht geladen werden. Prüfe das Internet oder tippe den Barcode unten ein.')}
+    if(!laeuft)return; $('#ks').textContent='Barcode in den Rahmen halten'; const c=document.createElement('canvas'); let letzter='';
+    while(laeuft){ if(v.videoWidth&&!document.hidden){ const w=v.videoWidth,h=v.videoHeight,f=Math.min(1,1280/Math.max(w,h)); c.width=w*f;c.height=h*f; c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);
+        try{ const x=(await lesen(c)).find(codeOk); if(x&&laeuft){ if(x===letzter){navigator.vibrate?.(60);return los(x)} letzter=x } }catch(_){} }
+      await new Promise(o=>setTimeout(o,140)) } })() }
+async function produktSuchen(code,fertig,knopf){ const c13=code.length===12?'0'+code:code, da=EP.find(p=>p.code===c13);
+  if(da) return produktZeigen(dbVon(da.name),fertig,knopf,true);
+  let ab=false; sheet('<div class="shk"><h2>Produkt suchen</h2><button data-zu>Abbrechen</button></div><div class="leer"><b>Suche '+esc(c13)+' …</b>Open Food Facts wird abgefragt.</div>',true); beimZu=()=>{ab=true};
+  let p; try{p=await produktHolen(c13)}catch(_){p=undefined} if(ab)return;
+  if(p&&vollst(p)) return produktZeigen(p,fertig,knopf);
+  produktForm(p||{code:c13},fertig,p===undefined?'Keine Verbindung zu Open Food Facts. Du kannst die Werte von der Packung selbst eintragen oder es später noch einmal versuchen.':p?'Das Produkt ist bekannt, aber die Angaben sind unvollständig. Bitte die fehlenden Werte von der Packung ergänzen.':'Dieser Barcode ist bei Open Food Facts nicht bekannt. Trag Name und Nährwerte von der Packung ein, dann erkennt die App ihn beim nächsten Mal.') }
+function produktZeigen(p,fertig,knopf,da){
+  sheet(`<div class="shk"><h2>${esc(p.name)}</h2><button data-zu>Abbrechen</button></div><div class="zkopf">${bildHtml(p,'zgross')}<div><b>${esc(p.marke||'Produkt gefunden')}</b><small>${esc(p.code||'')}</small>${da?'<small>Schon auf diesem Gerät gespeichert</small>':''}</div></div>
+  <div class="box"><div class="zk"><h2>Nährwerte ${je(p)}</h2></div>${nwTab(p)}</div>${stimmig(p)?'':'<div class="warn">⚠ Kalorien und Nährstoffe passen nicht ganz zusammen. Bitte mit der Packung vergleichen.</div>'}
+  <p class="fuss">Angaben aus Open Food Facts, von Nutzern eingetragen. Ein kurzer Blick auf die Packung lohnt sich.</p>
+  <button class="gross" id="pk">${esc(knopf==='Fertig'?(da?'Anzeigen':'Speichern'):knopf)}</button><button class="scanb" id="pe">Werte korrigieren</button>`,true);
+  $('#pk').onclick=()=>{ const q=da?p:produktSichern(p); zu(); if(!da)toast('„'+q.name+'“ gespeichert'); fertig(q) }; $('#pe').onclick=()=>produktForm(p,fertig) }
+function produktForm(p,fertig,hinweis){ const f=[['kcal','Kalorien (kcal)',1],['eiweiss','Eiweiß (g)',1],['kh','Kohlenhydrate (g)',1],['fett','Fett (g)',1],['gesFett','davon gesättigt (g)',0],['ballast','Ballaststoffe (g)',0]]; let ml=!!p.ml; const alt=p.eigen?p:null;
+  sheet(`<div class="shk"><h2>${alt?'Produkt bearbeiten':'Produkt eintragen'}</h2><button data-zu>Abbrechen</button></div>${hinweis?'<div class="vorschau un">'+esc(hinweis)+'</div>':''}
+  ${p.code?'<p class="fuss">Barcode '+esc(p.code)+'</p>':''}<h3>Name</h3><input class="feld" id="fn" autocomplete="off" maxlength="80" aria-label="Name" value="${esc(p.name||'')}">
+  <h3>Nährwerte laut Packung</h3><div class="seg" id="fm" style="margin-top:0"><button data-m="">je 100 g</button><button data-m="1">je 100 ml</button></div>
+  <div class="nform">${f.map(([k,t,m])=>'<label>'+t+(m?'':' <small>freiwillig</small>')+'<input class="feld" id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+(p[k]!=null?eingTxt(p[k],''):'')+'"></label>').join('')}</div><div id="fw" role="alert"></div><button class="gross" id="fs">Speichern</button>`,true);
+  const seg=()=>$$('#fm button').forEach(b=>b.classList.toggle('an',!!b.dataset.m===ml)); seg(); $('#fm').onclick=e=>{const b=e.target.closest('button');if(b){ml=!!b.dataset.m;seg()}};
+  let gewarnt=''; $('#fs').onclick=()=>{ const q={...p,name:$('#fn').value.trim(),ml}, feh=[]; delete q.k; if(!q.name)feh.push('Name');
+    f.forEach(([k,t,m])=>{const s=$('#f_'+k).value.trim(), v=zahl(s); if(!s&&!m){q[k]=null;return} if(!(v>=0)||v>(k==='kcal'?950:100))feh.push(t.replace(/ \(.*/,'')); else q[k]=v});
+    if(feh.length){$('#fw').innerHTML='<div class="warn">⚠ Bitte prüfen: '+esc(feh.join(', '))+'</div>';$('#fw').scrollIntoView({block:'nearest'});return}
+    const st=JSON.stringify(q); if((!stimmig(q)||q.eiweiss+q.kh+q.fett>101)&&gewarnt!==st){gewarnt=st;$('#fw').innerHTML='<div class="warn">⚠ Kalorien und Nährstoffe passen nicht zusammen. Bitte vergleichen. Wenn es so auf der Packung steht, noch einmal auf Speichern tippen.</div>';$('#fw').scrollIntoView({block:'nearest'});return}
+    const n=produktSichern(q,alt); zu(); toast('„'+n.name+'“ gespeichert'); if(akt){zutatenZeichnen();auffrischen()} fertig(n) } }
+
 /* ---------- Zutat ersetzen / weglassen ---------- */
-function aendernSheet(r,x){ const z=Z(r), a=aenderung(z,x), tb=tauschbar(x), orig=tb&&sicher(x), e=x.einheit==='ml'?'ml':'g', m1=e==='ml'?x.menge:x.nw?.g;
-  let wahl=a?.t?.db||null;
-  const l=tb?TG[x.tausch].zutaten.filter(n=>n!==x.nw.db).map(dbVon).filter(d=>d&&gramm(d,1,e)):[];
+function aendernSheet(r,x,prod){ const z=Z(r), a=aenderung(z,x), tb=tauschbar(x), orig=tb&&sicher(x), e=x.einheit==='ml'?'ml':'g', m1=e==='ml'?x.menge:x.nw?.g;
+  let wahl=(prod&&gramm(prod,1,e)?prod.name:a?.t?.db)||null;
+  const l=tb?TG[x.tausch].zutaten.filter(n=>n!==x.nw.db).map(dbVon).filter(d=>d&&gramm(d,1,e)):[], lg=l.length; if(tb) l.push(...EP.filter(d=>gramm(d,1,e)));
   sheet(`<div class="shk"><h2>${esc(x.name)}</h2><button data-zu>Schließen</button></div>
   ${a?'<button class="zweit" id="tz">↺ Original wiederherstellen</button>':''}
-  ${l.length?`<h3>Ersetzen durch</h3><div class="wahl" id="tw">${l.map((d,i)=>`<button data-i="${i}"><b>${esc(d.name)}</b><small>${de(d.kcal,0)} kcal · ${de(d.eiweiss,1)} g Eiweiß je 100 g</small></button>`).join('')}</div>
+  ${l.length?`<h3>Ersetzen durch</h3><div class="wahl" id="tw">${l.map((d,i)=>(i===lg?'<p class="fuss">Eigene Produkte – prüfe selbst, ob sie zum Rezept passen:</p>':'')+`<button data-i="${i}"><b>${esc(d.name)}</b><small>${de(d.kcal,0)} kcal · ${de(d.eiweiss,1)} g Eiweiß je 100 g</small></button>`).join('')}</div><button class="scanb" id="ts">${IC.scan} Produkt scannen</button>
   <div id="tm" hidden><h3>Menge <span style="font-weight:500;color:var(--sub)">(${e}, gesamt)</span></h3><input class="feld" id="ti" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge des Ersatzes"><div class="vorschau" id="tp" aria-live="polite"></div><button class="gross" id="to">Ersetzen</button></div>`:''}
   ${a?.art==='aus'?'':'<h3>Ohne diese Zutat</h3><button class="zweit" id="tl">Weglassen (auf 0 setzen)</button><div id="th" role="alert"></div>'}`);
   const zk=$('#tz'); if(zk) zk.onclick=()=>{zu();zurueck(r,x)};
   const tl=$('#tl'); if(tl) tl.onclick=()=>{ if(x.weg===true){zu();weglassen(r,x)} else {$('#th').innerHTML='<div class="warn">⚠ '+esc(nichtWeg(x))+'</div>';$('#th').scrollIntoView({block:'nearest'})} };
-  if(!l.length) return; const ti=$('#ti'); ti.value=eingTxt((a?.t?.menge??m1)*z.f,e);
+  if(!l.length) return; $('#ts').onclick=()=>scanSheet(p=>{aendernSheet(r,x,p); if(!gramm(p,1,e)) toast('Für dieses Rezept wird die Menge in '+e+' gebraucht.'); else $('#to').scrollIntoView({block:'nearest'})},'Als Ersatz verwenden');
+  const ti=$('#ti'); ti.value=eingTxt((a?.t?.menge??m1)*z.f,e);
   let roh=(a?.t?.menge??m1); // ungerundet, solange nichts eingetippt wird
   const neu=()=>{ $$('#tw button').forEach((b,i)=>{b.classList.toggle('an',l[i].name===wahl);b.setAttribute('aria-pressed',l[i].name===wahl)}); $('#tm').hidden=!wahl; if(!wahl)return;
     const ok=roh>0&&roh<=1e5; $('#to').disabled=!ok; const v=ok?aenderung({aus:[],tausch:{[x.k]:{db:wahl,menge:roh,einheit:e}}},x):null;
@@ -266,9 +376,9 @@ function aendernSheet(r,x){ const z=Z(r), a=aenderung(z,x), tb=tauschbar(x), ori
   $('#to').onclick=()=>{ if(!(roh>0)||!wahl)return; const z=Z(r); z.aus=z.aus.filter(k=>k!==x.k); z.tausch={...z.tausch,[x.k]:{db:wahl,menge:roh,einheit:e}}; setZ(r,z); akt.i=null; zu(); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ ersetzt') }; neu() }
 
 /* ---------- Zutat hinzufügen ---------- */
-function zutatSheet(r){ let e='g', gewaehlt=null; const n0=r.portionen.anzahl;
+function zutatSheet(r,prod){ let e=prod?.ml?'ml':'g', gewaehlt=prod||null; const n0=r.portionen.anzahl;
   sheet(`<div class="shk"><h2>Zutat hinzufügen</h2><button data-zu>Abbrechen</button></div>
-  <h3>Name</h3><input class="feld" id="an" autocomplete="off" autocorrect="off" maxlength="60" placeholder="z. B. Magerquark" aria-label="Name der Zutat"><div class="vor" id="av"></div>
+  <h3>Name</h3><input class="feld" id="an" autocomplete="off" autocorrect="off" maxlength="60" placeholder="z. B. Magerquark" aria-label="Name der Zutat" value="${esc(prod?.name||'')}"><div class="vor" id="av"></div>${prod?'':'<button class="scanb" id="as">'+IC.scan+' Barcode scannen</button>'}
   <h3>Menge <span style="font-weight:500;color:var(--sub)">(für alle ${esc(de(Z(r).n,1))} ${esc(Z(r).n>1?r.portionen.mehrzahl:r.portionen.einheit)} zusammen)</span></h3><input class="feld" id="am" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="z. B. 100" aria-label="Menge">
   <div class="seg" id="ae">${['g','ml','Stück','EL','TL'].map(x=>'<button data-e="'+x+'">'+x+'</button>').join('')}</div>
   <div class="vorschau" id="ap" aria-live="polite"></div><button class="gross" id="ao">Hinzufügen</button>`,true);
@@ -282,8 +392,9 @@ function zutatSheet(r){ let e='g', gewaehlt=null; const n0=r.portionen.anzahl;
     else if(!(m>0)) p.textContent=d.name+': '+de(d.kcal,0)+' kcal · '+de(d.eiweiss,1)+' g Eiweiß je 100 g (Richtwert)';
     else {const w=extraNW({name:n,db:d.name,menge:m,einheit:e}); if(w.grund){p.classList.add('un');p.textContent=(w.grund+' – sonst nicht mitgezählt.').replace(/^./,c=>c.toUpperCase())} else p.textContent='+ '+kc(w.kcal)+' kcal · '+gr(w.eiweiss)+' g Eiweiß · '+gr(w.kh)+' g KH · '+gr(w.fett)+' g Fett'+(e==='g'?'':' (ca. '+de(w.g,0)+' g)')} };
   an.oninput=()=>{gewaehlt=null;neu()}; am.oninput=neu; $('#ae').onclick=x=>{const b=x.target.closest('button');if(b){e=b.dataset.e;neu()}};
+  if($('#as'))$('#as').onclick=()=>scanSheet(p=>zutatSheet(r,p),'Für dieses Rezept verwenden');
   const ok=()=>{ if($('#ao').disabled)return; const z=Z(r), d=gewaehlt||dbFind(an.value), n=an.value.trim(), m=zahl(am.value); z.extra=[...z.extra,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,menge:m/z.f,einheit:e,...(d?{db:d.name}:{})}]; setZ(r,z); zu(); zutatenZeichnen(); auffrischen(); const l=$$('.z.eig').pop(); l?.scrollIntoView({block:'center'}); toast('„'+n+'“ hinzugefügt') };
-  $('#ao').onclick=ok; am.onkeydown=x=>{if(x.key==='Enter')ok()}; neu(); an.focus() }
+  $('#ao').onclick=ok; am.onkeydown=x=>{if(x.key==='Enter')ok()}; neu(); (prod?am:an).focus() }
 
 let tt; function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('an');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('an'),2400)}
 
@@ -291,7 +402,7 @@ let tt; function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('a
 function route(){ zu(); const m=location.hash.match(/^#\/r\/(.+)$/); if(m) detail(decodeURIComponent(m[1])); else { akt=null; $('#detail').hidden=true; $('#detail').innerHTML=''; $('#liste').hidden=$('#tabs').hidden=false; listeZeichnen(); scrollTo(0,scrollY0) } }
 document.addEventListener('click',e=>{const a=e.target.closest('a.karte'); if(a){e.preventDefault();scrollY0=scrollY;history.pushState({ausListe:1},'',a.getAttribute('href'));route()}});
 addEventListener('popstate',route); addEventListener('hashchange',route);
-async function laden(){ const [a,b]=await Promise.all(['data/rezepte.json','data/naehrwerte-db.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))); D=a; DB=b.zutaten.map(d=>({...d,k:[d.name,...d.alias].map(norm)})); TG=b.tauschgruppen||{}; ladezeit=Date.now() }
+async function laden(){ const [a,b]=await Promise.all(['data/rezepte.json','data/naehrwerte-db.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))); D=a; DB0=b.zutaten; dbNeu(); TG=b.tauschgruppen||{}; ladezeit=Date.now() }
 history.scrollRestoration='manual';
 laden().then(()=>{route(); if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active?.postMessage('fotos'),1500)).catch(()=>{}); navigator.storage?.persist?.().catch(()=>{}) })
  .catch(()=>{$('#liste').innerHTML='<div class="leer"><b>Rezepte konnten nicht geladen werden</b>Prüfe die Internetverbindung.<br><button class="chip" style="margin-top:14px" onclick="location.reload()">Neu laden</button></div>'});

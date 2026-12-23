@@ -118,6 +118,23 @@ ul.tipps{margin:0;padding-left:19px}ul.tipps li{margin-bottom:9px;font-size:15px
 .zweit{width:100%;min-height:50px;border:1.5px solid var(--g3);border-radius:14px;background:#fff;color:var(--g);font-weight:700}
 .wahl{display:grid;gap:8px}.wahl button{display:block;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 13px;min-height:52px}
 .wahl button.an{border-color:var(--g);background:var(--g2)}.wahl b{display:block;font-size:16px}.wahl small{color:var(--sub);font-size:13px}
+.scanb{width:100%;min-height:48px;margin-top:10px;border-radius:14px;color:var(--g);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--g2)}
+.scanb.voll{margin:12px 0 0}
+.zkarten{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.zkarte{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:64px;padding:8px 13px 8px 9px;border-top:1px solid #EEF2EF}.zkarte:first-child{border-top:0}
+.zb{width:46px;height:46px;border-radius:11px;object-fit:contain;background:#fff;flex:none}.sym{display:grid!important;place-items:center;background:var(--g2)!important;color:#7fb897}
+.zt{flex:1;min-width:0}.zt b{display:block;font-size:16px;line-height:1.25;overflow-wrap:break-word}.zt small{font-size:13px;color:var(--sub)}
+.za{font-size:12.5px;color:var(--sub);flex:none;text-align:right}.za i{display:block;font-style:normal;color:var(--g);font-weight:700}
+.zkopf{display:flex;gap:14px;align-items:center;margin-top:8px}.zgross{width:116px;height:116px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:16px;flex:none}.zgross.sym svg{width:46px;height:46px}
+.zkopf b{display:block;font-size:15px}.zkopf small{display:block;color:var(--sub);font-size:14px;overflow-wrap:anywhere}
+.werte.zwei td{font-size:15.5px;padding:8px 0}.werte.zwei tr:first-child td{border-top:0}
+.karte.klein{min-height:0;padding:7px}.karte.klein img{width:52px;height:52px;border-radius:11px}.karte.klein .t{align-self:center;padding:0}.karte.klein b.n{font-size:15px;margin:0}.karte.klein small{color:var(--sub);font-size:13px}
+.zweier{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rot{color:#b3262b;border-color:#f0cfd0}
+.kamera{position:relative;height:min(38vh,300px);border-radius:18px;overflow:hidden;background:#111b15;margin-top:6px}.kamera video{width:100%;height:100%;object-fit:cover;display:block}
+.rahmen{position:absolute;inset:24% 10%;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 400px rgba(0,0,0,.28)}
+.kamera span{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-size:14px;font-weight:600}
+.codez{display:flex;gap:9px}.codez .gross{width:auto;min-height:50px;margin:0;padding:0 20px;font-size:16px}
+.nform{display:grid;align-items:end;grid-template-columns:1fr 1fr;gap:11px}.nform label{font-size:13.5px;font-weight:600;color:#3b4840}.nform small{font-weight:500;color:var(--sub)}.nform .feld{margin-top:5px;height:46px}
 /* Sheet */
 #sheet{position:fixed;inset:0;background:rgba(15,30,20,.42);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 #sheet.oben{align-items:flex-start;padding-top:calc(var(--st) + 12px)}

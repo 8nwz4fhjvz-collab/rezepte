@@ -39,6 +39,21 @@ def pruefen():
         for z in r.get('zutaten', []):
             if not z.get('name'): f.append(f'{i}: Zutat ohne Namen')
             if 'menge' in z and not (isinstance(z['menge'], (int, float)) and z['menge'] > 0): f.append(f'{i}: Menge {z}')
+    J = json.load(open(f'{W}/data/naehrwerte-db.json', encoding='utf-8')); B = {d['name']: d for d in J['zutaten']}; T = J['tauschgruppen']
+    for d in J['zutaten']:
+        if d.get('bild') and not os.path.exists(f'{W}/fotos/zutaten/{d["bild"]["datei"]}'): f.append(f'Bild fehlt: {d["name"]}')
+    for r in R:
+        for v in r.get('varianten') or [None]:
+            zs = [z for z in r['zutaten'] if not v or z['name'] not in v.get('ohne', [])] + (v.get('dazu', []) if v else [])
+            for z in zs:
+                if z.get('weg') not in (True, 'struktur', 'basis'): f.append(f'{r["id"]}: weg fehlt bei {z["name"]}')
+                if 'nw' in z and (z['nw']['db'] not in B or not z['nw']['g'] > 0): f.append(f'{r["id"]}: nw ungueltig bei {z["name"]}')
+                if 'tausch' in z and ('nw' not in z or z['tausch'] not in T): f.append(f'{r["id"]}: tausch ungueltig bei {z["name"]}')
+            p = v['naehrwerte'] if v else r.get('naehrwerte', {}).get('portion')
+            if not p or f: continue
+            m = lambda x: sum(x)/2 if isinstance(x, list) else x
+            s = sum(B[z['nw']['db']]['kcal']*z['nw']['g']/100 for z in zs if 'nw' in z); k = m(p['kcal'])*r['portionen']['anzahl']
+            if abs(s/k-1) > .08: print(f'Plausibilitaet: {r["id"]} {v["titel"] if v else ""}: Zutaten {s:.0f} kcal, angegeben {k:.0f} kcal ({(s/k-1)*100:+.0f} %)')
     print(len(R), 'Rezepte,', len(f), 'Fehler'); print('\n'.join(f)); sys.exit(bool(f))
 
 if __name__ == '__main__':

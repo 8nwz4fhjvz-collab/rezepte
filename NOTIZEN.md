@@ -54,6 +54,22 @@ Statische Web-App (GitHub Pages, Branch `main`, Hauptordner). Kein Build-Schritt
 - Wird ein **vorhandenes Foto ausgetauscht**, einen neuen Dateinamen nehmen (Fotos bleiben auf dem Handy gespeichert).
 - Das Repo ist öffentlich: keine privaten Angaben eintragen.
 
+### Ersetzen & Weglassen (Felder je Zutat in `rezepte.json`)
+Bei jedem neuen Rezept für **jede** Zutat setzen:
+- `"nw": {"db": "Magerquark", "g": 250}` – feste Zuordnung zum Eintrag in `naehrwerte-db.json` (genauer Name, richtige Fettstufe!) und Gewicht in g. Fehlt der Eintrag, zuerst in der Datenbank anlegen. `"unsicher": true`, wenn Produkt oder Menge nicht eindeutig ist: Weglassen geht, Nährwerte bleiben aber unverändert und die App sagt das.
+- `"tausch": "joghurt"` – nur wenn der Tausch im Rezept wirklich funktioniert; Name aus `tauschgruppen`. Sonst weglassen.
+- `"weg": true` (weglassbar), `"struktur"` (Mehl, Ei, Bindemittel …) oder `"basis"` (Hauptzutat).
+- `"ohneNw": true` – Gewürze, Wasser usw.: praktisch keine Nährwerte.
+
+Rechnung: PDF-Werte − Original + Ersatz. Das Rezept wird nie aus der Datenbank neu berechnet. `rezept.py pruefen` vergleicht die Zutatensumme mit den PDF-Werten und meldet Abweichungen.
+
+### Produktbilder
+`fotos/zutaten/`, eingetragen als `"bild": {"datei","code","produkt","marke"}`. Nur echte Fotos des passenden Produkts (Open Food Facts, CC BY-SA 3.0), sonst Feld weglassen → Symbol.
+
+### Barcode-Scan
+`lib/` enthält zxing-wasm 3.1.9 (MIT). Produktdaten kommen beim Scannen von Open Food Facts; eigene Produkte liegen nur auf dem Gerät (`rz.produkte`).
+Nach Änderungen an `app.js`/`style.css` die Nummer `rezepte-shell-vN` in `sw.js` erhöhen.
+
 ## Umrechnung
 - Portionszahl ändern → alle Mengen und Gesamtwerte ändern sich, Werte pro Portion bleiben.
 - Eine Zutat ändern → alle anderen im gleichen Verhältnis, Portionszahl bleibt, Werte pro Portion ändern sich. „So aufteilen“ passt die Portionszahl an.
