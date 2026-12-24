@@ -3445,19 +3445,19 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 650.0,
-     "eiweiss": 42.0,
-     "kh": 31.0,
-     "fett": 38.0,
-     "gesFett": 29.0,
+     "kcal": 657.0,
+     "eiweiss": 42.315,
+     "kh": 31.665,
+     "fett": 38.42,
+     "gesFett": 29.56,
      "ballast": 8.8
     },
     "portion": {
-     "kcal": 130.0,
-     "eiweiss": 8.4,
-     "kh": 6.3,
-     "fett": 7.5,
-     "gesFett": 5.8,
+     "kcal": 131.4,
+     "eiweiss": 8.463,
+     "kh": 6.433,
+     "fett": 7.584,
+     "gesFett": 5.912,
      "ballast": 1.8
     }
    },
@@ -7227,19 +7227,19 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1530.0,
-     "eiweiss": 189.0,
-     "kh": 109.0,
-     "fett": 34.0,
-     "gesFett": 16.0,
+     "kcal": 1532.0,
+     "eiweiss": 189.09,
+     "kh": 109.19,
+     "fett": 34.12,
+     "gesFett": 16.16,
      "ballast": 1.8
     },
     "portion": {
-     "kcal": 153.0,
-     "eiweiss": 19.0,
-     "kh": 11.0,
-     "fett": 3.4,
-     "gesFett": 1.6,
+     "kcal": 153.2,
+     "eiweiss": 19.009,
+     "kh": 11.019,
+     "fett": 3.412,
+     "gesFett": 1.616,
      "ballast": 0.2
     }
    },
@@ -12917,19 +12917,19 @@
    "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 535.0,
-     "eiweiss": 47.0,
-     "kh": 48.0,
-     "fett": 15.0,
-     "gesFett": 8.2,
+     "kcal": 536.0,
+     "eiweiss": 47.045,
+     "kh": 48.095,
+     "fett": 15.06,
+     "gesFett": 8.28,
      "ballast": 7.7
     },
     "portion": {
-     "kcal": 535.0,
-     "eiweiss": 47.0,
-     "kh": 48.0,
-     "fett": 15.0,
-     "gesFett": 8.2,
+     "kcal": 536.0,
+     "eiweiss": 47.045,
+     "kh": 48.095,
+     "fett": 15.06,
+     "gesFett": 8.28,
      "ballast": 7.7
     }
    },

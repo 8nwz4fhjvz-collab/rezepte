@@ -12,6 +12,7 @@ const IC={
  herz:v=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(v?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500S3.500 15.500 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700C20.500 15.500 12 20.500 12 20.500z"/></svg>',
  zut:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-3-2.500-8-1-8 4.500C4 17 7 21.500 9.500 21.500c1 0 1.500-.5 2.500-.5s1.500.5 2.500.5c2.500 0 5.500-4.500 5.500-9C20 7 15 5.500 12 8zM12 8c0-2.500 1-4.500 3.500-5.500"/></svg>',
  scan:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.500 8v8M11 8v8M14 8v8M17 8v8"/></svg>',
+ rechn:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500"/><path d="M8 6.500h8M8.500 11h.010M12 11h.010M15.500 11h.010M8.500 14.500h.010M12 14.500h.010M15.500 14.500h.010M8.500 18h.010M12 18h.010M15.500 18h.010"/></svg>',
  zur:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>'};
 const KATS=['Frühstück','Hauptgerichte','Herzhafte Snacks','Desserts','Kuchen & Gebäck'];
 const FAMILIE='Familie';
@@ -111,7 +112,7 @@ function karte({r,t}){ const n=nwL(r), ez=r.portionen.einheit, z=S[r.id];
   <div class="w">${n?`<span>${kc(n.kcal)} kcal <small>/ ${esc(ez)}</small></span><span class="e">${gr(n.eiweiss)} g Eiweiß</span>`:'<small>Nährwerte nicht angegeben</small>'}</div>
   <div class="tags">${tags.join('')}</div></div>${favs.has(r.id)?'<span class="h" aria-label="Favorit">'+IC.herz(1).replace(/24"/g,'18"')+'</span>':''}</a>` }
 
-function listeZeichnen(){ if(seite==='z') return zutatenSeite(); const el=$('#liste');
+function listeZeichnen(){ if(seite==='z') return zutatenSeite(); if(seite==='k') return rkSeite(); const el=$('#liste');
   el.innerHTML=`<div class="kopf"><h1>${nurFav?'Favoriten':'Mein Rezeptbuch'}</h1><span class="zahl">${nurFav?favs.size+(favs.size===1?' Rezept':' Rezepte'):D.rezepte.length+' Rezepte'}</span></div>
   <div class="suche"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen">${IC.such}<button id="qx" aria-label="Suche löschen"><i>✕</i></button></div>
   <div class="chips" id="chips"></div><div class="zeile" id="zeile"></div><div id="treffer"></div>`;
@@ -134,9 +135,9 @@ function ergebnis(vonChip){
   if(F.sort==='kat'&&!akt&&!nurFav) t.innerHTML=[...KATS,...new Set(l.map(x=>x.r.kategorie).filter(k=>!KATS.includes(k)))].map(k=>{const x=l.filter(y=>y.r.kategorie===k); return x.length?`<h2 class="kat">${esc(k)}<span>${x.length}</span></h2><div class="karten">${x.map(karte).join('')}</div>`:''}).join('');
   else t.innerHTML='<div class="karten">'+l.map(karte).join('')+'</div>' }
 const tog=(a,v)=>{const i=a.indexOf(v); i<0?a.push(v):a.splice(i,1)};
-function tabs(){ const n=anzFilter(), z=seite==='z', b=(t,an,ic,tx)=>`<button class="${an?'an':''}" data-t="${t}"${an?' aria-current="page"':''}>${ic}${tx}</button>`;
-  $('#tabs').innerHTML=b('r',!z&&!nurFav,IC.buch,'Rezepte')+b('z',z,IC.zut,'Zutaten')+b('f',false,IC.filter,'Filter'+(n?'<em>'+n+'</em>':''))+b('v',!z&&nurFav,IC.herz(0),'Favoriten');
-  $('#tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t; if(!t)return; if(t==='f'){if(seite==='z'){seite='r';listeZeichnen();scrollTo(0,0)}filterSheet();return} seite=t==='z'?'z':'r'; if(t!=='z')nurFav=t==='v'; listeZeichnen();scrollTo(0,0)} }
+function tabs(){ const n=anzFilter(), z=seite==='z', k=seite==='k', b=(t,an,ic,tx)=>`<button class="${an?'an':''}" data-t="${t}"${an?' aria-current="page"':''}>${ic}${tx}</button>`;
+  $('#tabs').innerHTML=b('r',!z&&!k&&!nurFav,IC.buch,'Rezepte')+b('z',z,IC.zut,'Zutaten')+b('k',k,IC.rechn,'Rechner')+b('f',false,IC.filter,'Filter'+(n?'<em>'+n+'</em>':''))+b('v',!z&&!k&&nurFav,IC.herz(0),'Favoriten');
+  $('#tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t; if(!t)return; if(t==='f'){if(seite==='z'||seite==='k'){seite='r';listeZeichnen();scrollTo(0,0)}filterSheet();return} seite=t==='z'?'z':t==='k'?'k':'r'; if(t!=='z'&&t!=='k')nurFav=t==='v'; listeZeichnen();scrollTo(0,0)} }
 
 /* ---------- Sheets ---------- */
 let zuletzt=null;
@@ -330,7 +331,7 @@ function produktSichern(p,alt){ let n=p.name.trim(); const belegt=x=>DB.some(d=>
   const q={...p,name:n,eigen:true,alias:[]}; if(q.ml)q.dichte=1; else delete q.dichte; for(const k of['gesFett','ballast'])if(q[k]==null)delete q[k];
   const weg=EP.filter(d=>d.name===alt?.name||p.code&&d.code===p.code), namen=weg.map(d=>d.name); EP=[...EP.filter(d=>!weg.includes(d)),q];
   if(namen.some(x=>x!==n)){ for(const z of Object.values(S)){ (z.extra||[]).forEach(x=>{if(namen.includes(x.db))x.db=n}); Object.values(z.tausch||{}).forEach(x=>{if(namen.includes(x.db))x.db=n}) } merk('rz.rezepte',S) }
-  merk('rz.produkte',EP); dbNeu(); return dbVon(n) }
+  merk('rz.produkte',EP); dbNeu(); if(namen.some(x=>x!==n)){ let ge=false; RK.forEach(x=>{if(namen.includes(x.db)){x.db=n;ge=true}}); if(ge) rkMerk() } return dbVon(n) }
 function scanSheet(fertig,knopf){ let laeuft=true, strom=null;
   sheet(`<div class="shk"><h2>Zutat scannen</h2><button data-zu>Abbrechen</button></div>
   <div class="kamera" id="ka"><video id="kv" playsinline muted autoplay></video><i class="rahmen"></i><span id="ks">Kamera wird gestartet …</span></div><div id="kf"></div>
@@ -418,6 +419,58 @@ function zutatSheet(r,prod){ let e=prod?.ml?'ml':'g', gewaehlt=prod||null; const
   $('#ao').onclick=ok; am.onkeydown=x=>{if(x.key==='Enter')ok()}; neu(); (prod?am:an).focus() }
 
 let tt; function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('an');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('an'),2400)}
+
+/* ---------- Nährwerte-Rechner: Zutaten sammeln und Summe berechnen (Liste bleibt auf dem Gerät) ---------- */
+const RK6=['kcal','eiweiss','kh','fett','gesFett','ballast'];
+let RK=lies('rz.rechner',[]); if(!Array.isArray(RK)) RK=[]; let RKS=null;
+const rkMerk=()=>merk('rz.rechner',RK);
+const rkDb=x=>dbVon(x.db);
+function rkWert(x){ const d=rkDb(x); if(!d) return null; const g=gramm(d,x.menge,x.einheit); if(!(g>=0)) return null; const o={d,g}; RK6.forEach(k=>o[k]=d[k]!=null?d[k]*g/100:null); return o }
+function rkSeite(){ const el=$('#liste');
+  el.innerHTML=`<div class="kopf"><h1>Nährwerte-Rechner</h1>${RK.length?'<button class="leeren" id="rkl">Leeren</button>':''}</div>
+  <p class="fuss" style="margin:-6px 0 12px">Zutaten mit Menge eintragen – die Summe wird sofort berechnet. Die Liste bleibt gespeichert, bis du sie leerst.</p>
+  <div class="box rkadd"><h3 style="margin-top:0">Zutat hinzufügen</h3><div class="suche"><input id="rq" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="z. B. Magerquark" aria-label="Zutat suchen">${IC.such}<button id="rqx" aria-label="Suche löschen" hidden><i>✕</i></button></div>
+  <div class="rkvor" id="rv"></div><div id="rw"></div><button class="scanb" id="rs">${IC.scan} Barcode scannen</button></div>
+  <div id="rsum"></div><div class="box" id="rl"></div>`;
+  const q=$('#rq'); q.oninput=()=>{RKS=null; rkSuche()}; q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); const b=$('#rv .zkarte'); if(b&&!RKS) b.click()}};
+  $('#rqx').onclick=()=>{q.value='';RKS=null;rkSuche();q.focus()};
+  $('#rs').onclick=()=>scanSheet(p=>rkWahl(dbVon(p.name)||p),'In den Rechner übernehmen');
+  const lb=$('#rkl'); if(lb) lb.onclick=()=>{ if(!confirm('Alle Zutaten aus dem Rechner entfernen?'))return; RK=[]; rkMerk(); RKS=null; rkSeite(); toast('Rechner geleert') };
+  rkSuche(); rkListe(); tabs() }
+function rkSuche(){ const q=$('#rq'); if(!q)return; const t=q.value, w=norm(t).split(' ').filter(Boolean); $('.rkadd .suche').classList.toggle('an',!!t); $('#rqx').hidden=!t;
+  let l=[];
+  if(w.length){ l=DB.map(d=>{ const ks=d.k, mt=norm([d.marke||'',d.bild?.marke||'',d.bild?.produkt||''].join(' '));
+      const p=ks.some(k=>k===norm(t))?0:ks.some(k=>k.startsWith(norm(t)))?1:w.every(y=>ks.some(k=>wortTreffer(k,y)))?2:w.every(y=>wortTreffer(ks.join(' ')+' '+mt,y))?3:9; return {d,p} }).filter(x=>x.p<9).sort((a,b)=>a.p-b.p||a.d.name.length-b.d.name.length).slice(0,8).map(x=>x.d) }
+  $('#rv').innerHTML=l.length?'<div class="zkarten">'+l.map(d=>'<button class="zkarte" data-n="'+esc(d.name)+'">'+bildHtml(d,'zb')+'<span class="zt"><b>'+esc(d.name)+'</b><small>'+de(d.kcal,0)+' kcal · '+de(d.eiweiss,1)+' g Eiweiß '+je(d)+(d.eigen?' · eigenes Produkt':'')+'</small></span></button>').join('')+'</div>'
+    :w.length?'<div class="leer" style="padding:18px 10px"><b>Keine Zutat gefunden</b>Scanne das Produkt oder trag es von Hand ein.</div>':'';
+  $('#rv').onclick=e=>{const b=e.target.closest('.zkarte'); if(b) rkWahl(dbVon(b.dataset.n))};
+  rkWahlZeigen() }
+function rkWahl(d){ if(!d)return; RKS={d,e:d.ml?'ml':'g'}; const q=$('#rq'); if(q){q.value=d.name; rkSuche(); $('#rm')?.focus()} }
+function rkWahlZeigen(){ const w=$('#rw'); if(!w)return; if(!RKS){w.innerHTML='';return} const d=RKS.d, ml=!!d.dichte;
+  w.innerHTML=`<div class="rkwahl"><div class="zkopf" style="margin:12px 0 4px">${bildHtml(d,'zb')}<div><b>${esc(d.name)}</b><small>${de(d.kcal,0)} kcal · ${de(d.eiweiss,1)} g Eiweiß ${je(d)}</small></div></div>
+  <div class="rkzeile"><label class="m"><input id="rm" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="Menge" aria-label="Menge ${esc(d.name)}"><span id="re">${RKS.e}</span></label>${ml?'<div class="seg" id="ru"><button data-e="g">g</button><button data-e="ml">ml</button></div>':''}<button class="gross" id="ro">Hinzufügen</button></div><div class="vorschau" id="rp" aria-live="polite"></div></div>`;
+  const rm=$('#rm'), neu=()=>{ const m=zahl(rm.value), ok=m>0&&m<=1e5; $('#ro').disabled=!ok; $$('#ru button').forEach(b=>b.classList.toggle('an',b.dataset.e===RKS.e)); $('#re').textContent=RKS.e;
+    const v=ok?rkWert({db:d.name,menge:m,einheit:RKS.e}):null; $('#rp').textContent=v?kc(v.kcal)+' kcal · '+gr(v.eiweiss)+' g Eiweiß · '+gr(v.kh)+' g KH · '+gr(v.fett)+' g Fett'+(RKS.e==='g'?'':' (ca. '+de(v.g,0)+' g)'):'' };
+  const ok=()=>{ const m=zahl(rm.value); if(!(m>0&&m<=1e5))return; RK=[...RK,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),db:d.name,menge:m,einheit:RKS.e}]; rkMerk(); RKS=null; const q=$('#rq'); q.value=''; rkSeite(); toast('„'+d.name+'“ hinzugefügt') };
+  rm.oninput=neu; rm.onkeydown=e=>{if(e.key==='Enter')ok()}; $('#ro').onclick=ok;
+  if(ml) $('#ru').onclick=e=>{const b=e.target.closest('button'); if(b){RKS.e=b.dataset.e;neu()}}; neu() }
+function rkListe(){ rkSumme();
+  const l=$('#rl'); l.innerHTML=`<div class="zk"><h2>Zutaten</h2><span>${RK.length?'Menge antippen zum Ändern':''}</span></div>`+(RK.length?RK.map(x=>{ const v=rkWert(x); return `<div class="z rkz" data-id="${esc(x.id)}"><div class="n">${esc(v?v.d.name:x.db)}<small class="${v?'':'un'}">${v?kc(v.kcal)+' kcal · '+gr(v.eiweiss)+' g Eiweiß · '+gr(v.kh)+' g KH · '+gr(v.fett)+' g Fett':'⚠ nicht mehr gespeichert, nicht mitgezählt'}</small></div>${v?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(v.d.name)}"><span>${esc(x.einheit)}</span></label>`:''}<button class="weg" aria-label="${esc(x.db)} entfernen">✕</button></div>`}).join(''):'<div class="leer" style="padding:26px 10px"><b>Noch keine Zutaten</b>Suche oben eine Zutat oder scanne ein Produkt.</div>');
+  $$('.rkz',l).forEach(row=>{ const x=RK.find(y=>y.id===row.dataset.id), inp=$('input',row); if(!inp)return;
+    inp.value=eingTxt(x.menge,x.einheit); inp.style.width=Math.max(34,Math.min(92,inp.value.length*10.5+8))+'px';
+    inp.onfocus=()=>inp.select(); inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+    inp.oninput=()=>{ const v=zahl(inp.value); if(!(v>0)||v>1e5) return; x.menge=v; rkMerk(); rkSummeUndZeile(row,x); inp.style.width=Math.max(34,Math.min(92,inp.value.length*10.5+8))+'px' };
+    inp.onblur=()=>{ if(!(zahl(inp.value)>0)) rkListe() } });
+  $$('.rkz .weg',l).forEach(b=>b.onclick=()=>{ const id=b.closest('.z').dataset.id, x=RK.find(y=>y.id===id); RK=RK.filter(y=>y.id!==id); rkMerk(); rkSeite(); toast('„'+x.db+'“ entfernt') }) }
+// Menge geändert: nur Summe und die Zeile auffrischen, damit das Eingabefeld den Fokus behält
+function rkSummeUndZeile(row,x){ rkSumme(); const v=rkWert(x), sm=$('small',row); if(v&&sm) sm.textContent=kc(v.kcal)+' kcal · '+gr(v.eiweiss)+' g Eiweiß · '+gr(v.kh)+' g KH · '+gr(v.fett)+' g Fett' }
+function rkSumme(){ const sum={kcal:0,eiweiss:0,kh:0,fett:0,gesFett:0,ballast:0}, fehlt={gesFett:0,ballast:0}; let unbekannt=0;
+  RK.forEach(x=>{ const v=rkWert(x); if(!v){unbekannt++;return} NK.forEach(k=>sum[k]+=v[k]||0); ['gesFett','ballast'].forEach(k=>{ if(v[k]==null) fehlt[k]++; else sum[k]+=v[k] }) });
+  const gs=RK.length-unbekannt, voll=RK.length&&gs>0;
+  const teil=k=>fehlt[k]>=gs?'':fehlt[k]?' (mind.)':'';
+  $('#rsum').innerHTML=voll?'<div class="naehr"><div class="nz ges" style="border-top:0"><h2>Summe <small>für '+(RK.length===1?'1 Zutat':RK.length+' Zutaten')+'</small></h2>'+[['kcal','kcal',kc(sum.kcal)],['eiweiss','Eiweiß',gr(sum.eiweiss)+' g'],['kh','Kohlenh.',gr(sum.kh)+' g'],['fett','Fett',gr(sum.fett)+' g']].map(([k,t,v])=>'<div class="'+(k==='eiweiss'?'p':'')+'"><b'+(v.length>7?' style="font-size:13.5px"':'')+'>'+v+'</b><span>'+t+'</span></div>').join('')+'</div></div>'
+   +'<p class="fuss" id="rfx">'+(fehlt.gesFett<gs?'davon gesättigte Fettsäuren: '+gr(sum.gesFett)+' g'+teil('gesFett'):'')+(fehlt.ballast<gs?(fehlt.gesFett<gs?' · ':'')+'Ballaststoffe: '+gr(sum.ballast)+' g'+teil('ballast'):'')+(fehlt.gesFett&&fehlt.gesFett<gs||fehlt.ballast&&fehlt.ballast<gs?'<br>„mind.“: Für manche Zutaten ist dieser Wert nicht hinterlegt.':'')+'</p>'
+   +(unbekannt?'<div class="warn">⚠ '+(unbekannt===1?'1 Zutat ist':unbekannt+' Zutaten sind')+' nicht mitgezählt, weil das Produkt nicht mehr gespeichert ist.</div>':''):'' }
 
 /* ---------- Navigation & Start ---------- */
 function route(){ zu(); const m=location.hash.match(/^#\/r\/(.+)$/); if(m) detail(decodeURIComponent(m[1])); else { akt=null; $('#detail').hidden=true; $('#detail').innerHTML=''; $('#liste').hidden=$('#tabs').hidden=false; listeZeichnen(); scrollTo(0,scrollY0) } }

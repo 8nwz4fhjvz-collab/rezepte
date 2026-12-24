@@ -90,3 +90,9 @@ Zutaten, die im PDF in EL, TL, Scoop oder Cup stehen, werden in der App in g ang
 - Eigene Zutaten rechnen bei Hauptzutat und Portionen mit. Wird eine eigene Zutat selbst geändert, bleibt der Rest gleich.
 - Zurücksetzen stellt das Original wieder her (auch Einzeländerungen).
 - Favoriten, Mengen und eigene Zutaten liegen nur auf dem jeweiligen Gerät (localStorage). Einzeländerungen stehen dort unter `einzeln`; ältere gespeicherte Stände ohne dieses Feld funktionieren weiter.
+
+### Nährwerte-Rechner
+Eigener Reiter „Rechner“ unten (zwischen Zutaten und Filter). Zutat über die Suche aus der Datenbank wählen (auch eigene Produkte) oder per Barcode scannen, Menge in g (bei Flüssigkeiten mit `dichte` auch ml) eintragen. Liste mit änderbarer Menge und ✕, Summe kcal/Eiweiß/KH/Fett plus gesättigte Fettsäuren und Ballaststoffe, wenn hinterlegt („mind.“, wenn nicht bei allen Zutaten). Die Liste liegt auf dem Gerät unter `rz.rechner`, bis „Leeren“ gedrückt wird.
+
+### Kokosraspeln
+Seit 2026-12-24 gelten die Packungswerte der EDEKA-Kokosraspeln: 680 kcal, 7,4 g Eiweiß, 8,4 g KH, 65,2 g Fett, 61,6 g gesättigt, 14,8 g Ballaststoffe je 100 g. Die Basiswerte der Rezepte mit eingerechneten Kokosraspeln wurden nur um die Differenz angepasst.
