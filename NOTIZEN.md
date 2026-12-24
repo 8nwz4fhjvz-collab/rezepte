@@ -96,3 +96,11 @@ Eigener Reiter „Rechner“ unten (zwischen Zutaten und Filter). Zutat über di
 
 ### Kokosraspeln
 Seit 2026-12-24 gelten die Packungswerte der EDEKA-Kokosraspeln: 680 kcal, 7,4 g Eiweiß, 8,4 g KH, 65,2 g Fett, 61,6 g gesättigt, 14,8 g Ballaststoffe je 100 g. Die Basiswerte der Rezepte mit eingerechneten Kokosraspeln wurden nur um die Differenz angepasst.
+
+### Klärung unklarer Nährwerte (2026-12-24)
+- Frischkäse: Standard ist Exquisa Fitline 0,2 % (exquisa.de: 62 kcal, 10,4 g Eiweiß, 3,5 g KH, 0,2 g Fett, 0,1 g gesättigt je 100 g). Light-/fettreduzierter Frischkäse wurde darauf umgestellt. Ausdrücklich genannter Balance-Frischkäse (statt Schmand, statt Mascarpone) bleibt Milbona Frischkäse Balance. Alle Frischkäse-Einträge (Fitline und Balance) haben `"frischwahl": true` und zeigen darunter eine Auswahl „Exquisa Fitline 0,2 %“ / „Lidl Frischkäse Balance (30 % weniger Fett)“; die Wahl wird als Tausch in `rz.rezepte` gespeichert. Körniger Frischkäse ist Hüttenkäse und hat keine Auswahl.
+- `"schluessel"`: optionaler alter Name, unter dem gespeicherte Änderungen (Weglassen, Tausch, Einzeländerung) auf dem Gerät liegen. Bei Umbenennungen setzen, sonst gehen gespeicherte Änderungen verloren.
+- Streukäse/Light-Käse überall Light-Streukäse (270/30/0,5/16). Bagels: Kochschinken vom Lidl (Dulano, 115/20/2/3), Käse Light-Cheddar in Scheiben (250/30/0,5/14).
+- Scoops: 1 Scoop More Chunky Flavour = 1 Scoop ESN Flavor Powder = 3 g (Herstellerangaben).
+- Toppings ohne Mengenangabe bekommen eine angenommene Grammmenge (`zusatz` „ca. {n} g angenommen“), sind eingerechnet und abwählbar.
+- Weiße-Bohnen-Protein-Dessert: PDF-Werte sind Schätzwerte und liegen 10–41 % über der Zutatensumme; Ursache unklar, deshalb unverändert und Tausch/Weglassen gesperrt.

@@ -173,3 +173,7 @@ ul.tipps{margin:0;padding-left:19px}ul.tipps li{margin-bottom:9px;font-size:15px
 .rkwahl .vorschau{margin-top:8px}
 .rkz .m{padding-right:9px;max-width:none}
 #rfx:empty{display:none}
+.fwahl{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 8px;font-size:13px;color:var(--sub)}
+.z:has(+.fwahl){border-bottom:0}
+.fwahl button{border:1.5px solid #D5E2DA;background:#fff;border-radius:999px;padding:6px 10px;font-size:13px;color:#2b3a31;min-height:34px}
+.fwahl button.an{background:var(--g);border-color:var(--g);color:#fff;font-weight:650}

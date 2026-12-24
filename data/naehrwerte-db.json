@@ -15,7 +15,7 @@
 "gefluegel":{"titel": "Geflügel, roh", "zutaten": ["Putenbrust, roh", "Hähnchenbrust, roh"]},
 "gefluegelgegart":{"titel": "Geflügel, gegart", "zutaten": ["Putenbrust, gegart", "Hähnchenbrust, gegart"]},
 "hack":{"titel": "Hackfleisch", "zutaten": ["Rinderhack light (5 % Fett)", "Geflügelhackfleisch", "Rinderhackfleisch", "Gemischtes Hackfleisch"]},
-"aufschnitt":{"titel": "Aufschnitt", "zutaten": ["Kochschinken", "Hähnchenbrust-Aufschnitt", "Schinkenwürfel, mager"]},
+"aufschnitt":{"titel": "Aufschnitt", "zutaten": ["Kochschinken", "Lidl Kochschinken", "Hähnchenbrust-Aufschnitt", "Schinkenwürfel, mager"]},
 "salami":{"titel": "Salami", "zutaten": ["Puten-Salami light", "Salami"]},
 "nudeln":{"titel": "Nudeln, roh", "zutaten": ["Nudeln, roh", "Vollkornnudeln, roh", "Protein-Nudeln, roh", "Rote-Linsen-Nudeln, roh"]},
 "kartoffeln":{"titel": "Kartoffeln", "zutaten": ["Süßkartoffel", "Kartoffeln"]},
@@ -44,7 +44,7 @@
 {"name": "Milbona Frischkäse Balance", "kcal": 190, "eiweiss": 8, "kh": 3, "fett": 16, "gEL": 15, "gTL": 6, "alias": ["balance-frischkäse", "frischkäse balance", "milbona balance"]},
 {"name": "Frischkäse light", "kcal": 110, "eiweiss": 8.5, "kh": 4.5, "fett": 6, "gEL": 15, "gTL": 6, "alias": ["light-frischkäse", "frischkäse fettreduziert", "frischkäse (fettreduziert)"], "bild": {"datei": "frischkaese-light.jpg", "code": "4000339435425", "produkt": "Frischkäse light", "marke": "Philadelphia"}},
 {"name": "Frischkäse Doppelrahm", "kcal": 270, "eiweiss": 5.5, "kh": 3.5, "fett": 26, "gEL": 15, "gTL": 6, "alias": ["frischkäse"], "bild": {"datei": "frischkaese-doppelrahm.jpg", "code": "7622201419462", "produkt": "Frischkäse Philadelphia original Doppelrahm XXL", "marke": "Philadelphia"}},
-{"name": "Exquisa Fitline 0,2 %", "kcal": 59, "eiweiss": 9, "kh": 5, "fett": 0.2, "gEL": 15, "gTL": 6, "alias": ["exquisa fitline", "fitline"]},
+{"name": "Exquisa Fitline 0,2 %", "kcal": 62, "eiweiss": 10.4, "kh": 3.5, "fett": 0.2, "gEL": 15, "gTL": 6, "alias": ["exquisa fitline", "fitline"], "gesFett": 0.1},
 {"name": "Schmand 24 %", "kcal": 240, "eiweiss": 2.4, "kh": 3.3, "fett": 24, "gEL": 15, "gTL": 6, "alias": ["schmand"], "bild": {"datei": "schmand-24.jpg", "code": "4388844018549", "produkt": "Schmand 24% Fett", "marke": "REWE"}, "gesFett": 16.3},
 {"name": "Saure Sahne 10 %", "kcal": 115, "eiweiss": 3, "kh": 4, "fett": 10, "gEL": 15, "gTL": 6, "alias": ["saure sahne"], "bild": {"datei": "saure-sahne-10.jpg", "code": "20223632", "produkt": "Saure Sahne  10%", "marke": "Landfein"}, "gesFett": 6.7},
 {"name": "Creme fraîche 30 %", "kcal": 292, "eiweiss": 2.4, "kh": 2.6, "fett": 30, "gEL": 15, "gTL": 6, "alias": ["creme fraiche"], "bild": {"datei": "creme-fra-che-30.jpg", "code": "4061458038584", "produkt": "Crème fraîche, 30 % Fett", "marke": "Milsani"}, "gesFett": 20},
@@ -240,5 +240,10 @@
 {"name": "Sesamöl", "kcal": 884.0, "eiweiss": 0.0, "kh": 0.0, "fett": 100.0, "dichte": 0.92, "gEL": 12.0, "gTL": 4.5, "alias": [], "bild": {"datei": "sesamoel.jpg", "code": "4006040202516", "produkt": "Sesamöl", "marke": "Rapunzel"}, "gesFett": 16},
 {"name": "Mozzarella light, gerieben", "kcal": 270.0, "eiweiss": 30.0, "kh": 0.5, "fett": 16.0, "gEL": 10.0, "alias": ["geriebener mozzarella light"]},
 {"name": "Mandelmehl, naturbelassen", "kcal": 622.0, "eiweiss": 26.2, "kh": 10.0, "fett": 50.2, "gEL": 8.0, "alias": [], "bild": {"datei": "mandelmehl-naturbelassen.jpg", "code": "4044019390666", "produkt": "Mandelmehl", "marke": "MorgenLand"}, "gesFett": 4.4, "ballast": 13},
-{"name": "Worcestersauce", "kcal": 97, "eiweiss": 0.7, "kh": 22, "fett": 0.7, "gEL": 16, "gTL": 5, "dichte": 1.05, "alias": ["worcestershiresauce", "worcestersosse"], "gesFett": 0.3}
+{"name": "Worcestersauce", "kcal": 97, "eiweiss": 0.7, "kh": 22, "fett": 0.7, "gEL": 16, "gTL": 5, "dichte": 1.05, "alias": ["worcestershiresauce", "worcestersosse"], "gesFett": 0.3},
+{"name": "Lidl Kochschinken", "kcal": 115, "eiweiss": 20, "kh": 2, "fett": 3, "gStueck": 12.5, "alias": ["kochschinken lidl", "dulano kochschinken", "kochschinken vom lidl"]},
+{"name": "Soja-Crispies mit Kakao", "kcal": 362, "eiweiss": 58, "kh": 28.2, "fett": 1.9, "alias": ["soja crispies", "soja-crispies", "soja protein crispies"], "ballast": 1.8},
+{"name": "Kakao-Nibs", "kcal": 662, "eiweiss": 14, "kh": 24, "fett": 57, "gEL": 10, "alias": ["kakaonibs", "kakao nibs"], "gesFett": 21, "ballast": 11.2},
+{"name": "Veggie-Salami", "kcal": 267, "eiweiss": 30.6, "kh": 5.1, "fett": 13.3, "alias": ["vegane salami"]},
+{"name": "Zuckerfreie Schokodrops", "kcal": 420, "eiweiss": 7, "kh": 34, "fett": 38, "alias": ["zuckerfreie schoko drops"]}
 ]}

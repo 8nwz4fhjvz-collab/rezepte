@@ -626,20 +626,20 @@
    "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1685.0,
+     "kcal": 1693.84,
      "eiweiss": 171.0,
      "kh": 132.0,
-     "fett": 50.0,
-     "gesFett": 26.0,
+     "fett": 51.0,
+     "gesFett": 26.07,
      "ballast": 7.5
     },
     "portion": {
-     "kcal": 422.0,
-     "eiweiss": 43.0,
+     "kcal": 423.46,
+     "eiweiss": 42.75,
      "kh": 33.0,
-     "fett": 12.4,
-     "gesFett": 6.5,
-     "ballast": 1.9
+     "fett": 12.75,
+     "gesFett": 6.518,
+     "ballast": 1.875
     }
    },
    "zutaten": [
@@ -718,7 +718,14 @@
      "name": "etwas Ölspray",
      "optional": true,
      "gruppe": "Knoblauch-Käse-Hähnchen",
-     "weg": true
+     "weg": true,
+     "menge": 1,
+     "einheit": "g",
+     "zusatz": "ca. {1} g angenommen",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 1
+     }
     },
     {
      "menge": 100.0,
@@ -755,7 +762,8 @@
       "g": 30.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 0.5,
@@ -1047,7 +1055,8 @@
       "g": 75.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 25.0,
@@ -1294,7 +1303,8 @@
       "g": 80.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 25.0,
@@ -1408,19 +1418,19 @@
    "hauptzutat": "Barilla Protein+ Fusilli",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2070.0,
-     "eiweiss": 210.0,
-     "kh": 198.0,
+     "kcal": 2074.5,
+     "eiweiss": 212.1,
+     "kh": 195.75,
      "fett": 45.0,
      "gesFett": 20.0,
      "ballast": 16.0
     },
     "portion": {
-     "kcal": 520.0,
-     "eiweiss": 52.0,
-     "kh": 49.0,
-     "fett": 11.0,
-     "gesFett": 5.1,
+     "kcal": 518.625,
+     "eiweiss": 53.025,
+     "kh": 48.938,
+     "fett": 11.25,
+     "gesFett": 5.0,
      "ballast": 4.0
     }
    },
@@ -1504,7 +1514,9 @@
       "db": "Exquisa Fitline 0,2 %",
       "g": 150.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true,
+     "tausch": "frischkaese"
     },
     {
      "menge": 100.0,
@@ -1519,7 +1531,14 @@
     },
     {
      "name": "etwas Ölspray",
-     "weg": true
+     "weg": true,
+     "menge": 2,
+     "einheit": "g",
+     "zusatz": "ca. {2} g, bereits eingerechnet",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 2
+     }
     },
     {
      "menge": 1.0,
@@ -2033,7 +2052,8 @@
       "g": 15.0
      },
      "tausch": "frischkaese",
-     "weg": true
+     "weg": true,
+     "frischwahl": true
     },
     {
      "menge": 50.0,
@@ -2487,19 +2507,19 @@
    "hauptzutat": "gefrorene Erdbeeren",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 215.0,
-     "eiweiss": 28.0,
-     "kh": 15.0,
-     "fett": 3.7,
-     "gesFett": 0.7,
+     "kcal": 285.0,
+     "eiweiss": 29.0,
+     "kh": 22.35,
+     "fett": 7.4,
+     "gesFett": 2.76,
      "ballast": 5.3
     },
     "portion": {
-     "kcal": 215.0,
-     "eiweiss": 28.0,
-     "kh": 15.0,
-     "fett": 3.7,
-     "gesFett": 0.7,
+     "kcal": 285.0,
+     "eiweiss": 29.0,
+     "kh": 22.35,
+     "fett": 7.4,
+     "gesFett": 2.76,
      "ballast": 5.3
     }
    },
@@ -2562,15 +2582,27 @@
     },
     {
      "name": "frische Erdbeeren",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {50} g angenommen",
      "gruppe": "Topping (optional)",
-     "weg": true
+     "weg": true,
+     "menge": 50,
+     "einheit": "g",
+     "nw": {
+      "db": "Erdbeeren",
+      "g": 50
+     }
     },
     {
      "name": "Light-Schokodrops",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {10} g angenommen",
      "gruppe": "Topping (optional)",
-     "weg": true
+     "weg": true,
+     "menge": 10,
+     "einheit": "g",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 10
+     }
     }
    ],
    "zubereitung": [
@@ -2792,20 +2824,20 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1345.0,
-     "eiweiss": 104.0,
-     "kh": 80.0,
-     "fett": 66.0,
+     "kcal": 1249.0,
+     "eiweiss": 107.8,
+     "kh": 78.0,
+     "fett": 54.4,
      "gesFett": 38.0,
      "ballast": 10.0
     },
     "portion": {
-     "kcal": 170.0,
-     "eiweiss": 13.0,
-     "kh": 10.0,
-     "fett": 8.3,
-     "gesFett": 4.7,
-     "ballast": 1.2
+     "kcal": 156.125,
+     "eiweiss": 13.475,
+     "kh": 9.75,
+     "fett": 6.8,
+     "gesFett": 4.75,
+     "ballast": 1.25
     }
    },
    "zutaten": [
@@ -2824,15 +2856,17 @@
     {
      "menge": 200.0,
      "einheit": "g",
-     "name": "Frischkäse",
-     "zusatz": "fettreduziert",
+     "name": "Exquisa Fitline 0,2 %",
+     "zusatz": "fettreduziert; statt Frischkäse light",
      "gruppe": "Cheesecake-Masse",
      "nw": {
-      "db": "Frischkäse light",
-      "g": 200.0,
-      "unsicher": true
+      "db": "Exquisa Fitline 0,2 %",
+      "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "frischkaese",
+     "schluessel": "Frischkäse",
+     "frischwahl": true
     },
     {
      "menge": 2.0,
@@ -2953,19 +2987,19 @@
    "hauptzutat": "normale Bagels",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1810.0,
-     "eiweiss": 155.0,
-     "kh": 173.0,
+     "kcal": 1815.0,
+     "eiweiss": 156.0,
+     "kh": 174.0,
      "fett": 51.0,
      "gesFett": 21.0,
      "ballast": 8.0
     },
     "portion": {
-     "kcal": 453.0,
+     "kcal": 453.75,
      "eiweiss": 39.0,
-     "kh": 43.0,
-     "fett": 12.8,
-     "gesFett": 5.2,
+     "kh": 43.5,
+     "fett": 12.75,
+     "gesFett": 5.25,
      "ballast": 2.0
     }
    },
@@ -3054,28 +3088,30 @@
     {
      "menge": 100.0,
      "einheit": "g",
-     "name": "Puten-Bacon oder magerer Kochschinken",
+     "name": "Kochschinken vom Lidl",
      "zusatz": "ca. {8} Scheiben",
      "gruppe": "Bagels & Belag",
      "nw": {
-      "db": "Kochschinken",
-      "g": 100.0,
-      "unsicher": true
+      "db": "Lidl Kochschinken",
+      "g": 100.0
      },
-     "weg": true
+     "weg": true,
+     "schluessel": "Puten-Bacon oder magerer Kochschinken",
+     "tausch": "aufschnitt"
     },
     {
      "menge": 4.0,
      "einheit": "Scheiben",
-     "name": "light Cheddar oder light Käse",
-     "zusatz": "ca. {80} g",
+     "name": "Light-Cheddar",
+     "zusatz": "oder light Käse, {4} Scheiben, ca. {80} g",
      "gruppe": "Bagels & Belag",
      "nw": {
       "db": "Cheddar light",
-      "g": 80.0,
-      "unsicher": true
+      "g": 80.0
      },
-     "weg": true
+     "weg": true,
+     "schluessel": "light Cheddar oder light Käse",
+     "tausch": "scheibenkaese"
     }
    ],
    "zubereitung": [
@@ -3566,20 +3602,20 @@
    "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2615.0,
-     "eiweiss": 294.0,
-     "kh": 220.0,
-     "fett": 58.0,
-     "gesFett": 31.0,
+     "kcal": 2575.84,
+     "eiweiss": 295.9,
+     "kh": 219.0,
+     "fett": 53.2,
+     "gesFett": 31.07,
      "ballast": 17.0
     },
     "portion": {
-     "kcal": 327.0,
-     "eiweiss": 37.0,
-     "kh": 28.0,
-     "fett": 7.2,
-     "gesFett": 3.9,
-     "ballast": 2.1
+     "kcal": 321.98,
+     "eiweiss": 36.987,
+     "kh": 27.375,
+     "fett": 6.65,
+     "gesFett": 3.884,
+     "ballast": 2.125
     }
    },
    "weiterePortion": {
@@ -3677,14 +3713,17 @@
     {
      "menge": 100.0,
      "einheit": "g",
-     "name": "Light-Frischkäse",
+     "name": "Exquisa Fitline 0,2 %",
      "gruppe": "Füllung",
      "nw": {
-      "db": "Frischkäse light",
+      "db": "Exquisa Fitline 0,2 %",
       "g": 100.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "schluessel": "Light-Frischkäse",
+     "zusatz": "statt Light-Frischkäse",
+     "frischwahl": true
     },
     {
      "menge": 200.0,
@@ -3712,7 +3751,14 @@
      "name": "etwas Ölspray",
      "optional": true,
      "gruppe": "Füllung",
-     "weg": true
+     "weg": true,
+     "menge": 1,
+     "einheit": "g",
+     "zusatz": "ca. {1} g angenommen",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 1
+     }
     },
     {
      "menge": 1.0,
@@ -3963,20 +4009,20 @@
    "hauptzutat": "Light-Hackfleisch",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2170.0,
-     "eiweiss": 179.0,
-     "kh": 198.0,
-     "fett": 66.0,
-     "gesFett": 32.0,
+     "kcal": 2139.68,
+     "eiweiss": 180.9,
+     "kh": 197.0,
+     "fett": 62.2,
+     "gesFett": 32.14,
      "ballast": 23.0
     },
     "portion": {
-     "kcal": 435.0,
-     "eiweiss": 36.0,
-     "kh": 40.0,
-     "fett": 13.0,
-     "gesFett": 6.3,
-     "ballast": 4.5
+     "kcal": 427.936,
+     "eiweiss": 36.18,
+     "kh": 39.4,
+     "fett": 12.44,
+     "gesFett": 6.428,
+     "ballast": 4.6
     }
    },
    "zutaten": [
@@ -4031,13 +4077,16 @@
     {
      "menge": 100.0,
      "einheit": "g",
-     "name": "Frischkäse light",
+     "name": "Exquisa Fitline 0,2 %",
      "nw": {
-      "db": "Frischkäse light",
+      "db": "Exquisa Fitline 0,2 %",
       "g": 100.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "schluessel": "Frischkäse light",
+     "zusatz": "statt Frischkäse light",
+     "frischwahl": true
     },
     {
      "menge": 0.5,
@@ -4076,7 +4125,14 @@
     },
     {
      "name": "etwas Ölspray",
-     "weg": true
+     "weg": true,
+     "menge": 2,
+     "einheit": "g",
+     "zusatz": "ca. {2} g angenommen",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 2
+     }
     },
     {
      "name": "Salz, Pfeffer, Paprikapulver edelsüß, Paprikapulver rosenscharf",
@@ -4447,20 +4503,20 @@
    "hauptzutat": "Pasta",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1900.0,
-     "eiweiss": 169.0,
-     "kh": 207.0,
+     "kcal": 1905.25,
+     "eiweiss": 171.45,
+     "kh": 204.375,
      "fett": 39.0,
      "gesFett": 18.0,
      "ballast": 26.0
     },
     "portion": {
-     "kcal": 475.0,
-     "eiweiss": 42.0,
-     "kh": 52.0,
-     "fett": 10.0,
-     "gesFett": 4.6,
-     "ballast": 6.4
+     "kcal": 476.312,
+     "eiweiss": 42.862,
+     "kh": 51.094,
+     "fett": 9.75,
+     "gesFett": 4.5,
+     "ballast": 6.5
     }
    },
    "zutaten": [
@@ -4541,7 +4597,8 @@
       "g": 175.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 100.0,
@@ -4553,14 +4610,15 @@
     {
      "menge": 100.0,
      "einheit": "g",
-     "name": "High-Protein-Streukäse",
-     "zusatz": "z. B. Arla Finello High Protein",
+     "name": "Light-Streukäse",
+     "zusatz": "statt High-Protein-Streukäse (z. B. Arla Finello)",
      "nw": {
       "db": "Light-Streukäse",
-      "g": 100.0,
-      "unsicher": true
+      "g": 100.0
      },
-     "weg": true
+     "weg": true,
+     "schluessel": "High-Protein-Streukäse",
+     "tausch": "kaese"
     },
     {
      "name": "Salz, Pfeffer, Paprikapulver, Knoblauchpulver",
@@ -4649,7 +4707,8 @@
       "g": 65.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 1.0,
@@ -4685,10 +4744,16 @@
     },
     {
      "name": "Geschmackspulver",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "1 Scoop",
      "optional": true,
      "gruppe": "Creme",
-     "weg": true
+     "weg": true,
+     "menge": 3,
+     "einheit": "g",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     }
     },
     {
      "menge": 42.0,
@@ -4763,10 +4828,10 @@
     {
      "titel": "Mit TK-Himbeeren",
      "naehrwerte": {
-      "kcal": 440.0,
-      "eiweiss": 38.0,
-      "kh": 51.0,
-      "fett": 7.5,
+      "kcal": 448.79,
+      "eiweiss": 38.937,
+      "kh": 50.565,
+      "fett": 7.515,
       "gesFett": 2.6,
       "ballast": 10.0
      }
@@ -4790,10 +4855,10 @@
       }
      ],
      "naehrwerte": {
-      "kcal": 505.0,
-      "eiweiss": 38.0,
-      "kh": 57.0,
-      "fett": 8.0,
+      "kcal": 513.79,
+      "eiweiss": 38.937,
+      "kh": 56.565,
+      "fett": 8.015,
       "gesFett": 2.7,
       "ballast": 9.2
      }
@@ -4911,8 +4976,14 @@
     },
     {
      "name": "Ölspray + Paprikapulver",
-     "ohneNw": true,
-     "weg": true
+     "weg": true,
+     "menge": 2,
+     "einheit": "g",
+     "zusatz": "ca. {2} g, bereits eingerechnet",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 2
+     }
     },
     {
      "menge": 150.0,
@@ -4988,19 +5059,19 @@
    "hauptzutat": "Protein-Wraps",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 640.0,
+     "kcal": 648.84,
      "eiweiss": 64.0,
      "kh": 33.0,
-     "fett": 26.0,
-     "gesFett": 13.0,
+     "fett": 27.0,
+     "gesFett": 13.07,
      "ballast": 11.0
     },
     "portion": {
-     "kcal": 640.0,
+     "kcal": 648.84,
      "eiweiss": 64.0,
      "kh": 33.0,
-     "fett": 26.0,
-     "gesFett": 13.0,
+     "fett": 27.0,
+     "gesFett": 13.07,
      "ballast": 11.0
     }
    },
@@ -5058,7 +5129,14 @@
     {
      "name": "etwas Ölspray",
      "optional": true,
-     "weg": true
+     "weg": true,
+     "menge": 1,
+     "einheit": "g",
+     "zusatz": "ca. {1} g angenommen",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 1
+     }
     }
    ],
    "zubereitung": [
@@ -5636,7 +5714,8 @@
       "g": 50.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 60.0,
@@ -6244,18 +6323,18 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 920.0,
-     "eiweiss": 64.0,
-     "kh": 89.0,
-     "fett": 32.0,
+     "kcal": 856.0,
+     "eiweiss": 65.2,
+     "kh": 89.25,
+     "fett": 24.1,
      "gesFett": 20.0,
      "ballast": 9.5
     },
     "portion": {
-     "kcal": 184.0,
-     "eiweiss": 12.8,
-     "kh": 18.0,
-     "fett": 6.4,
+     "kcal": 171.2,
+     "eiweiss": 13.04,
+     "kh": 17.85,
+     "fett": 4.82,
      "gesFett": 4.0,
      "ballast": 1.9
     }
@@ -6312,15 +6391,13 @@
     },
     {
      "menge": 15,
-     "mengeBis": 30,
-     "einheit": "g",
+     "einheit": "ml",
      "name": "Milch 1,5 %",
-     "zusatz": "1–2 EL; nach Bedarf",
+     "zusatz": "10–15 ml, nach Bedarf",
      "gruppe": "Boden",
      "nw": {
       "db": "Milch 1,5 %",
-      "g": 15.0,
-      "unsicher": true
+      "g": 15.0
      },
      "weg": "basis"
     },
@@ -6339,15 +6416,17 @@
     {
      "menge": 50.0,
      "einheit": "g",
-     "name": "Milbona Frischkäse Balance",
+     "name": "Exquisa Fitline 0,2 %",
      "zusatz": "im Original leichter Frischkäse",
      "gruppe": "Cheesecake-Creme",
      "nw": {
-      "db": "Milbona Frischkäse Balance",
+      "db": "Exquisa Fitline 0,2 %",
       "g": 50.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "schluessel": "Milbona Frischkäse Balance",
+     "frischwahl": true
     },
     {
      "menge": 10,
@@ -6407,14 +6486,12 @@
     },
     {
      "menge": 45,
-     "mengeBis": 75,
-     "einheit": "g",
+     "einheit": "ml",
      "name": "Milch 1,5 %",
      "gruppe": "Schoko-Topping",
      "nw": {
       "db": "Milch 1,5 %",
-      "g": 45.0,
-      "unsicher": true
+      "g": 45.0
      },
      "weg": "basis",
      "zusatz": "3–5 EL"
@@ -6956,20 +7033,20 @@
    "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2530.0,
-     "eiweiss": 266.0,
-     "kh": 159.0,
-     "fett": 91.0,
-     "gesFett": 44.0,
+     "kcal": 2462.96,
+     "eiweiss": 267.92,
+     "kh": 159.4,
+     "fett": 82.36,
+     "gesFett": 44.28,
      "ballast": 11.0
     },
     "portion": {
-     "kcal": 630.0,
-     "eiweiss": 67.0,
-     "kh": 40.0,
-     "fett": 23.0,
-     "gesFett": 11.0,
-     "ballast": 2.6
+     "kcal": 615.74,
+     "eiweiss": 66.98,
+     "kh": 39.85,
+     "fett": 20.59,
+     "gesFett": 11.07,
+     "ballast": 2.75
     }
    },
    "zutaten": [
@@ -7024,10 +7101,16 @@
     },
     {
      "name": "etwas Ölspray",
-     "zusatz": "im Original 1 TL Olivenöl",
+     "zusatz": "ca. {4} g angenommen (im Original 1 TL Olivenöl)",
      "optional": true,
      "gruppe": "Hähnchen-Pizza-Füllung",
-     "weg": true
+     "weg": true,
+     "menge": 4,
+     "einheit": "g",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 4
+     }
     },
     {
      "menge": 80.0,
@@ -7079,15 +7162,17 @@
     {
      "menge": 80.0,
      "einheit": "g",
-     "name": "Milbona Frischkäse Balance",
+     "name": "Exquisa Fitline 0,2 %",
      "zusatz": "im Original Light-Frischkäse",
      "gruppe": "Hähnchen-Pizza-Füllung",
      "nw": {
-      "db": "Milbona Frischkäse Balance",
+      "db": "Exquisa Fitline 0,2 %",
       "g": 80.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "schluessel": "Milbona Frischkäse Balance",
+     "frischwahl": true
     },
     {
      "menge": 0.6667,
@@ -7227,20 +7312,20 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1532.0,
-     "eiweiss": 189.09,
-     "kh": 109.19,
-     "fett": 34.12,
-     "gesFett": 16.16,
+     "kcal": 1864.84,
+     "eiweiss": 198.317,
+     "kh": 122.98,
+     "fett": 58.435,
+     "gesFett": 31.01,
      "ballast": 1.8
     },
     "portion": {
-     "kcal": 153.2,
-     "eiweiss": 19.009,
-     "kh": 11.019,
-     "fett": 3.412,
-     "gesFett": 1.616,
-     "ballast": 0.2
+     "kcal": 186.484,
+     "eiweiss": 19.832,
+     "kh": 12.298,
+     "fett": 5.844,
+     "gesFett": 3.101,
+     "ballast": 0.18
     }
    },
    "zutaten": [
@@ -7265,7 +7350,9 @@
       "db": "Exquisa Fitline 0,2 %",
       "g": 400.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true,
+     "tausch": "frischkaese"
     },
     {
      "menge": 1.0,
@@ -7303,9 +7390,15 @@
     },
     {
      "name": "Flavour Powder Waldfruchtkäsekuchen",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "1 Scoop",
      "gruppe": "Cheesecake",
-     "weg": true
+     "weg": true,
+     "menge": 3,
+     "einheit": "g",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     }
     },
     {
      "menge": 15.0,
@@ -7331,9 +7424,15 @@
     },
     {
      "name": "Raffaellos",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {5} Stück à 10 g angenommen",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 50,
+     "einheit": "g",
+     "nw": {
+      "db": "Raffaello",
+      "g": 50
+     }
     }
    ],
    "zubereitung": [
@@ -7390,20 +7489,20 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2160.0,
-     "eiweiss": 121.0,
-     "kh": 323.0,
-     "fett": 35.0,
+     "kcal": 2166.84,
+     "eiweiss": 121.027,
+     "kh": 323.54,
+     "fett": 35.015,
      "gesFett": 17.0,
      "ballast": 21.0
     },
     "portion": {
-     "kcal": 360.0,
-     "eiweiss": 20.0,
-     "kh": 54.0,
-     "fett": 6.0,
-     "gesFett": 2.9,
-     "ballast": 3.4
+     "kcal": 361.14,
+     "eiweiss": 20.171,
+     "kh": 53.923,
+     "fett": 5.836,
+     "gesFett": 2.833,
+     "ballast": 3.5
     }
    },
    "zutaten": [
@@ -7458,8 +7557,14 @@
     },
     {
      "name": "Flavor Powder nach Geschmack",
-     "zusatz": "im Video: Spekulatius-Geschmack",
-     "weg": true
+     "zusatz": "1 Scoop",
+     "weg": true,
+     "menge": 3,
+     "einheit": "g",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     }
     },
     {
      "name": "etwas Vanillepaste",
@@ -7527,20 +7632,20 @@
    "hauptzutat": "ungesüßte Mandelmilch",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 366.0,
-     "eiweiss": 55.0,
-     "kh": 8.9,
-     "fett": 10.6,
-     "gesFett": 3.4,
-     "ballast": 6.8
+     "kcal": 516.3,
+     "eiweiss": 62.4,
+     "kh": 19.82,
+     "fett": 18.89,
+     "gesFett": 7.465,
+     "ballast": 7.54
     },
     "portion": {
-     "kcal": 183.0,
-     "eiweiss": 28.0,
-     "kh": 4.5,
-     "fett": 5.3,
-     "gesFett": 1.7,
-     "ballast": 3.4
+     "kcal": 258.15,
+     "eiweiss": 31.2,
+     "kh": 9.91,
+     "fett": 9.445,
+     "gesFett": 3.732,
+     "ballast": 3.77
     }
    },
    "zutaten": [
@@ -7609,21 +7714,39 @@
     },
     {
      "name": "kleine Schokodrops",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {15} g angenommen",
      "gruppe": "Mix-in",
-     "weg": true
+     "weg": true,
+     "menge": 15,
+     "einheit": "g",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 15
+     }
     },
     {
      "name": "Soja-Crispies mit Kakao",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {10} g angenommen",
      "gruppe": "Topping (optional)",
-     "weg": true
+     "weg": true,
+     "menge": 10,
+     "einheit": "g",
+     "nw": {
+      "db": "Soja-Crispies mit Kakao",
+      "g": 10
+     }
     },
     {
      "name": "Kakao-Nibs",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {5} g angenommen",
      "gruppe": "Topping (optional)",
-     "weg": true
+     "weg": true,
+     "menge": 5,
+     "einheit": "g",
+     "nw": {
+      "db": "Kakao-Nibs",
+      "g": 5
+     }
     }
    ],
    "zubereitung": [
@@ -7688,20 +7811,20 @@
    "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2120.0,
-     "eiweiss": 207.0,
-     "kh": 192.0,
+     "kcal": 2126.0,
+     "eiweiss": 209.8,
+     "kh": 189.0,
      "fett": 45.0,
      "gesFett": 17.0,
      "ballast": 21.5
     },
     "portion": {
-     "kcal": 530.0,
-     "eiweiss": 52.0,
-     "kh": 48.0,
-     "fett": 11.0,
-     "gesFett": 4.3,
-     "ballast": 5.4
+     "kcal": 531.5,
+     "eiweiss": 52.45,
+     "kh": 47.25,
+     "fett": 11.25,
+     "gesFett": 4.25,
+     "ballast": 5.375
     }
    },
    "zutaten": [
@@ -7758,7 +7881,8 @@
       "g": 200.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 250.0,
@@ -8207,17 +8331,17 @@
    "hauptzutat": "Schoko-Proteinpudding",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 460.0,
-     "eiweiss": 54.0,
-     "kh": 34.0,
+     "kcal": 466.0,
+     "eiweiss": 56.8,
+     "kh": 31.0,
      "fett": 9.4,
      "gesFett": 4.9,
      "ballast": 4.9
     },
     "portion": {
-     "kcal": 460.0,
-     "eiweiss": 54.0,
-     "kh": 34.0,
+     "kcal": 466.0,
+     "eiweiss": 56.8,
+     "kh": 31.0,
      "fett": 9.4,
      "gesFett": 4.9,
      "ballast": 4.9
@@ -8246,7 +8370,8 @@
       "g": 200.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 20.0,
@@ -8843,20 +8968,20 @@
    "hauptzutat": "Skyr natur",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 770.0,
-     "eiweiss": 70.0,
-     "kh": 109.0,
+     "kcal": 775.4,
+     "eiweiss": 72.52,
+     "kh": 106.3,
      "fett": 4.2,
      "gesFett": 1.1,
      "ballast": 10.0
     },
     "portion": {
-     "kcal": 96.0,
-     "eiweiss": 8.7,
-     "kh": 13.6,
-     "fett": 0.5,
-     "gesFett": 0.1,
-     "ballast": 1.3
+     "kcal": 96.925,
+     "eiweiss": 9.065,
+     "kh": 13.287,
+     "fett": 0.525,
+     "gesFett": 0.138,
+     "ballast": 1.25
     }
    },
    "weiterePortion": {
@@ -8914,7 +9039,8 @@
       "g": 150.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 25.0,
@@ -8959,7 +9085,8 @@
       "g": 30.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 6.0,
@@ -9376,7 +9503,8 @@
       "g": 80.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "frischwahl": true
     },
     {
      "menge": 1.5,
@@ -9941,20 +10069,20 @@
    "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 545.0,
+     "kcal": 553.84,
      "eiweiss": 106.0,
      "kh": 12.0,
-     "fett": 4.6,
-     "gesFett": 1.6,
+     "fett": 5.6,
+     "gesFett": 1.67,
      "ballast": 1.5
     },
     "portion": {
-     "kcal": 273.0,
+     "kcal": 276.92,
      "eiweiss": 53.0,
      "kh": 6.0,
-     "fett": 2.3,
-     "gesFett": 0.8,
-     "ballast": 0.8
+     "fett": 2.8,
+     "gesFett": 0.835,
+     "ballast": 0.75
     }
    },
    "zutaten": [
@@ -10017,7 +10145,14 @@
      "name": "etwas Ölspray",
      "optional": true,
      "gruppe": "Hähnchen-Füllung",
-     "weg": true
+     "weg": true,
+     "menge": 1,
+     "einheit": "g",
+     "zusatz": "ca. {1} g angenommen",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 1
+     }
     },
     {
      "menge": 100.0,
@@ -10121,20 +10256,20 @@
    "hauptzutat": "Hüttenkäse",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 405.0,
-     "eiweiss": 47.0,
-     "kh": 14.0,
-     "fett": 17.0,
-     "gesFett": 11.0,
-     "ballast": 4.2
+     "kcal": 504.1,
+     "eiweiss": 50.8,
+     "kh": 22.31,
+     "fett": 22.345,
+     "gesFett": 14.015,
+     "ballast": 4.29
     },
     "portion": {
-     "kcal": 405.0,
-     "eiweiss": 47.0,
-     "kh": 14.0,
-     "fett": 17.0,
-     "gesFett": 11.0,
-     "ballast": 4.2
+     "kcal": 504.1,
+     "eiweiss": 50.8,
+     "kh": 22.31,
+     "fett": 22.345,
+     "gesFett": 14.015,
+     "ballast": 4.29
     }
    },
    "zutaten": [
@@ -10196,15 +10331,27 @@
     },
     {
      "name": "Zartbitterschokolade, geschmolzen",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {15} g angenommen",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 15,
+     "einheit": "g",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 15
+     }
     },
     {
      "name": "Soja-Crispies mit Kakao",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {5} g angenommen",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 5,
+     "einheit": "g",
+     "nw": {
+      "db": "Soja-Crispies mit Kakao",
+      "g": 5
+     }
     }
    ],
    "zubereitung": [
@@ -10859,19 +11006,19 @@
    "hauptzutat": "Knöpfle",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2150.0,
-     "eiweiss": 164.0,
-     "kh": 213.0,
-     "fett": 65.0,
-     "gesFett": 27.0,
+     "kcal": 2119.68,
+     "eiweiss": 165.9,
+     "kh": 212.0,
+     "fett": 61.2,
+     "gesFett": 27.14,
      "ballast": 30.0
     },
     "portion": {
-     "kcal": 1070.0,
-     "eiweiss": 82.0,
-     "kh": 107.0,
-     "fett": 33.0,
-     "gesFett": 14.0,
+     "kcal": 1059.84,
+     "eiweiss": 82.95,
+     "kh": 106.0,
+     "fett": 30.6,
+     "gesFett": 13.57,
      "ballast": 15.0
     }
    },
@@ -10956,13 +11103,16 @@
     {
      "menge": 100.0,
      "einheit": "g",
-     "name": "Frischkäse light",
+     "name": "Exquisa Fitline 0,2 %",
      "nw": {
-      "db": "Frischkäse light",
+      "db": "Exquisa Fitline 0,2 %",
       "g": 100.0
      },
      "tausch": "frischkaese",
-     "weg": "basis"
+     "weg": "basis",
+     "schluessel": "Frischkäse light",
+     "zusatz": "statt Frischkäse light",
+     "frischwahl": true
     },
     {
      "menge": 60.0,
@@ -10978,7 +11128,14 @@
     },
     {
      "name": "etwas Ölspray",
-     "weg": true
+     "weg": true,
+     "menge": 2,
+     "einheit": "g",
+     "zusatz": "ca. {2} g angenommen",
+     "nw": {
+      "db": "Rapsöl",
+      "g": 2
+     }
     },
     {
      "name": "Salz, Pfeffer, Paprikapulver edelsüß, Paprikapulver rosenscharf",
@@ -11044,20 +11201,20 @@
    "hauptzutat": "Lidl Rinderhack light",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2492.59,
-     "eiweiss": 187.24,
-     "kh": 216.39,
-     "fett": 93.24,
-     "gesFett": 35.1,
-     "ballast": 18.0
+     "kcal": 2498.09,
+     "eiweiss": 187.315,
+     "kh": 217.59,
+     "fett": 93.28,
+     "gesFett": 35.105,
+     "ballast": 18.055
     },
     "portion": {
-     "kcal": 623.15,
-     "eiweiss": 47.06,
-     "kh": 53.85,
-     "fett": 23.06,
-     "gesFett": 8.73,
-     "ballast": 4.4
+     "kcal": 624.523,
+     "eiweiss": 46.829,
+     "kh": 54.398,
+     "fett": 23.32,
+     "gesFett": 8.776,
+     "ballast": 4.514
     }
    },
    "zutaten": [
@@ -11244,7 +11401,14 @@
      "name": "etwas Sriracha",
      "optional": true,
      "gruppe": "Rührei & Burritos",
-     "weg": true
+     "weg": true,
+     "menge": 5,
+     "einheit": "g",
+     "zusatz": "ca. {5} g angenommen",
+     "nw": {
+      "db": "Sriracha",
+      "g": 5
+     }
     }
    ],
    "zubereitung": [
@@ -11307,20 +11471,20 @@
    "hauptzutat": "festkochende Kartoffeln",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 1605.0,
-     "eiweiss": 148.0,
-     "kh": 132.0,
-     "fett": 49.0,
-     "gesFett": 21.0,
-     "ballast": 18.0
+     "kcal": 1610.5,
+     "eiweiss": 148.075,
+     "kh": 133.2,
+     "fett": 49.04,
+     "gesFett": 21.005,
+     "ballast": 18.055
     },
     "portion": {
-     "kcal": 401.0,
-     "eiweiss": 37.0,
-     "kh": 33.0,
-     "fett": 12.4,
-     "gesFett": 5.3,
-     "ballast": 4.4
+     "kcal": 402.625,
+     "eiweiss": 37.019,
+     "kh": 33.3,
+     "fett": 12.26,
+     "gesFett": 5.251,
+     "ballast": 4.514
     }
    },
    "zutaten": [
@@ -11534,7 +11698,14 @@
      "name": "etwas Sriracha",
      "optional": true,
      "gruppe": "Topping & Taco-Dip",
-     "weg": true
+     "weg": true,
+     "menge": 5,
+     "einheit": "g",
+     "zusatz": "ca. {5} g angenommen",
+     "nw": {
+      "db": "Sriracha",
+      "g": 5
+     }
     }
    ],
    "zubereitung": [
@@ -11720,19 +11891,19 @@
    "hauptzutat": "gekochte Eier",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 525.0,
-     "eiweiss": 41.0,
-     "kh": 13.0,
-     "fett": 31.0,
-     "gesFett": 11.0,
+     "kcal": 579.0,
+     "eiweiss": 41.6,
+     "kh": 17.6,
+     "fett": 34.5,
+     "gesFett": 13.01,
      "ballast": 10.0
     },
     "portion": {
-     "kcal": 265.0,
-     "eiweiss": 21.0,
-     "kh": 6.4,
-     "fett": 15.0,
-     "gesFett": 5.7,
+     "kcal": 289.5,
+     "eiweiss": 20.8,
+     "kh": 8.8,
+     "fett": 17.25,
+     "gesFett": 6.505,
      "ballast": 5.0
     }
    },
@@ -11782,8 +11953,14 @@
     },
     {
      "name": "Schokodrops zum Toppen",
-     "zusatz": "Menge nicht angegeben",
-     "weg": true
+     "zusatz": "ca. {10} g angenommen, {p:5} g pro Portion",
+     "weg": true,
+     "menge": 10,
+     "einheit": "g",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 10
+     }
     }
    ],
    "zubereitung": [
@@ -12168,20 +12345,20 @@
    "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 820.0,
-     "eiweiss": 72.0,
-     "kh": 120.0,
-     "fett": 3.6,
-     "gesFett": 0.9,
-     "ballast": 7.9
+     "kcal": 1074.8,
+     "eiweiss": 97.44,
+     "kh": 127.84,
+     "fett": 16.52,
+     "gesFett": 0.98,
+     "ballast": 10.06
     },
     "portion": {
-     "kcal": 410.0,
-     "eiweiss": 36.0,
-     "kh": 60.0,
-     "fett": 1.8,
-     "gesFett": 0.5,
-     "ballast": 3.9
+     "kcal": 537.4,
+     "eiweiss": 48.72,
+     "kh": 63.92,
+     "fett": 8.26,
+     "gesFett": 0.49,
+     "ballast": 5.03
     }
    },
    "zutaten": [
@@ -12229,21 +12406,39 @@
     },
     {
      "name": "Tomatensoße",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {80} g angenommen, {p:40} g pro Schale",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 80,
+     "einheit": "g",
+     "nw": {
+      "db": "Pizzasoße",
+      "g": 80
+     }
     },
     {
      "name": "Veggie-Salami",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {40} g angenommen, {p:20} g pro Schale",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 40,
+     "einheit": "g",
+     "nw": {
+      "db": "Veggie-Salami",
+      "g": 40
+     }
     },
     {
      "name": "Light-Streukäse",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {40} g angenommen, {p:20} g pro Schale",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 40,
+     "einheit": "g",
+     "nw": {
+      "db": "Light-Streukäse",
+      "g": 40
+     }
     }
    ],
    "zubereitung": [
@@ -12789,18 +12984,18 @@
    "hauptzutat": "Proteinpudding Vanille",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 400.0,
-     "eiweiss": 37.0,
-     "kh": 41.0,
-     "fett": 8.0,
+     "kcal": 410.26,
+     "eiweiss": 37.041,
+     "kh": 41.81,
+     "fett": 8.023,
      "gesFett": 4.8,
      "ballast": 6.6
     },
     "portion": {
-     "kcal": 400.0,
-     "eiweiss": 37.0,
-     "kh": 41.0,
-     "fett": 8.0,
+     "kcal": 410.26,
+     "eiweiss": 37.041,
+     "kh": 41.81,
+     "fett": 8.023,
      "gesFett": 4.8,
      "ballast": 6.6
     }
@@ -12828,10 +13023,15 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "Scoop",
+     "menge": 3,
+     "einheit": "g",
      "name": "Flavor Powder Vanille",
-     "weg": true
+     "weg": true,
+     "zusatz": "1 Scoop",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     }
     },
     {
      "menge": 6.0,
@@ -12854,10 +13054,15 @@
      "weg": "basis"
     },
     {
-     "menge": 0.5,
-     "einheit": "Scoop",
+     "menge": 1.5,
+     "einheit": "g",
      "name": "Flavor Powder Milky Chocolate",
-     "weg": true
+     "weg": true,
+     "zusatz": "½ Scoop",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 1.5
+     }
     },
     {
      "name": "etwas Wasser",
@@ -12917,18 +13122,18 @@
    "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 536.0,
-     "eiweiss": 47.045,
-     "kh": 48.095,
-     "fett": 15.06,
+     "kcal": 542.84,
+     "eiweiss": 47.072,
+     "kh": 48.635,
+     "fett": 15.075,
      "gesFett": 8.28,
      "ballast": 7.7
     },
     "portion": {
-     "kcal": 536.0,
-     "eiweiss": 47.045,
-     "kh": 48.095,
-     "fett": 15.06,
+     "kcal": 542.84,
+     "eiweiss": 47.072,
+     "kh": 48.635,
+     "fett": 15.075,
      "gesFett": 8.28,
      "ballast": 7.7
     }
@@ -12989,8 +13194,14 @@
     },
     {
      "name": "Vanillesüße nach Geschmack",
-     "zusatz": "z. B. Chunky Flavour",
-     "weg": true
+     "zusatz": "1 Scoop",
+     "weg": true,
+     "menge": 3,
+     "einheit": "g",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     }
     },
     {
      "menge": 1.0,
@@ -13677,20 +13888,20 @@
    "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 565.0,
-     "eiweiss": 50.0,
-     "kh": 36.0,
-     "fett": 22.0,
-     "gesFett": 6.4,
-     "ballast": 12.0
+     "kcal": 598.1,
+     "eiweiss": 50.7,
+     "kh": 37.2,
+     "fett": 24.85,
+     "gesFett": 7.45,
+     "ballast": 12.56
     },
     "portion": {
-     "kcal": 565.0,
-     "eiweiss": 50.0,
-     "kh": 36.0,
-     "fett": 22.0,
-     "gesFett": 6.4,
-     "ballast": 12.0
+     "kcal": 598.1,
+     "eiweiss": 50.7,
+     "kh": 37.2,
+     "fett": 24.85,
+     "gesFett": 7.45,
+     "ballast": 12.56
     }
    },
    "zutaten": [
@@ -13829,9 +14040,15 @@
     },
     {
      "name": "Kakao-Nibs",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {5} g angenommen",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "menge": 5,
+     "einheit": "g",
+     "nw": {
+      "db": "Kakao-Nibs",
+      "g": 5
+     }
     }
    ],
    "zubereitung": [
@@ -14280,19 +14497,19 @@
    "hauptzutat": "gefrorene ungesüßte Mandelmilch",
    "naehrwerte": {
     "gesamt": {
-     "kcal": 380.0,
-     "eiweiss": 54.0,
-     "kh": 11.0,
-     "fett": 13.0,
-     "gesFett": 2.9,
+     "kcal": 493.34,
+     "eiweiss": 56.127,
+     "kh": 15.64,
+     "fett": 23.015,
+     "gesFett": 3.44,
      "ballast": 3.5
     },
     "portion": {
-     "kcal": 380.0,
-     "eiweiss": 54.0,
-     "kh": 11.0,
-     "fett": 13.0,
-     "gesFett": 2.9,
+     "kcal": 493.34,
+     "eiweiss": 56.127,
+     "kh": 15.64,
+     "fett": 23.015,
+     "gesFett": 3.44,
      "ballast": 3.5
     }
    },
@@ -14340,12 +14557,15 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "mengeBis": 2.0,
-     "einheit": "Scoops",
+     "menge": 3,
+     "einheit": "g",
      "name": "Chunky Flavour „Hazelnut Milky Cream“ oder „Ultra Dark Chocolate“",
-     "zusatz": "oder Süße nach Wahl",
-     "weg": true
+     "zusatz": "1–2 Scoops; eingerechnet {3} g (1 Scoop)",
+     "weg": true,
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     }
     },
     {
      "menge": 5.0,
@@ -14378,15 +14598,27 @@
     },
     {
      "name": "zuckerfreie Schokodrops",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {10} g angenommen",
      "gruppe": "Toppings optional",
-     "weg": true
+     "weg": true,
+     "menge": 10,
+     "einheit": "g",
+     "nw": {
+      "db": "Zuckerfreie Schokodrops",
+      "g": 10
+     }
     },
     {
      "name": "Haselnüsse",
-     "zusatz": "Menge nicht angegeben",
+     "zusatz": "ca. {10} g angenommen",
      "gruppe": "Toppings optional",
-     "weg": true
+     "weg": true,
+     "menge": 10,
+     "einheit": "g",
+     "nw": {
+      "db": "Haselnüsse",
+      "g": 10
+     }
     }
    ],
    "zubereitung": [

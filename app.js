@@ -47,10 +47,11 @@ function basis(r,v=0){ const n0=r.portionen.anzahl, x=r.varianten?.[v]; let p=r.
   if(x){p=x.naehrwerte;g=x.gesamt||null} if(!p) return null;
   const ges={}; for(const k in p) ges[k]=g?.[k]??mal(p[k],n0); return {portion:p,gesamt:ges}}
 function zutaten(r,v=0){ const x=r.varianten?.[v]; let l=r.zutaten; if(x?.ohne) l=l.filter(z=>!x.ohne.includes(z.name)); if(x?.dazu) l=[...l,...x.dazu.map(z=>({...z,gruppe:'Belag & Extras: '+x.titel}))]; if(x?.dazu&&r.id==='high-protein-gurkensalat') l=l.map(z=>({...z,gruppe:undefined}));
-  const c={}; return l.map(z=>{const n=c[z.name]=(c[z.name]||0)+1; return {...z,k:z.name+(n>1?'#'+n:'')}})}
+  const c={}; return l.map(z=>{const id=z.schluessel||z.name; const n=c[id]=(c[id]||0)+1; return {...z,k:id+(n>1?'#'+n:'')}})}
 
 /* ---------- Ersetzen & Weglassen: PDF-Werte bleiben die Basis, verrechnet wird nur die Differenz ---------- */
 const dbVon=n=>DB.find(d=>d.name===n);
+const FW=[['Exquisa Fitline 0,2 %','Exquisa Fitline 0,2 %'],['Milbona Frischkäse Balance','Lidl Frischkäse Balance (30 % weniger Fett)']];
 const nwG=(d,g)=>Object.fromEntries(NK.map(k=>[k,d[k]*g/100]));
 const sicher=x=>x.nw&&!x.nw.unsicher?(x.nw.werte?Object.fromEntries(NK.map(k=>[k,(x.nw.werte[k]||0)*100/x.nw.g])):dbVon(x.nw.db)):null;
 const tauschbar=x=>!!(x.tausch&&TG[x.tausch]&&sicher(x));
@@ -200,7 +201,8 @@ function glatt(r,z){ if(Math.abs(z.f-1)<1e-9) z.f=1; if(Math.abs(z.n-r.portionen
 function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
   zutaten(r,z.v).forEach((x,i)=>{ if(x.gruppe!==g){g=x.gruppe; if(g)h+='<h3 class="gr">'+esc(g)+'</h3>'; else if(i)h+='<h3 class="gr">Außerdem</h3>'}
     const a=aenderung(z,x), aus=a?.art==='aus', editierbar=!aus&&(a||x.menge&&!x.fix&&!x.mengeBis), nm=a?.t?a.t.db:x.name;
-    h+=`<div class="z${aus?' aus':a?' neu':''}" data-i="${i}"><div class="n" role="button" tabindex="0" aria-label="${esc(nm)}: ${tauschbar(x)?'ersetzen oder weglassen':'weglassen'}"><span class="nm">${esc(nm)}</span>${tauschbar(x)&&!aus?' <b class="tau">⇄</b>':''}${hauptVon(r,z.v)?.k===x.k?'<em class="hz">bestimmt die Gesamtmenge</em>':''}<small></small></div>${editierbar?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(nm)}"><span></span></label>`:'<div class="f"></div>'}${a?`<button class="weg rk" aria-label="${esc(x.name)} zurücksetzen">↺</button>`:''}</div>` });
+    h+=`<div class="z${aus?' aus':a?' neu':''}" data-i="${i}"><div class="n" role="button" tabindex="0" aria-label="${esc(nm)}: ${tauschbar(x)?'ersetzen oder weglassen':'weglassen'}"><span class="nm">${esc(nm)}</span>${tauschbar(x)&&!aus?' <b class="tau">⇄</b>':''}${hauptVon(r,z.v)?.k===x.k?'<em class="hz">bestimmt die Gesamtmenge</em>':''}<small></small></div>${editierbar?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(nm)}"><span></span></label>`:'<div class="f"></div>'}${a?`<button class="weg rk" aria-label="${esc(x.name)} zurücksetzen">↺</button>`:''}</div>` 
+    if(x.frischwahl&&!aus){ const akt_=a?.t?a.t.db:x.nw.db; h+=`<div class="fwahl" data-i="${i}" role="group" aria-label="Frischkäse wählen"><span>Frischkäse:</span>${FW.map(([d,t])=>`<button type="button" data-db="${esc(d)}" class="${d===akt_?'an':''}" aria-pressed="${d===akt_}">${t}</button>`).join('')}</div>` } });
   if(z.extra.length) h+='<h3 class="gr">Selbst hinzugefügt</h3>'+z.extra.map(x=>`<div class="z eig" data-x="${esc(x.id)}"><div class="n">${esc(x.name)}<small></small></div><label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(x.name)}"><span>${esc(x.einheit)}</span></label><button class="weg" aria-label="${esc(x.name)} entfernen">✕</button></div>`).join('');
   const l=$('#zl'); l.innerHTML=h;
   $$('input',l).forEach(inp=>{ const row=inp.closest('.z');
@@ -222,6 +224,8 @@ function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
   $$('.z[data-i]',l).forEach(row=>{ const x=()=>zutaten(r,Z(r).v)[+row.dataset.i], n=$('.n',row);
     n.onclick=()=>aendernSheet(r,x()); n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}};
     const b=$('.rk',row); if(b) b.onclick=()=>zurueck(r,x()) });
+  $$('.fwahl button',l).forEach(b=>b.onclick=()=>{ const x=zutaten(r,Z(r).v)[+b.closest('.fwahl').dataset.i], z=Z(r), d=b.dataset.db; if((z.tausch[x.k]?.db||x.nw.db)===d&&!z.aus.includes(x.k)) return;
+    z.tausch={...z.tausch}; if(d===x.nw.db) delete z.tausch[x.k]; else z.tausch[x.k]={db:d,menge:x.nw.g,einheit:'g'}; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast('Frischkäse: '+b.textContent) });
   $$('.eig .weg',l).forEach(b=>b.onclick=()=>{ const z=Z(r), id=b.closest('.z').dataset.x, x=z.extra.find(x=>x.id===id); z.extra=z.extra.filter(x=>x.id!==id); setZ(r,z); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ entfernt') }) }
 function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.f*n0/z.n, neu=z.f!==1||z.n!==n0||z.aus.length||Object.keys(z.tausch).length||einzelnGesetzt(z);
   const add={kcal:0,eiweiss:0,kh:0,fett:0}, geae=[], offen=[];

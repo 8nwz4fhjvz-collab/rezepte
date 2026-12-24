@@ -1,5 +1,5 @@
 // Offline-Speicher: Seite und Rezepte immer zuerst frisch aus dem Netz, sonst aus dem Speicher. Fotos zuerst aus dem Speicher.
-const SHELL='rezepte-shell-v7', FOTOS='rezepte-fotos-v1';
+const SHELL='rezepte-shell-v8', FOTOS='rezepte-fotos-v1';
 const DATEIEN=['./','style.css','app.js','manifest.webmanifest','data/rezepte.json','data/naehrwerte-db.json','icons/icon-192.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(DATEIEN.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('rezepte-')&&x!==SHELL&&x!==FOTOS).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
