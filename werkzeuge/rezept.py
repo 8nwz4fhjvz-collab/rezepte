@@ -36,6 +36,17 @@ def pruefen():
                 if k not in p or k not in g: f.append(f'{i}: Naehrwert {k} fehlt'); continue
                 if abs(p[k]*n - g[k]) > max(.06*g[k], 1.2): f.append(f'{i}: {k} pro Portion x {n} passt nicht zu gesamt')
         elif not r.get('varianten'): print('Hinweis:', i, 'ohne Naehrwerte')
+        h = r.get('hauptzutat')
+        if not h: f.append(f'{i}: hauptzutat fehlt')
+        else:
+            for v in r.get('varianten') or [None]:
+                zs = [z for z in r['zutaten'] if not v or z['name'] not in v.get('ohne', [])] + ((v.get('dazu') or []) if v else [])
+                c = {}; tr = []
+                for z in zs:
+                    c[z['name']] = c.get(z['name'], 0) + 1
+                    if z['name'] + (f"#{c[z['name']]}" if c[z['name']] > 1 else '') == h: tr.append(z)
+                if not tr: f.append(f'{i}: hauptzutat {h} nicht gefunden' + (f' ({v["titel"]})' if v else ''))
+                elif not tr[0].get('menge') or tr[0].get('fix') or tr[0].get('mengeBis'): f.append(f'{i}: hauptzutat {h} ist nicht änderbar')
         for z in r.get('zutaten', []):
             if not z.get('name'): f.append(f'{i}: Zutat ohne Namen')
             if 'menge' in z and not (isinstance(z['menge'], (int, float)) and z['menge'] > 0): f.append(f'{i}: Menge {z}')

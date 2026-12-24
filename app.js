@@ -40,8 +40,8 @@ const NK=['kcal','eiweiss','kh','fett'];
 
 /* ---------- Rezept-Zustand (je Rezept auf dem Gerät gespeichert) ---------- */
 const R=id=>D.rezepte.find(r=>r.id===id);
-const Z=r=>({f:1,n:r.portionen.anzahl,v:0,extra:[],aus:[],tausch:{},...(S[r.id]||{})});
-function setZ(r,z){ if(z.f===1&&z.n===r.portionen.anzahl&&!z.v&&!z.extra.length&&!z.aus.length&&!Object.keys(z.tausch).length) delete S[r.id]; else S[r.id]=z; merk('rz.rezepte',S)}
+const Z=r=>({f:1,n:r.portionen.anzahl,v:0,extra:[],aus:[],tausch:{},einzeln:{},...(S[r.id]||{})});
+function setZ(r,z){ if(z.f===1&&z.n===r.portionen.anzahl&&!z.v&&!z.extra.length&&!z.aus.length&&!Object.keys(z.tausch).length&&!Object.keys(z.einzeln||{}).length) delete S[r.id]; else S[r.id]=z; merk('rz.rezepte',S)}
 function basis(r,v=0){ const n0=r.portionen.anzahl, x=r.varianten?.[v]; let p=r.naehrwerte?.portion,g=r.naehrwerte?.gesamt;
   if(x){p=x.naehrwerte;g=x.gesamt||null} if(!p) return null;
   const ges={}; for(const k in p) ges[k]=g?.[k]??mal(p[k],n0); return {portion:p,gesamt:ges}}
@@ -64,6 +64,17 @@ const diffTxt=(d,f=1)=>vz(d.kcal*f,kc)+' kcal · '+vz(d.eiweiss*f,gr)+' g Eiwei�
 const nichtWeg=x=>'„'+x.name+'“ kann nicht weggelassen werden, weil '+(x.weg==='basis'?'diese Zutat die Basis des Rezepts ist.':'diese Zutat für das Gelingen wichtig ist.');
 function weglassen(r,x){ const z=Z(r); z.aus=[...new Set([...z.aus,x.k])]; z.tausch={...z.tausch}; delete z.tausch[x.k]; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ weggelassen') }
 function zurueck(r,x){ const z=Z(r); z.aus=z.aus.filter(k=>k!==x.k); z.tausch={...z.tausch}; delete z.tausch[x.k]; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ wie im Original') }
+
+/* ---------- Hauptzutat: nur sie (und die Portionen) ändern die Gesamtmenge; andere Zutaten ändern nur sich selbst ---------- */
+const hauptbar=x=>!!x.menge&&!x.fix&&!x.mengeBis;
+const hauptVon=(r,v=0)=>{ const l=zutaten(r,v); return l.find(x=>x.k===r.hauptzutat&&hauptbar(x))||l.find(hauptbar)||null };
+const istHaupt=(r,z,x)=>hauptVon(r,z.v)?.k===x.k;
+const qVon=(z,x)=>z.einzeln?.[x.k]>0?z.einzeln[x.k]:1; // eigener Faktor einer einzeln geänderten Zutat (1 = im Verhältnis zum Original)
+const einzelnGesetzt=z=>Object.values(z.einzeln||{}).some(q=>q>0&&Math.abs(q-1)>1e-9);
+// Nährwerte der Zutat bei Originalmenge: Original bzw. getauschter Ersatz; null = nicht eindeutig
+function zutatNW(z,x){ const a=aenderung(z,x); if(a?.art==='aus') return null;
+  if(a?.t){ const n=dbVon(a.t.db), g=n&&gramm(n,a.t.menge,a.t.einheit); return g?nwG(n,g):null }
+  const d=sicher(x); return d?nwG(d,x.nw.g):null }
 
 /* ---------- Nährwert-Datenbank für eigene Zutaten ---------- */
 const dbNeu=()=>{DB=[...DB0,...EP].map(d=>({...d,k:[d.name,...(d.alias||[])].map(norm)}))};
@@ -188,17 +199,20 @@ function glatt(r,z){ if(Math.abs(z.f-1)<1e-9) z.f=1; if(Math.abs(z.n-r.portionen
 function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
   zutaten(r,z.v).forEach((x,i)=>{ if(x.gruppe!==g){g=x.gruppe; if(g)h+='<h3 class="gr">'+esc(g)+'</h3>'; else if(i)h+='<h3 class="gr">Außerdem</h3>'}
     const a=aenderung(z,x), aus=a?.art==='aus', editierbar=!aus&&(a||x.menge&&!x.fix&&!x.mengeBis), nm=a?.t?a.t.db:x.name;
-    h+=`<div class="z${aus?' aus':a?' neu':''}" data-i="${i}"><div class="n" role="button" tabindex="0" aria-label="${esc(nm)}: ${tauschbar(x)?'ersetzen oder weglassen':'weglassen'}"><span class="nm">${esc(nm)}</span>${tauschbar(x)&&!aus?' <b class="tau">⇄</b>':''}<small></small></div>${editierbar?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(nm)}"><span></span></label>`:'<div class="f"></div>'}${a?`<button class="weg rk" aria-label="${esc(x.name)} zurücksetzen">↺</button>`:''}</div>` });
+    h+=`<div class="z${aus?' aus':a?' neu':''}" data-i="${i}"><div class="n" role="button" tabindex="0" aria-label="${esc(nm)}: ${tauschbar(x)?'ersetzen oder weglassen':'weglassen'}"><span class="nm">${esc(nm)}</span>${tauschbar(x)&&!aus?' <b class="tau">⇄</b>':''}${hauptVon(r,z.v)?.k===x.k?'<em class="hz">bestimmt die Gesamtmenge</em>':''}<small></small></div>${editierbar?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(nm)}"><span></span></label>`:'<div class="f"></div>'}${a?`<button class="weg rk" aria-label="${esc(x.name)} zurücksetzen">↺</button>`:''}</div>` });
   if(z.extra.length) h+='<h3 class="gr">Selbst hinzugefügt</h3>'+z.extra.map(x=>`<div class="z eig" data-x="${esc(x.id)}"><div class="n">${esc(x.name)}<small></small></div><label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(x.name)}"><span>${esc(x.einheit)}</span></label><button class="weg" aria-label="${esc(x.name)} entfernen">✕</button></div>`).join('');
   const l=$('#zl'); l.innerHTML=h;
   $$('input',l).forEach(inp=>{ const row=inp.closest('.z');
-    let f0=1,i0=null,m0=0; inp.onfocus=()=>{ const z=Z(r); f0=z.f; i0=akt.i; m0=z.extra.find(x=>x.id===row.dataset.x)?.menge; $('.nein',row)?.remove(); inp.select() }; inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
+    let f0=1,i0=null,m0=0,e0={}; inp.onfocus=()=>{ const z=Z(r); f0=z.f; i0=akt.i; e0={...z.einzeln}; m0=z.extra.find(x=>x.id===row.dataset.x)?.menge; $('.nein',row)?.remove(); inp.select() }; inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
     inp.oninput=()=>{ const v=zahl(inp.value), z=Z(r); if(v>1e5) return;
       if(!(v>0)){ // leer oder 0: andere Zutaten nicht mitziehen
-        if(row.dataset.x) z.extra.find(x=>x.id===row.dataset.x).menge=m0; else { z.f=f0; akt.i=i0 }
+        if(row.dataset.x) z.extra.find(x=>x.id===row.dataset.x).menge=m0; else { z.f=f0; z.einzeln={...e0}; akt.i=i0 }
         setZ(r,z); auffrischen(inp); return }
       if(row.dataset.x){ const x=z.extra.find(x=>x.id===row.dataset.x); x.menge=v/z.f }   // eigene Zutat: nur sie selbst
-      else { const x=zutaten(r,z.v)[+row.dataset.i]; z.f=v/(aenderung(z,x)?.t||x).menge; glatt(r,z); akt.i=+row.dataset.i } // Rezept-Zutat: alles proportional
+      else { const x=zutaten(r,z.v)[+row.dataset.i], m=(aenderung(z,x)?.t||x).menge;
+        if(istHaupt(r,z,x)) z.f=v/m;   // Hauptzutat: alles proportional, einzeln geänderte Zutaten behalten ihr Verhältnis
+        else { const q=v/(m*z.f); z.einzeln={...z.einzeln}; if(Math.abs(q-1)<1e-9) delete z.einzeln[x.k]; else z.einzeln[x.k]=q }   // andere Zutat: nur sie selbst
+        glatt(r,z); akt.i=+row.dataset.i }
       setZ(r,z); auffrischen(inp) };
     inp.onblur=()=>{ if(inp.value.trim()===''||zahl(inp.value)!==0) return auffrischen();
       if(row.dataset.x) return $('.weg',row).click();
@@ -208,13 +222,19 @@ function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
     n.onclick=()=>aendernSheet(r,x()); n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}};
     const b=$('.rk',row); if(b) b.onclick=()=>zurueck(r,x()) });
   $$('.eig .weg',l).forEach(b=>b.onclick=()=>{ const z=Z(r), id=b.closest('.z').dataset.x, x=z.extra.find(x=>x.id===id); z.extra=z.extra.filter(x=>x.id!==id); setZ(r,z); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ entfernt') }) }
-function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.f*n0/z.n, neu=z.f!==1||z.n!==n0||z.aus.length||Object.keys(z.tausch).length;
+function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.f*n0/z.n, neu=z.f!==1||z.n!==n0||z.aus.length||Object.keys(z.tausch).length||einzelnGesetzt(z);
   const add={kcal:0,eiweiss:0,kh:0,fett:0}, geae=[], offen=[];
   if(document.activeElement!==$('#pn')) $('#pn').value=de(z.n,2);
-  zutaten(r,z.v).forEach((x0,i)=>{ const a=aenderung(z,x0), x=a?.t?{...x0,...a.t,zusatz:'',ca:false,mengeBis:0,fix:false}:x0; const row=$('.z[data-i="'+i+'"]'), f=x.fix?1:z.f; row.classList.toggle('akt',akt.i===i&&z.f!==1);
-    const s=$('small',row), extra=[x.zusatz?marken(x.zusatz,z.f,pf):'',x.optional?'optional':''].filter(Boolean).join(', '); s.innerHTML=extra; s.hidden=!extra; s.className='';
-    if(a){ s.hidden=false; geae.push(a.t?a.t.db+' statt '+x0.name:x0.name+' weggelassen'); if(a.d) NK.forEach(k=>add[k]+=a.d[k]*z.f);
-      const wert=!basis(r,z.v)?'':a.d?' · '+diffTxt(a.d,z.f):x0.ohneNw?' · Nährwerte bleiben gleich':' · ⚠ Nährwerte konnten nicht angepasst werden';
+  zutaten(r,z.v).forEach((x0,i)=>{ const a=aenderung(z,x0), x=a?.t?{...x0,...a.t,zusatz:'',ca:false,mengeBis:0,fix:false}:x0; const row=$('.z[data-i="'+i+'"]'), q=qVon(z,x0), f=(x.fix?1:z.f)*q, hz=istHaupt(r,z,x0); row.classList.toggle('akt',akt.i===i&&(hz?z.f!==1:Math.abs(q-1)>1e-9)); row.classList.toggle('einzeln',!hz);
+    const s=$('small',row), extra=[x.zusatz?marken(x.zusatz,z.f*q,pf*q):'',x.optional?'optional':''].filter(Boolean).join(', '); s.innerHTML=extra; s.hidden=!extra; s.className='';
+    if(!a&&Math.abs(q-1)>1e-9){ // einzeln geändert: nur die Differenz dieser Zutat verrechnen
+      const w=zutatNW(z,x0); s.hidden=false; geae.push((aenderung(z,x0)?.t?.db||x0.name)+' einzeln geändert');
+      if(w){ NK.forEach(k=>add[k]+=w[k]*z.f*(q-1)); s.className='ok'; s.textContent='einzeln geändert · '+(basis(r,z.v)?'gesamt '+diffTxt(Object.fromEntries(NK.map(k=>[k,w[k]*(q-1)])),z.f):'Menge im Original: '+mengeTxt(x0.menge,x0.einheit)+' '+einh(x0.einheit,x0.menge)) }
+      else if(x0.ohneNw){ s.className='ok'; s.textContent='einzeln geändert · Nährwerte bleiben gleich' }
+      else { offen.push(x0.name); s.className='un'; s.textContent='einzeln geändert · '+(basis(r,z.v)?'⚠ Nährwerte konnten nicht angepasst werden':'') } }
+    if(a){ s.hidden=false; geae.push(a.t?a.t.db+' statt '+x0.name:x0.name+' weggelassen'); if(a.d) NK.forEach(k=>add[k]+=a.d[k]*z.f*(a.art==='aus'?q:1));
+      if(a.t&&Math.abs(q-1)>1e-9){ const w=zutatNW(z,x0); if(w) NK.forEach(k=>add[k]+=w[k]*z.f*(q-1)); geae.push(a.t.db+' einzeln geändert') }
+      const wert=!basis(r,z.v)?'':a.d?' · '+diffTxt(a.d,z.f*(a.art==='aus'?q:1)):x0.ohneNw?' · Nährwerte bleiben gleich':' · ⚠ Nährwerte konnten nicht angepasst werden';
       if(!a.d&&!x0.ohneNw&&basis(r,z.v)){offen.push(x0.name);s.className='un'} else s.className='ok';
       s.textContent=(a.t?'statt '+x0.name:'weggelassen')+wert }
     if(a?.art==='aus'){ $('.f',row).textContent='0'+(x0.menge?' '+einh(x0.einheit,2):''); return }
@@ -240,7 +260,7 @@ function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.
   const soll=z.f*n0; $('#ph').innerHTML=Math.abs(soll-z.n)>.02*z.n?`<div class="hinw"><span>Die Menge reicht für ca. ${de(soll,1)} normale ${esc(soll>1?r.portionen.mehrzahl:ein)}.</span><button>So aufteilen</button></div>`:'';
   const pb=$('#ph button'); if(pb)pb.onclick=()=>{const z=Z(r);z.n=Math.round(soll*10)/10||soll;setZ(r,z);auffrischen()};
   $('#zr').innerHTML=neu?'<button>Zurücksetzen</button>':'<small>Menge antippen zum Ändern</small>';
-  const rb=$('#zr button'); if(rb)rb.onclick=()=>{const z=Z(r);z.f=1;z.n=n0;z.aus=[];z.tausch={};akt.i=null;setZ(r,z);zutatenZeichnen();auffrischen();toast(z.extra.length?'Originalrezept – eigene Zutaten bleiben dabei':'Originalrezept wiederhergestellt')};
+  const rb=$('#zr button'); if(rb)rb.onclick=()=>{const z=Z(r);z.f=1;z.n=n0;z.aus=[];z.tausch={};z.einzeln={};akt.i=null;setZ(r,z);zutatenZeichnen();auffrischen();toast(z.extra.length?'Originalrezept – eigene Zutaten bleiben dabei':'Originalrezept wiederhergestellt')};
   if(r.varianten){ $$('#var button').forEach((b,i)=>{b.classList.toggle('an',i===z.v);b.setAttribute('aria-pressed',i===z.v)}); const t=r.varianten[z.v].text; $('#vt').textContent=t||''; $('#vt').hidden=!t }
   // Schritte
   const zb=r.zubereitung, seg=zb[akt.seg]; const mz=/\{/.test(seg.schritte.map(s=>s.text).join(''));
@@ -366,13 +386,14 @@ function aendernSheet(r,x,prod){ const z=Z(r), a=aenderung(z,x), tb=tauschbar(x)
   const zk=$('#tz'); if(zk) zk.onclick=()=>{zu();zurueck(r,x)};
   const tl=$('#tl'); if(tl) tl.onclick=()=>{ if(x.weg===true){zu();weglassen(r,x)} else {$('#th').innerHTML='<div class="warn">⚠ '+esc(nichtWeg(x))+'</div>';$('#th').scrollIntoView({block:'nearest'})} };
   if(!l.length) return; $('#ts').onclick=()=>scanSheet(p=>{aendernSheet(r,x,p); if(!gramm(p,1,e)) toast('Für dieses Rezept wird die Menge in '+e+' gebraucht.'); else $('#to').scrollIntoView({block:'nearest'})},'Als Ersatz verwenden');
-  const ti=$('#ti'); ti.value=eingTxt((a?.t?.menge??m1)*z.f,e);
+  const ti=$('#ti'), qz=qVon(z,x); ti.value=eingTxt((a?.t?.menge??m1)*z.f*qz,e);
   let roh=(a?.t?.menge??m1); // ungerundet, solange nichts eingetippt wird
   const neu=()=>{ $$('#tw button').forEach((b,i)=>{b.classList.toggle('an',l[i].name===wahl);b.setAttribute('aria-pressed',l[i].name===wahl)}); $('#tm').hidden=!wahl; if(!wahl)return;
-    const ok=roh>0&&roh<=1e5; $('#to').disabled=!ok; const v=ok?aenderung({aus:[],tausch:{[x.k]:{db:wahl,menge:roh,einheit:e}}},x):null;
-    $('#tp').textContent=v?(basis(r,z.v)?'Gesamt '+diffTxt(v.d,z.f)+' · pro '+r.portionen.einheit+' '+diffTxt(v.d,z.f/z.n):'Für dieses Rezept sind keine Nährwerte angegeben.'):'Bitte eine Menge über 0 eingeben.' };
+    const ok=roh>0&&roh<=1e5; $('#to').disabled=!ok; let fz=z.f*qz; let v=ok?aenderung({aus:[],tausch:{[x.k]:{db:wahl,menge:roh,einheit:e}}},x):null;
+    if(v&&Math.abs(qz-1)>1e-9){ const w=zutatNW({aus:[],tausch:{[x.k]:{db:wahl,menge:roh,einheit:e}}},x), o=nwG(sicher(x),x.nw.g); v={...v,d:w?Object.fromEntries(NK.map(k=>[k,w[k]*qz-o[k]])):undefined}; fz=z.f }
+    $('#tp').textContent=v?(basis(r,z.v)?'Gesamt '+diffTxt(v.d,fz)+' · pro '+r.portionen.einheit+' '+diffTxt(v.d,fz/z.n):'Für dieses Rezept sind keine Nährwerte angegeben.'):'Bitte eine Menge über 0 eingeben.' };
   $('#tw').onclick=ev=>{const b=ev.target.closest('button'); if(b){wahl=l[+b.dataset.i].name;neu();$('#to').scrollIntoView({block:'nearest'})}};
-  ti.onfocus=()=>ti.select(); ti.oninput=()=>{roh=zahl(ti.value)/z.f;neu()}; ti.onkeydown=ev=>{if(ev.key==='Enter')ti.blur()};
+  ti.onfocus=()=>ti.select(); ti.oninput=()=>{roh=zahl(ti.value)/(z.f*qz);neu()}; ti.onkeydown=ev=>{if(ev.key==='Enter')ti.blur()};
   $('#to').onclick=()=>{ if(!(roh>0)||!wahl)return; const z=Z(r); z.aus=z.aus.filter(k=>k!==x.k); z.tausch={...z.tausch,[x.k]:{db:wahl,menge:roh,einheit:e}}; setZ(r,z); akt.i=null; zu(); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ ersetzt') }; neu() }
 
 /* ---------- Zutat hinzufügen ---------- */

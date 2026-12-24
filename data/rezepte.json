@@ -22,6 +22,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1650.0,
@@ -251,6 +252,7 @@
     "einheit": "Burger",
     "mehrzahl": "Burger"
    },
+   "hauptzutat": "mageres Rinderhackfleisch",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1000.0,
@@ -418,6 +420,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "zarte Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 390.54,
@@ -615,6 +618,7 @@
     "einheit": "Rolle",
     "mehrzahl": "Rollen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1685.0,
@@ -876,6 +880,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1660.0,
@@ -1141,6 +1146,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Penne",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2015.0,
@@ -1394,6 +1400,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Barilla Protein+ Fusilli",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2070.0,
@@ -1611,6 +1618,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Fusilli",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2100.0,
@@ -1905,6 +1913,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Nudeln",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1840.0,
@@ -2135,6 +2144,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Gnocchi",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2210.0,
@@ -2278,6 +2288,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Dinkelmehl",
    "naehrwerte": {
     "gesamt": {
      "kcal": 480.0,
@@ -2464,6 +2475,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "gefrorene Erdbeeren",
    "naehrwerte": {
     "gesamt": {
      "kcal": 215.0,
@@ -2613,6 +2625,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 396.0,
@@ -2767,6 +2780,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1345.0,
@@ -2927,6 +2941,7 @@
     "einheit": "Bagel",
     "mehrzahl": "Bagels"
    },
+   "hauptzutat": "normale Bagels",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1810.0,
@@ -3109,6 +3124,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 480.0,
@@ -3236,6 +3252,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 940.0,
@@ -3416,6 +3433,7 @@
     "einheit": "Bite",
     "mehrzahl": "Bites"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 650.0,
@@ -3537,6 +3555,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2615.0,
@@ -3796,6 +3815,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 455.0,
@@ -3927,6 +3947,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Light-Hackfleisch",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2170.0,
@@ -4102,6 +4123,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Gnocchi",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1700.0,
@@ -4243,6 +4265,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Salatgurke",
    "zutaten": [
     {
      "menge": 1.0,
@@ -4407,6 +4430,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Pasta",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1900.0,
@@ -4587,6 +4611,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Magerquark",
    "zutaten": [
     {
      "menge": 160.0,
@@ -4787,6 +4812,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Rinderhackfleisch light",
    "naehrwerte": {
     "portion": {
      "kcal": 835,
@@ -4945,6 +4971,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Protein-Wraps",
    "naehrwerte": {
     "gesamt": {
      "kcal": 640.0,
@@ -5070,6 +5097,7 @@
     "einheit": "Pide",
     "mehrzahl": "Pide"
    },
+   "hauptzutat": "Skyr natur",
    "zutaten": [
     {
      "menge": 250.0,
@@ -5404,6 +5432,7 @@
     "einheit": "Brezel",
     "mehrzahl": "Brezeln"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1630.0,
@@ -5533,6 +5562,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Skyr natur",
    "naehrwerte": {
     "gesamt": {
      "kcal": 905.0,
@@ -5756,6 +5786,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1300.0,
@@ -6018,6 +6049,7 @@
     "einheit": "Mini-Pizza",
     "mehrzahl": "Mini-Pizzen"
    },
+   "hauptzutat": "körniger Frischkäse",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1310.0,
@@ -6188,6 +6220,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 920.0,
@@ -6420,6 +6453,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1040.0,
@@ -6591,6 +6625,7 @@
     "einheit": "Bowl",
     "mehrzahl": "Bowls"
    },
+   "hauptzutat": "Skyr",
    "naehrwerte": {
     "gesamt": {
      "kcal": 450.0,
@@ -6749,6 +6784,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "körniger Frischkäse light",
    "naehrwerte": {
     "gesamt": {
      "kcal": 810.0,
@@ -6890,6 +6926,7 @@
     "einheit": "Burrito",
     "mehrzahl": "Burritos"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2530.0,
@@ -7160,6 +7197,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1530.0,
@@ -7322,6 +7360,7 @@
     "einheit": "Croissant",
     "mehrzahl": "Croissants"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2160.0,
@@ -7458,6 +7497,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "ungesüßte Mandelmilch",
    "naehrwerte": {
     "gesamt": {
      "kcal": 366.0,
@@ -7618,6 +7658,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2120.0,
@@ -7794,6 +7835,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Skyr",
    "naehrwerte": {
     "gesamt": {
      "kcal": 710.0,
@@ -7927,6 +7969,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "zarte Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 597.0,
@@ -8134,6 +8177,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Schoko-Proteinpudding",
    "naehrwerte": {
     "gesamt": {
      "kcal": 460.0,
@@ -8290,6 +8334,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 500.0,
@@ -8414,6 +8459,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Light-Hackfleisch",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2090.0,
@@ -8598,6 +8644,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1430.0,
@@ -8766,6 +8813,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Skyr natur",
    "naehrwerte": {
     "gesamt": {
      "kcal": 770.0,
@@ -8966,6 +9014,7 @@
     "einheit": "Bowl",
     "mehrzahl": "Bowls"
    },
+   "hauptzutat": "Skyr",
    "naehrwerte": {
     "gesamt": {
      "kcal": 390.0,
@@ -9152,6 +9201,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Makkaroni",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2145.0,
@@ -9379,6 +9429,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1990.0,
@@ -9631,6 +9682,7 @@
     "einheit": "Quesadilla",
     "mehrzahl": "Quesadillas"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1830.0,
@@ -9858,6 +9910,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hähnchenbrustfilet",
    "naehrwerte": {
     "gesamt": {
      "kcal": 545.0,
@@ -10037,6 +10090,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Hüttenkäse",
    "naehrwerte": {
     "gesamt": {
      "kcal": 405.0,
@@ -10175,6 +10229,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1105.0,
@@ -10336,6 +10391,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Skyr natur 0 %",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1210.0,
@@ -10606,6 +10662,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "zarte Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 510.0,
@@ -10771,6 +10828,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Knöpfle",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2150.0,
@@ -10955,6 +11013,7 @@
     "einheit": "Burrito",
     "mehrzahl": "Burritos"
    },
+   "hauptzutat": "Lidl Rinderhack light",
    "naehrwerte": {
     "gesamt": {
      "kcal": 2492.59,
@@ -11216,6 +11275,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "festkochende Kartoffeln",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1605.0,
@@ -11502,6 +11562,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Vanille-Proteinpudding",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1010.0,
@@ -11621,6 +11682,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "gekochte Eier",
    "naehrwerte": {
     "gesamt": {
      "kcal": 525.0,
@@ -11738,6 +11800,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Skyr",
    "naehrwerte": {
     "gesamt": {
      "kcal": 750.0,
@@ -11855,6 +11918,7 @@
     "einheit": "Pocket",
     "mehrzahl": "Pockets"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1230.0,
@@ -12061,6 +12125,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Magerquark",
    "naehrwerte": {
     "gesamt": {
      "kcal": 820.0,
@@ -12192,6 +12257,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 570.0,
@@ -12369,6 +12435,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "fettarmer Hüttenkäse",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1430.0,
@@ -12674,6 +12741,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Proteinpudding Vanille",
    "naehrwerte": {
     "gesamt": {
      "kcal": 400.0,
@@ -12801,6 +12869,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 535.0,
@@ -12934,6 +13003,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Chiasamen",
    "naehrwerte": {
     "gesamt": {
      "kcal": 755.0,
@@ -13076,6 +13146,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "Skyr natur 0 %",
    "naehrwerte": {
     "gesamt": {
      "kcal": 1185.0,
@@ -13320,6 +13391,7 @@
     "einheit": "Stück",
     "mehrzahl": "Stück"
    },
+   "hauptzutat": "Spekulatius",
    "naehrwerte": {
     "gesamt": {
      "kcal": 5590.0,
@@ -13557,6 +13629,7 @@
     "einheit": "Auflaufform",
     "mehrzahl": "Auflaufformen"
    },
+   "hauptzutat": "Haferflocken",
    "naehrwerte": {
     "gesamt": {
      "kcal": 565.0,
@@ -13772,6 +13845,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "weiße Bohnen",
    "zutaten": [
     {
      "menge": 200.0,
@@ -14157,6 +14231,7 @@
     "einheit": "Portion",
     "mehrzahl": "Portionen"
    },
+   "hauptzutat": "gefrorene ungesüßte Mandelmilch",
    "naehrwerte": {
     "gesamt": {
      "kcal": 380.0,

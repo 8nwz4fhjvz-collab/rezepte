@@ -28,6 +28,7 @@ Statische Web-App (GitHub Pages, Branch `main`, Hauptordner). Kein Build-Schritt
  "quelle": "name (TikTok)",
  "info": ["ca. 30 Min. · 180 °C Umluft"],
  "portionen": {"anzahl": 4, "einheit": "Portion", "mehrzahl": "Portionen"},
+ "hauptzutat": "Magerquark",
  "naehrwerte": {
   "portion": {"kcal": 400, "eiweiss": 40, "kh": 30, "fett": 10, "gesFett": 4, "ballast": 5},
   "gesamt": {"kcal": 1600, "eiweiss": 160, "kh": 120, "fett": 40, "gesFett": 16, "ballast": 20}
@@ -54,6 +55,14 @@ Statische Web-App (GitHub Pages, Branch `main`, Hauptordner). Kein Build-Schritt
 - Wird ein **vorhandenes Foto ausgetauscht**, einen neuen Dateinamen nehmen (Fotos bleiben auf dem Handy gespeichert).
 - Das Repo ist öffentlich: keine privaten Angaben eintragen.
 
+### Hauptzutat (bestimmt die Gesamtmenge)
+Jedes Rezept hat `"hauptzutat"`: den Namen der Zutat, die die Gesamtmenge bestimmt (bei gleichem Namen mehrfach die erste; Schlüssel wie in der App, z. B. `"Skyr#2"` nur wenn die zweite gemeint ist).
+- Menge der Hauptzutat ändern → alle anderen Zutaten skalieren mit (auch einzeln geänderte behalten ihr neues Verhältnis). Die Portionsauswahl skaliert ebenfalls alles.
+- Menge einer anderen Zutat ändern → nur diese Zutat ändert sich; verrechnet wird nur ihre Differenz (neue minus bisherige Menge).
+- Wahl nach dem Gericht: Quark-/Skyr-Desserts und Bowls → Quark/Skyr; Overnight Oats und Baked Oats → Haferflocken; Fleischgerichte → Fleisch/Hack; Pasta → Pasta; Kuchen/Gebäck → Quark/Skyr-Teigmasse bzw. Mehl oder Hauptmasse; sonst die namensgebende Zutat.
+- Die Zutat muss eine änderbare Menge haben (nicht ohne Menge, nicht `fix`, nicht `mengeBis`) und in jeder Variante vorhanden sein. Fehlt das Feld, nimmt die App die erste änderbare Zutat.
+- Bei jedem **neuen Rezept** `hauptzutat` setzen. `rezept.py pruefen` meldet fehlende oder ungültige Angaben.
+
 ### Ersetzen & Weglassen (Felder je Zutat in `rezepte.json`)
 Bei jedem neuen Rezept für **jede** Zutat setzen:
 - `"nw": {"db": "Magerquark", "g": 250}` – feste Zuordnung zum Eintrag in `naehrwerte-db.json` (genauer Name, richtige Fettstufe!) und Gewicht in g. Fehlt der Eintrag, zuerst in der Datenbank anlegen. `"unsicher": true`, wenn Produkt oder Menge nicht eindeutig ist: Weglassen geht, Nährwerte bleiben aber unverändert und die App sagt das.
@@ -72,6 +81,9 @@ Nach Änderungen an `app.js`/`style.css` die Nummer `rezepte-shell-vN` in `sw.js
 
 ## Umrechnung
 - Portionszahl ändern → alle Mengen und Gesamtwerte ändern sich, Werte pro Portion bleiben.
-- Eine Zutat ändern → alle anderen im gleichen Verhältnis, Portionszahl bleibt, Werte pro Portion ändern sich. „So aufteilen“ passt die Portionszahl an.
-- Eigene Zutaten rechnen bei beidem mit. Wird eine eigene Zutat selbst geändert, bleibt der Rest gleich.
-- Favoriten, Mengen und eigene Zutaten liegen nur auf dem jeweiligen Gerät (localStorage).
+- Hauptzutat ändern → alle anderen Zutaten im gleichen Verhältnis, Portionszahl bleibt, Werte pro Portion ändern sich. „So aufteilen“ passt die Portionszahl an.
+- Andere Zutat ändern → nur diese Zutat; Nährwerte ändern sich nur um die Differenz dieser Zutat. Die einzeln geänderte Zutat ist mit „einzeln geändert“ markiert und skaliert später mit Hauptzutat/Portionen im neuen Verhältnis.
+- Einzeln auf 0 → wie Weglassen (mit Hinweis, wenn die Zutat nicht weggelassen werden kann).
+- Eigene Zutaten rechnen bei Hauptzutat und Portionen mit. Wird eine eigene Zutat selbst geändert, bleibt der Rest gleich.
+- Zurücksetzen stellt das Original wieder her (auch Einzeländerungen).
+- Favoriten, Mengen und eigene Zutaten liegen nur auf dem jeweiligen Gerät (localStorage). Einzeländerungen stehen dort unter `einzeln`; ältere gespeicherte Stände ohne dieses Feld funktionieren weiter.

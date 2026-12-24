@@ -95,7 +95,9 @@ h3.gr{font-size:14px;color:var(--g);margin:16px 0 2px;font-weight:700}
 .z.akt{border:2px solid var(--g);background:#F1F8F4;border-radius:14px;padding:7px 9px;margin:4px -5px;flex-wrap:wrap}
 .z.akt+.z{border-top-color:transparent}
 .z.akt .m{background:#fff;border-color:var(--g)}
+.z .n .hz{display:block;font-size:12px;font-weight:650;color:var(--g);margin-top:2px;line-height:1.3}
 .z.akt::after{content:"↻ Alle anderen Zutaten automatisch angepasst";flex-basis:100%;font-size:12.5px;font-weight:650;color:var(--g)}
+.z.akt.einzeln::after{content:"✎ Nur diese Zutat geändert – die anderen bleiben gleich"}
 .z.eig .n small.ok{color:var(--g)}.z.eig .n small.un{color:var(--warn);font-weight:600}
 .z.eig .m{padding-right:9px;max-width:none}
 .weg{width:40px;height:44px;color:#8b9690;font-size:18px;flex:none;margin-right:-8px}
