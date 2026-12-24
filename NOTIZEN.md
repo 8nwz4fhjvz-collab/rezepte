@@ -104,3 +104,6 @@ Seit 2026-12-24 gelten die Packungswerte der EDEKA-Kokosraspeln: 680 kcal, 7,4 g
 - Scoops: 1 Scoop More Chunky Flavour = 1 Scoop ESN Flavor Powder = 3 g (Herstellerangaben).
 - Toppings ohne Mengenangabe bekommen eine angenommene Grammmenge (`zusatz` „ca. {n} g angenommen“), sind eingerechnet und abwählbar.
 - Weiße-Bohnen-Protein-Dessert: PDF-Werte sind Schätzwerte und liegen 10–41 % über der Zutatensumme; Ursache unklar, deshalb unverändert und Tausch/Weglassen gesperrt.
+
+### Meine Notizen (seit 2026-12-24)
+In jedem Rezept ganz unten der Bereich „Meine Notizen“: freier Text, wird beim Tippen automatisch gespeichert („✓ Gespeichert“), je Rezept auf dem Gerät unter `rz.notizen`. Wird das Feld geleert, bleibt die gespeicherte Notiz erhalten (Hinweis erscheint). Löschen nur über „Löschen“ und Bestätigung im Dialog („Abbrechen“ / „Löschen“).

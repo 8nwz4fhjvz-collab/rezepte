@@ -219,6 +219,24 @@ function filterSheet(){
      if(g==='kat')F.kat=F.kat===v?'':v; else if(g==='kcal'||g==='ew')F[g]=F[g]===+v?0:+v; else if(g==='sort')F.sort=v; else tog(F[g],v); neu()} };
   const neu=()=>{mal();ergebnis();tabs()}; mal() }
 
+/* ---------- Meine Notizen (je Rezept auf dem Gerät gespeichert, löschen nur mit Bestätigung) ---------- */
+let NT=lies('rz.notizen',{}); if(!NT||typeof NT!=='object'||Array.isArray(NT)) NT={};
+const notizVon=id=>typeof NT[id]==='string'?NT[id]:'';
+let notizTimer=0, notizOffen=null; // notizOffen: {id, text} = getippter Text, der noch nicht gespeichert ist
+function notizJetzt(){ clearTimeout(notizTimer); if(!notizOffen)return; const {id,text}=notizOffen; notizOffen=null; if(!text.trim())return; NT[id]=text; merk('rz.notizen',NT); notizStand(id) }
+function notizStand(id){ const st=$('#nst'); if(!st||akt?.r.id!==id)return; const hat=!!notizVon(id), leer=!$('#nt').value.trim();
+  st.textContent=hat?(leer?'':'✓ Gespeichert'):'Wird beim Tippen automatisch gespeichert'; st.classList.toggle('ok',hat&&!leer);
+  $('#nweg').hidden=!hat; $('#nwl').hidden=!(hat&&leer) }
+function notizEinrichten(r){ const t=$('#nt'); if(!t)return; t.value=notizVon(r.id); notizStand(r.id);
+  const wachsen=()=>{t.style.height='auto'; t.style.height=Math.max(118,t.scrollHeight+2)+'px'}; wachsen();
+  t.oninput=()=>{ wachsen(); notizJetzt(); if(t.value.trim()){ notizOffen={id:r.id,text:t.value}; notizTimer=setTimeout(notizJetzt,400); const st=$('#nst'); st.textContent='Speichert …'; st.classList.remove('ok'); $('#nwl').hidden=true } else notizStand(r.id) };
+  t.onblur=()=>{ notizJetzt(); notizStand(r.id) };
+  $('#nweg').onclick=()=>{ notizJetzt(); if(!notizVon(r.id))return; t.blur();
+    sheet('<div class="shk"><h2>Notiz löschen?</h2></div><p class="fuss" style="font-size:15px;margin:6px 0 0">Deine Notiz zu „'+esc(r.titel)+'“ wird endgültig gelöscht.</p><div class="zweier" style="margin-top:18px"><button class="zweit" id="nn" data-zu>Abbrechen</button><button class="zweit rot" id="nj">Löschen</button></div>');
+    $('#nj').onclick=()=>{ delete NT[r.id]; merk('rz.notizen',NT); notizOffen=null; clearTimeout(notizTimer); zu(); t.value=''; t.style.height=''; wachsen(); notizStand(r.id); toast('Notiz gelöscht') } } }
+addEventListener('pagehide',notizJetzt); document.addEventListener('visibilitychange',()=>{if(document.hidden)notizJetzt()});
+addEventListener('hashchange',notizJetzt);
+
 /* ---------- Detail ---------- */
 let akt=null; // {r, zeile} aktives Rezept, zuletzt geänderte Zutat
 function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
@@ -236,6 +254,9 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   <h2 class="ab">Zubereitung</h2><div id="zb"></div>
   ${r.tipps?.length?'<h2 class="ab">Tipps</h2><div class="box"><ul class="tipps">'+r.tipps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':''}
   ${r.hinweis?'<h2 class="ab">Zu den Nährwerten</h2><p class="fuss" style="font-size:14px">'+esc(r.hinweis)+'</p>':''}
+  <h2 class="ab">Meine Notizen</h2><div class="box notiz"><textarea id="nt" rows="4" maxlength="5000" placeholder="Eigene Infos, Tipps oder Sonstiges …" aria-label="Meine Notizen" enterkeyhint="done"></textarea>
+  <p class="nwarn" id="nwl" hidden>Das Feld ist leer. Deine gespeicherte Notiz bleibt erhalten, bis du „Löschen“ antippst und bestätigst.</p>
+  <div class="nfuss"><span class="nst" id="nst" role="status" aria-live="polite"></span><button class="nweg" id="nweg" hidden>Löschen</button></div></div>
   <p class="fuss">${r.quelle?'Quelle: '+esc(r.quelle)+'. ':''}Nährwerte sind Schätzwerte.</p></div>`;
   $('.zur').onclick=()=>{ if(history.state?.ausListe) history.back(); else location.hash='#/' };
   const h=$('.fav'); const hz=()=>{const a=favs.has(id);h.innerHTML=IC.herz(a);h.classList.toggle('an',a);h.setAttribute('aria-label',a?'Aus Favoriten entfernen':'Zu Favoriten');h.setAttribute('aria-pressed',a)}; hz();
@@ -245,7 +266,7 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   const pn=$('#pn'); pn.onfocus=()=>pn.select(); pn.oninput=()=>port(zahl(pn.value)); pn.onblur=()=>auffrischen(); pn.onkeydown=e=>{if(e.key==='Enter')pn.blur()};
   if(r.varianten) $('#var').onclick=e=>{const b=e.target.closest('button'); if(!b)return; z=Z(r); z.v=+b.dataset.i; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen()};
   $('#neu').onclick=()=>zutatSheet(r); $('#nscan').onclick=()=>scanSheet(p=>zutatSheet(r,p),'Für dieses Rezept verwenden');
-  zutatenZeichnen(); auffrischen(); scrollTo(0,0) }
+  zutatenZeichnen(); auffrischen(); notizEinrichten(r); scrollTo(0,0) }
 // Rundungsreste wegräumen, damit "zurück auf Original" wirklich exakt 1 ergibt
 function glatt(r,z){ if(Math.abs(z.f-1)<1e-9) z.f=1; if(Math.abs(z.n-r.portionen.anzahl)<1e-9) z.n=r.portionen.anzahl }
 function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
