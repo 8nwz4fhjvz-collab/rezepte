@@ -253,11 +253,10 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   <div class="box" id="werte"></div>
   <h2 class="ab">Zubereitung</h2><div id="zb"></div>
   ${r.tipps?.length?'<h2 class="ab">Tipps</h2><div class="box"><ul class="tipps">'+r.tipps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':''}
-  ${r.hinweis?'<h2 class="ab">Zu den Nährwerten</h2><p class="fuss" style="font-size:14px">'+esc(r.hinweis)+'</p>':''}
   <h2 class="ab">Meine Notizen</h2><div class="box notiz"><textarea id="nt" rows="4" maxlength="5000" placeholder="Eigene Infos, Tipps oder Sonstiges …" aria-label="Meine Notizen" enterkeyhint="done"></textarea>
   <p class="nwarn" id="nwl" hidden>Das Feld ist leer. Deine gespeicherte Notiz bleibt erhalten, bis du „Löschen“ antippst und bestätigst.</p>
   <div class="nfuss"><span class="nst" id="nst" role="status" aria-live="polite"></span><button class="nweg" id="nweg" hidden>Löschen</button></div></div>
-  <p class="fuss">${r.quelle?'Quelle: '+esc(r.quelle)+'. ':''}Nährwerte sind Schätzwerte.</p></div>`;
+  <p class="fuss">Nährwerte sind Schätzwerte.</p></div>`;
   $('.zur').onclick=()=>{ if(history.state?.ausListe) history.back(); else location.hash='#/' };
   const h=$('.fav'); const hz=()=>{const a=favs.has(id);h.innerHTML=IC.herz(a);h.classList.toggle('an',a);h.setAttribute('aria-label',a?'Aus Favoriten entfernen':'Zu Favoriten');h.setAttribute('aria-pressed',a)}; hz();
   h.onclick=()=>{favs.has(id)?favs.delete(id):favs.add(id);merk('rz.favs',[...favs]);hz();toast(favs.has(id)?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt')};
