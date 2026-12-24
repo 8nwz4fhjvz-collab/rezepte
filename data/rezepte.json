@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23",
+ "stand": "2026-12-24",
  "rezepte": [
   {
    "id": "butter-chicken-lasagna",
@@ -420,20 +420,20 @@
    },
    "naehrwerte": {
     "gesamt": {
-     "kcal": 375.0,
-     "eiweiss": 49.0,
-     "kh": 28.0,
-     "fett": 6.6,
+     "kcal": 390.54,
+     "eiweiss": 49.22,
+     "kh": 30.74,
+     "fett": 6.82,
      "gesFett": 3.1,
-     "ballast": 7.8
+     "ballast": 8.5
     },
     "portion": {
-     "kcal": 375.0,
-     "eiweiss": 49.0,
-     "kh": 28.0,
-     "fett": 6.6,
+     "kcal": 390.54,
+     "eiweiss": 49.22,
+     "kh": 30.74,
+     "fett": 6.82,
      "gesFett": 3.1,
-     "ballast": 7.8
+     "ballast": 8.5
     }
    },
    "zutaten": [
@@ -524,7 +524,11 @@
      "name": "TK-Blaubeeren",
      "optional": true,
      "gruppe": "Basis",
-     "weg": true
+     "weg": true,
+     "nw": {
+      "db": "Heidelbeeren",
+      "g": 37.0
+     }
     },
     {
      "menge": 2.0,
@@ -586,7 +590,7 @@
     "Für die Kinder schmeckt die Schoko-Variante gut. Proteinpulver ist für Kinder nicht nötig – dann etwas mehr Joghurt nehmen und mild süßen, z. B. mit etwas Banane.",
     "Lässt sich gut am Vorabend vorbereiten und hält sich abgedeckt 1–2 Tage im Kühlschrank."
    ],
-   "hinweis": "Angaben im Video: 370 kcal · 48 g Eiweiß · 39 g Kohlenhydrate · 5 g Fett. Berechnet mit fettfreiem griechischem Joghurt, Milch 1,5 %, Transparent Labs Whey Isolate Dark Chocolate (1 Scoop = 32 g) und ca. 17 g Kakao insgesamt; Süße nach Wahl, Salz und optionale Blaubeeren nicht eingerechnet. Die Cup-Mengen wurden in Gramm umgerechnet (Schätzwerte). Alle Werte sind Schätzwerte.",
+   "hinweis": "Angaben im Video: 370 kcal · 48 g Eiweiß · 39 g Kohlenhydrate · 5 g Fett. Berechnet mit fettfreiem griechischem Joghurt, Milch 1,5 %, Transparent Labs Whey Isolate Dark Chocolate (1 Scoop = 32 g) und ca. 17 g Kakao insgesamt; Süße nach Wahl und Salz nicht eingerechnet. Die optionalen TK-Blaubeeren (¼ Cup ≈ 37 g) sind jetzt eingerechnet; werden sie abgewählt, wird ihr Anteil abgezogen. Die Cup-Mengen wurden in Gramm umgerechnet (Schätzwerte). Alle Werte sind Schätzwerte.",
    "pdf": "Chocolate-Brownie-Overnight-Oats.pdf"
   },
   {
@@ -6589,17 +6593,17 @@
    },
    "naehrwerte": {
     "gesamt": {
-     "kcal": 430.0,
+     "kcal": 450.0,
      "eiweiss": 47.0,
-     "kh": 36.0,
+     "kh": 42.0,
      "fett": 10.0,
      "gesFett": 2.8,
      "ballast": 5.5
     },
     "portion": {
-     "kcal": 430.0,
+     "kcal": 450.0,
      "eiweiss": 47.0,
-     "kh": 36.0,
+     "kh": 42.0,
      "fett": 10.0,
      "gesFett": 2.8,
      "ballast": 5.5
@@ -6683,7 +6687,17 @@
      "name": "Honig oder Süßungsmittel",
      "zusatz": "z. B. Erythrit oder zuckerfreier Sirup",
      "optional": true,
-     "weg": true
+     "weg": true,
+     "nw": {
+      "db": "Honig",
+      "g": 8.0,
+      "werte": {
+       "kcal": 20,
+       "eiweiss": 0,
+       "kh": 6,
+       "fett": 0
+      }
+     }
     }
    ],
    "zubereitung": [
@@ -6712,7 +6726,7 @@
     "Mit 1,5 % Milch statt Mandelmilch genauso gut machbar.",
     "Mehl durch Hafer- oder Vollkornmehl tauschen – das bringt mehr Ballaststoffe."
    ],
-   "hinweis": "Angaben im Video (1 Bowl): 425 kcal · 48 g Protein · 39 g Kohlenhydrate · 8 g Fett. Berechnet mit 1 Ei Gr. M (ca. 55 g), Weizenmehl Type 405 und ESN Designer Whey Cinnamon Cereal. Alle Werte sind Schätzwerte.",
+   "hinweis": "Angaben im Video (1 Bowl): 425 kcal · 48 g Protein · 39 g Kohlenhydrate · 8 g Fett. Berechnet mit 1 Ei Gr. M (ca. 55 g), Weizenmehl Type 405 und ESN Designer Whey Cinnamon Cereal. Alle Werte sind Schätzwerte. Der optionale Honig (1 TL, laut Rezept ca. +20 kcal und +6 g KH) ist jetzt eingerechnet: Die Werte gelten mit Honig. Wird er abgewählt, werden 20 kcal und 6 g KH abgezogen. Ein kalorienfreies Süßungsmittel statt Honig hätte weniger Kalorien.",
    "pdf": "High-Protein-Pancake-Bowl.pdf"
   },
   {
@@ -9560,7 +9574,8 @@
      "einheit": "ml",
      "name": "Weißwein- oder Reisessig",
      "gruppe": "Honig-Knoblauch-Sauce",
-     "weg": true
+     "weg": true,
+     "ohneNw": true
     }
    ],
    "zubereitung": [
@@ -10685,7 +10700,11 @@
      "einheit": "g",
      "name": "Skyr mit Vanille",
      "gruppe": "Topping",
-     "weg": true
+     "weg": true,
+     "nw": {
+      "db": "Vanille-Skyr",
+      "g": 50.0
+     }
     },
     {
      "menge": 0.5,
@@ -10938,19 +10957,19 @@
    },
    "naehrwerte": {
     "gesamt": {
-     "kcal": 2460.0,
-     "eiweiss": 187.0,
-     "kh": 209.0,
-     "fett": 93.0,
-     "gesFett": 35.0,
+     "kcal": 2492.59,
+     "eiweiss": 187.24,
+     "kh": 216.39,
+     "fett": 93.24,
+     "gesFett": 35.1,
      "ballast": 18.0
     },
     "portion": {
-     "kcal": 615.0,
-     "eiweiss": 47.0,
-     "kh": 52.0,
-     "fett": 23.0,
-     "gesFett": 8.7,
+     "kcal": 623.15,
+     "eiweiss": 47.06,
+     "kh": 53.85,
+     "fett": 23.06,
+     "gesFett": 8.73,
      "ballast": 4.4
     }
    },
@@ -11068,7 +11087,11 @@
      "name": "Worcestersauce",
      "zusatz": "oder Sojasauce",
      "gruppe": "Ofenkartoffeln & Hack",
-     "weg": true
+     "weg": true,
+     "nw": {
+      "db": "Worcestersauce",
+      "g": 33.6
+     }
     },
     {
      "menge": 5.0,
@@ -11168,7 +11191,7 @@
     "Einfrieren & Aufwärmen: Einzeln in Backpapier einfrieren. Zum Essen 2 Min. in feuchtem Küchenpapier in der Mikrowelle antauen, dann 8–10 Min. bei 190 °C Umluft im Backofen (oder kurz in der Pfanne) knusprig backen.",
     "Kinder-Tipp: Ohne Sriracha wunderbar mild – für größere Kinder ideal, für das Kleinkind in mundgerechte Ringe schneiden."
    ],
-   "hinweis": "Stark skaliert vom Original (10 Burritos mit 1,5 kg Hack und 15 Eiern) auf 4 Burritos mit 500 g Lidl Rinderhack light, normalen Kartoffeln und Weizen-Tortillas; Ofen statt Airfryer. Originalangabe (Low-Carb-Wraps, pro Burrito): 541 kcal · 59 g Eiweiß. Gewürze und Worcestersauce nicht eingerechnet. Alle Werte sind Schätzwerte.",
+   "hinweis": "Stark skaliert vom Original (10 Burritos mit 1,5 kg Hack und 15 Eiern) auf 4 Burritos mit 500 g Lidl Rinderhack light, normalen Kartoffeln und Weizen-Tortillas; Ofen statt Airfryer. Originalangabe (Low-Carb-Wraps, pro Burrito): 541 kcal · 59 g Eiweiß. Gewürze nicht eingerechnet. Die Worcestersauce (2 EL ≈ 34 g, gerechnet als Heinz Worcester Sauce) ist jetzt eingerechnet; wird sie abgewählt, wird ihr Anteil abgezogen. Alle Werte sind Schätzwerte.",
    "pdf": "Loaded-Breakfast-Burritos.pdf"
   },
   {

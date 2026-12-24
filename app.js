@@ -51,7 +51,7 @@ function zutaten(r,v=0){ const x=r.varianten?.[v]; let l=r.zutaten; if(x?.ohne) 
 /* ---------- Ersetzen & Weglassen: PDF-Werte bleiben die Basis, verrechnet wird nur die Differenz ---------- */
 const dbVon=n=>DB.find(d=>d.name===n);
 const nwG=(d,g)=>Object.fromEntries(NK.map(k=>[k,d[k]*g/100]));
-const sicher=x=>x.nw&&!x.nw.unsicher?dbVon(x.nw.db):null;
+const sicher=x=>x.nw&&!x.nw.unsicher?(x.nw.werte?Object.fromEntries(NK.map(k=>[k,(x.nw.werte[k]||0)*100/x.nw.g])):dbVon(x.nw.db)):null;
 const tauschbar=x=>!!(x.tausch&&TG[x.tausch]&&sicher(x));
 // Änderung einer Rezept-Zutat: null | {art, d (Differenz bei Originalmenge) | undefined, t}
 function aenderung(z,x){

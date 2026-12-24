@@ -238,5 +238,6 @@
 {"name": "Sriracha", "kcal": 110.0, "eiweiss": 1.5, "kh": 24.0, "fett": 0.8, "gEL": 17.0, "gTL": 6.0, "alias": [], "bild": {"datei": "sriracha.jpg", "code": "4068706193156", "produkt": "Sriracha", "marke": "Asia Green Garden"}, "gesFett": 0.1, "ballast": 1.1},
 {"name": "Sesamöl", "kcal": 884.0, "eiweiss": 0.0, "kh": 0.0, "fett": 100.0, "dichte": 0.92, "gEL": 12.0, "gTL": 4.5, "alias": [], "bild": {"datei": "sesamoel.jpg", "code": "4006040202516", "produkt": "Sesamöl", "marke": "Rapunzel"}, "gesFett": 16},
 {"name": "Mozzarella light, gerieben", "kcal": 270.0, "eiweiss": 30.0, "kh": 0.5, "fett": 16.0, "gEL": 10.0, "alias": ["geriebener mozzarella light"]},
-{"name": "Mandelmehl, naturbelassen", "kcal": 622.0, "eiweiss": 26.2, "kh": 10.0, "fett": 50.2, "gEL": 8.0, "alias": [], "bild": {"datei": "mandelmehl-naturbelassen.jpg", "code": "4044019390666", "produkt": "Mandelmehl", "marke": "MorgenLand"}, "gesFett": 4.4, "ballast": 13}
+{"name": "Mandelmehl, naturbelassen", "kcal": 622.0, "eiweiss": 26.2, "kh": 10.0, "fett": 50.2, "gEL": 8.0, "alias": [], "bild": {"datei": "mandelmehl-naturbelassen.jpg", "code": "4044019390666", "produkt": "Mandelmehl", "marke": "MorgenLand"}, "gesFett": 4.4, "ballast": 13},
+{"name": "Worcestersauce", "kcal": 97, "eiweiss": 0.7, "kh": 22, "fett": 0.7, "gEL": 16, "gTL": 5, "dichte": 1.05, "alias": ["worcestershiresauce", "worcestersosse"], "gesFett": 0.3}
 ]}
