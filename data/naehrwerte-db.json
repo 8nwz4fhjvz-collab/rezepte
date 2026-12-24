@@ -29,6 +29,7 @@
 "whey":{"titel": "Whey", "zutaten": ["Whey Vanille", "ESN Designer Whey Almond Coconut", "Whey Schoko"]},
 "suessfluessig":{"titel": "Flüssige Süße", "zutaten": ["Honig", "Ahornsirup", "Agavendicksaft"]},
 "suesse":{"titel": "Süße, körnig", "zutaten": ["Erythrit", "Zucker"]},
+"vanillezucker":{"titel": "Vanillezucker & Erythrit", "zutaten": ["Vanillezucker", "Erythrit"]},
 "suessepuder":{"titel": "Puderzucker & Puder-Erythrit", "zutaten": ["Puder-Erythrit", "Puderzucker"]},
 "proteinpudding":{"titel": "Protein-Pudding", "zutaten": ["Protein-Pudding Schoko", "Protein-Pudding Vanille"]}
 },

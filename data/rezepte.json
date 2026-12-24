@@ -13702,6 +13702,7 @@
       "db": "Zucker",
       "g": 120.0
      },
+     "tausch": "suesse",
      "weg": "struktur"
     },
     {
@@ -13792,6 +13793,7 @@
       "db": "Vanillezucker",
       "g": 16.0
      },
+     "tausch": "vanillezucker",
      "weg": true
     },
     {
@@ -13803,6 +13805,7 @@
       "db": "Vanillezucker",
       "g": 16.0
      },
+     "tausch": "vanillezucker",
      "weg": true
     },
     {
