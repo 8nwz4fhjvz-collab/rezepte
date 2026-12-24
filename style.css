@@ -177,3 +177,5 @@ ul.tipps{margin:0;padding-left:19px}ul.tipps li{margin-bottom:9px;font-size:15px
 .z:has(+.fwahl){border-bottom:0}
 .fwahl button{border:1.5px solid #D5E2DA;background:#fff;border-radius:999px;padding:6px 10px;font-size:13px;color:#2b3a31;min-height:34px}
 .fwahl button.an{background:var(--g);border-color:var(--g);color:#fff;font-weight:650}
+.swahl label{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.swahl select{flex:1;min-width:0;max-width:100%;border:1.5px solid #D5E2DA;background:#fff;border-radius:10px;padding:6px 8px;font-size:16px;color:#2b3a31;min-height:36px}

@@ -2346,7 +2346,8 @@
       "db": "Magerquark",
       "g": 80.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "teig"
     },
     {
      "menge": 40.0,
@@ -3531,7 +3532,8 @@
       "db": "Whey Vanille",
       "g": 10.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "whey"
     },
     {
      "menge": 40.0,
@@ -4541,7 +4543,8 @@
       "db": "Nudeln, roh",
       "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "nudeln"
     },
     {
      "menge": 2.0,
@@ -6399,7 +6402,8 @@
       "db": "Milch 1,5 %",
       "g": 15.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "milch"
     },
     {
      "menge": 200.0,
@@ -6494,7 +6498,8 @@
       "g": 45.0
      },
      "weg": "basis",
-     "zusatz": "3–5 EL"
+     "zusatz": "3–5 EL",
+     "tausch": "milch"
     }
    ],
    "zubereitung": [
@@ -6796,7 +6801,8 @@
       "db": "Whey Vanille",
       "g": 40.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "whey"
     },
     {
      "menge": 2,
@@ -7671,7 +7677,8 @@
       "db": "Protein-Pudding Schoko",
       "g": 100.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 50.0,
@@ -8358,7 +8365,8 @@
       "db": "Protein-Pudding Schoko",
       "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 200.0,
@@ -10936,7 +10944,8 @@
      "nw": {
       "db": "Vanille-Skyr",
       "g": 50.0
-     }
+     },
+     "tausch": "creme"
     },
     {
      "menge": 0.5,
@@ -11792,7 +11801,8 @@
       "db": "Protein-Pudding Vanille",
       "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 1,
@@ -11803,7 +11813,8 @@
       "db": "Protein-Pudding Schoko",
       "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 2,
@@ -12438,7 +12449,8 @@
      "nw": {
       "db": "Light-Streukäse",
       "g": 40
-     }
+     },
+     "tausch": "kaese"
     }
    ],
    "zubereitung": [
@@ -12587,7 +12599,8 @@
       "db": "Protein-Pudding Schoko",
       "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 3.0,
@@ -13009,7 +13022,8 @@
       "db": "Protein-Pudding Vanille",
       "g": 200.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 100.0,
@@ -13443,7 +13457,8 @@
       "db": "Hüttenkäse light",
       "g": 150.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "huettenkaese"
     },
     {
      "menge": 40.0,
@@ -13730,7 +13745,8 @@
       "db": "Schlagsahne 30 %",
       "g": 600.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "sahne"
     },
     {
      "menge": 250.0,
@@ -14019,7 +14035,8 @@
       "db": "Protein-Pudding Schoko",
       "g": 100.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "proteinpudding"
     },
     {
      "menge": 5.0,
@@ -14554,7 +14571,8 @@
       "db": "Magerquark",
       "g": 100.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "creme"
     },
     {
      "menge": 3,

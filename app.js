@@ -55,6 +55,56 @@ const FW=[['Exquisa Fitline 0,2 %','Exquisa Fitline 0,2 %'],['Milbona Frischkäs
 const nwG=(d,g)=>Object.fromEntries(NK.map(k=>[k,d[k]*g/100]));
 const sicher=x=>x.nw&&!x.nw.unsicher?(x.nw.werte?Object.fromEntries(NK.map(k=>[k,(x.nw.werte[k]||0)*100/x.nw.g])):dbVon(x.nw.db)):null;
 const tauschbar=x=>!!(x.tausch&&TG[x.tausch]&&sicher(x));
+/* ---------- Auswahl unter der Zutat: Sorten/Varianten + eigene (gescannte) Produkte ---------- */
+// Familien für eigene Produkte: Stichworte im Namen -> Tauschgruppen, in denen das Produkt zur Auswahl steht
+const FAM=[
+ ['frischkaese','Frischkäse',['frischkaese']],
+ ['huettenkaese','Hüttenkäse (körniger Frischkäse)',['huettenkaese']],
+ ['whey','Whey / Proteinpulver',['whey']],
+ ['quark','Skyr, Quark & Joghurt',['joghurt','creme','teig']],
+ ['milch','Milch & Pflanzendrinks',['milch']],
+ ['sahne','Kochsahne',['sahne']],
+ ['streukaese','Streukäse & Käse zum Überbacken',['kaese']],
+ ['scheibenkaese','Käsescheiben',['scheibenkaese']],
+ ['aufschnitt','Kochschinken & Aufschnitt',['aufschnitt']],
+ ['hack','Hackfleisch',['hack']],
+ ['gefluegel','Geflügel',['gefluegel','gefluegelgegart']],
+ ['proteinpudding','Protein-Pudding',['proteinpudding']]];
+function erkenneFam(name,marke){ const t=' '+norm([name,marke].filter(Boolean).join(' '))+' ';
+  const h=re=>re.test(t);
+  if(h(/huettenkaese|huette kaese|koernig/)) return 'huettenkaese';
+  if(h(/frischkaese|frisch kaese/)) return 'frischkaese';
+  if(h(/protein ?pudding/)) return 'proteinpudding';
+  if(h(/casein|kasein/)) return '';
+  if(h(/\bwhey\b|proteinpulver|protein pulver|eiweisspulver|eiweiss pulver/)) return 'whey';
+  if(h(/joghurtbutter|joghurt ?butter/)) return '';
+  if(h(/skyr|\bquark|joghurt|yoghurt|yogurt/)) return 'quark';
+  if(h(/streukaese|streu kaese|reibekaese|reibe kaese|gratinkaese|gratin kaese/)) return 'streukaese';
+  if(h(/scheiben|schnittkaese/)) return 'scheibenkaese';
+  if(h(/kochschinken|\bschinken/)) return 'aufschnitt';
+  if(h(/kondensmilch|buttermilch/)) return '';
+  if(h(/\bmilch\b|milch ?\d|haferdrink|hafermilch|mandeldrink|mandelmilch|pflanzendrink|sojadrink/)) return 'milch';
+  if(h(/hack/)) return 'hack';
+  if(h(/saure sahne|schmand/)) return '';
+  if(h(/sahne|creme ?fine/)) return 'sahne';
+  if(h(/haehnchen|haehnchenbrust|putenbrust|gefluegel|huehnerbrust/)) return 'gefluegel';
+  return '' }
+const famVon=id=>FAM.find(f=>f[0]===id);
+// Zuordnung eines eigenen Produkts: gespeicherte Wahl (auch „keine“), sonst am Namen erkannt
+function famVonProdukt(d){ if(!d?.eigen) return ''; return typeof d.zuordnung==='string'?d.zuordnung:erkenneFam(d.name,d.marke) }
+const famTitel=id=>famVon(id)?.[1]||'keiner Auswahl';
+function auswahlListe(x,z){ if(!tauschbar(x)) return []; const g=x.tausch, l=[];
+  const add=n=>{ if(n&&!l.includes(n)&&dbVon(n)) l.push(n) };
+  add(x.nw.db); if(x.frischwahl) FW.forEach(([d])=>add(d)); else TG[g].zutaten.forEach(add);
+  EP.forEach(d=>{ if(famVon(famVonProdukt(d))?.[2].includes(g)) add(d.name) });
+  const t=z?.tausch?.[x.k]; if(t) add(t.db);
+  return l }
+const auswahlName=n=>{ const f=FW.find(([d])=>d===n); return (f?f[1]:n)+(dbVon(n)?.eigen?' (eigenes)':'') };
+function auswahlSetzen(r,x,d){ const z=Z(r), t=z.tausch[x.k]; if((t?.db||x.nw.db)===d&&!z.aus.includes(x.k)) return;
+  z.tausch={...z.tausch}; z.aus=z.aus.filter(k=>k!==x.k);
+  // gleiche Menge: bisherige Ersatzmenge bzw. Originalmenge in Gramm
+  if(d===x.nw.db) delete z.tausch[x.k]; else z.tausch[x.k]={db:d,menge:t?t.menge:x.nw.g,einheit:t?t.einheit:'g'};
+  setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast(x.frischwahl?'Frischkäse: '+auswahlName(d):'„'+x.name+'“: '+auswahlName(d)) }
 // Änderung einer Rezept-Zutat: null | {art, d (Differenz bei Originalmenge) | undefined, t}
 function aenderung(z,x){
   if(z.aus.includes(x.k)&&x.weg===true){ const d=sicher(x); if(!d) return {art:'aus'}; const o=nwG(d,x.nw.g); return {art:'aus',d:Object.fromEntries(NK.map(k=>[k,-o[k]]))} }
@@ -181,7 +231,7 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   ${r.varianten?`<h2 class="ab" style="margin-top:18px">Variante</h2><div class="umbruch" id="var">${r.varianten.map((v,i)=>'<button class="chip" data-i="'+i+'">'+esc(v.titel)+'</button>').join('')}</div><p class="fuss" id="vt"></p>`:''}
   <div class="naehr" id="naehr" aria-live="polite"></div>
   <div class="box"><div class="port"><b>${esc(r.portionen.mehrzahl)}</b><div class="step"><button id="pm" aria-label="Weniger">−</button><input id="pn" inputmode="decimal" aria-label="Anzahl ${esc(r.portionen.mehrzahl)}"><button id="pp" aria-label="Mehr">+</button></div></div><div id="ph"></div></div>
-  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><p class="fuss" style="margin:0 0 8px">Name antippen: weglassen, bei <b class="tau">⇄</b> auch ersetzen.</p><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button><button class="scanb" id="nscan">${IC.scan} Zutat scannen</button></div>
+  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><p class="fuss" style="margin:0 0 8px">Name antippen: weglassen, bei <b class="tau">⇄</b> auch ersetzen. Unter der Zutat kannst du bei <b class="tau">⇄ Auswahl</b> direkt eine andere Sorte wählen.</p><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button><button class="scanb" id="nscan">${IC.scan} Zutat scannen</button></div>
   <div class="box" id="werte"></div>
   <h2 class="ab">Zubereitung</h2><div id="zb"></div>
   ${r.tipps?.length?'<h2 class="ab">Tipps</h2><div class="box"><ul class="tipps">'+r.tipps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':''}
@@ -202,7 +252,9 @@ function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
   zutaten(r,z.v).forEach((x,i)=>{ if(x.gruppe!==g){g=x.gruppe; if(g)h+='<h3 class="gr">'+esc(g)+'</h3>'; else if(i)h+='<h3 class="gr">Außerdem</h3>'}
     const a=aenderung(z,x), aus=a?.art==='aus', editierbar=!aus&&(a||x.menge&&!x.fix&&!x.mengeBis), nm=a?.t?a.t.db:x.name;
     h+=`<div class="z${aus?' aus':a?' neu':''}" data-i="${i}"><div class="n" role="button" tabindex="0" aria-label="${esc(nm)}: ${tauschbar(x)?'ersetzen oder weglassen':'weglassen'}"><span class="nm">${esc(nm)}</span>${tauschbar(x)&&!aus?' <b class="tau">⇄</b>':''}${hauptVon(r,z.v)?.k===x.k?'<em class="hz">bestimmt die Gesamtmenge</em>':''}<small></small></div>${editierbar?`<label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(nm)}"><span></span></label>`:'<div class="f"></div>'}${a?`<button class="weg rk" aria-label="${esc(x.name)} zurücksetzen">↺</button>`:''}</div>` 
-    if(x.frischwahl&&!aus){ const akt_=a?.t?a.t.db:x.nw.db; h+=`<div class="fwahl" data-i="${i}" role="group" aria-label="Frischkäse wählen"><span>Frischkäse:</span>${FW.map(([d,t])=>`<button type="button" data-db="${esc(d)}" class="${d===akt_?'an':''}" aria-pressed="${d===akt_}">${t}</button>`).join('')}</div>` } });
+    if(!aus){ const l=auswahlListe(x,z); if(l.length>1){ const akt_=a?.t?a.t.db:x.nw.db;
+      if(x.frischwahl) h+=`<div class="fwahl" data-i="${i}" role="group" aria-label="Frischkäse wählen"><span>Frischkäse:</span>${l.map(d=>`<button type="button" data-db="${esc(d)}" class="${d===akt_?'an':''}" aria-pressed="${d===akt_}">${esc(auswahlName(d))}</button>`).join('')}</div>`;
+      else h+=`<div class="fwahl swahl" data-i="${i}"><label><span>⇄ Auswahl:</span><select data-wahl aria-label="${esc(x.name)}: Sorte oder Variante wählen">${l.map(d=>`<option value="${esc(d)}"${d===akt_?' selected':''}>${esc(auswahlName(d))}</option>`).join('')}</select></label></div>` } } });
   if(z.extra.length) h+='<h3 class="gr">Selbst hinzugefügt</h3>'+z.extra.map(x=>`<div class="z eig" data-x="${esc(x.id)}"><div class="n">${esc(x.name)}<small></small></div><label class="m"><input inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Menge ${esc(x.name)}"><span>${esc(x.einheit)}</span></label><button class="weg" aria-label="${esc(x.name)} entfernen">✕</button></div>`).join('');
   const l=$('#zl'); l.innerHTML=h;
   $$('input',l).forEach(inp=>{ const row=inp.closest('.z');
@@ -225,7 +277,8 @@ function zutatenZeichnen(){ const {r}=akt, z=Z(r); let g, h='';
     n.onclick=()=>aendernSheet(r,x()); n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}};
     const b=$('.rk',row); if(b) b.onclick=()=>zurueck(r,x()) });
   $$('.fwahl button',l).forEach(b=>b.onclick=()=>{ const x=zutaten(r,Z(r).v)[+b.closest('.fwahl').dataset.i], z=Z(r), d=b.dataset.db; if((z.tausch[x.k]?.db||x.nw.db)===d&&!z.aus.includes(x.k)) return;
-    z.tausch={...z.tausch}; if(d===x.nw.db) delete z.tausch[x.k]; else z.tausch[x.k]={db:d,menge:x.nw.g,einheit:'g'}; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast('Frischkäse: '+b.textContent) });
+    auswahlSetzen(r,x,d) });
+  $$('.swahl select',l).forEach(s=>s.onchange=()=>{ const x=zutaten(r,Z(r).v)[+s.closest('.swahl').dataset.i]; auswahlSetzen(r,x,s.value) });
   $$('.eig .weg',l).forEach(b=>b.onclick=()=>{ const z=Z(r), id=b.closest('.z').dataset.x, x=z.extra.find(x=>x.id===id); z.extra=z.extra.filter(x=>x.id!==id); setZ(r,z); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ entfernt') }) }
 function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.f*n0/z.n, neu=z.f!==1||z.n!==n0||z.aus.length||Object.keys(z.tausch).length||einzelnGesetzt(z);
   const add={kcal:0,eiweiss:0,kh:0,fett:0}, geae=[], offen=[];
@@ -305,7 +358,7 @@ function zutatenSeite(){ const el=$('#liste'), alle=zutatenAlle();
 const nwTab=d=>'<table class="werte zwei">'+[['Kalorien',kc(d.kcal)+' kcal'],['Eiweiß',de(d.eiweiss,1)+' g'],['Kohlenhydrate',de(d.kh,1)+' g'],['Fett',de(d.fett,1)+' g'],...(d.gesFett!=null?[['davon gesättigte Fettsäuren',de(d.gesFett,1)+' g']]:[]),...(d.ballast!=null?[['Ballaststoffe',de(d.ballast,1)+' g']]:[])].map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table>';
 function zutatInfo(x){ if(!x)return; const d=x.d, l=[...x.r].map(([id,n])=>({r:R(id),n})).sort((a,b)=>a.r.titel.localeCompare(b.r.titel,'de'));
   sheet(`<div class="shk"><h2>${esc(x.name)}</h2><button data-zu>Schließen</button></div>
-  <div class="zkopf">${bildHtml(d,'zgross')}<div>${d?.eigen?'<b>Eigenes Produkt</b><small>'+esc([d.marke,d.code].filter(Boolean).join(' · '))+'</small>':d?.bild?'<b>Beispielprodukt</b><small>'+esc([d.bild.marke,d.bild.produkt].filter(Boolean).join(': '))+'</small>':'<small>Kein passendes Produktbild vorhanden.</small>'}</div></div>
+  <div class="zkopf">${bildHtml(d,'zgross')}<div>${d?.eigen?'<b>Eigenes Produkt</b><small>'+esc([d.marke,d.code].filter(Boolean).join(' · '))+'</small><small>Auswahl in Rezepten: '+esc(famTitel(famVonProdukt(d)))+'</small>':d?.bild?'<b>Beispielprodukt</b><small>'+esc([d.bild.marke,d.bild.produkt].filter(Boolean).join(': '))+'</small>':'<small>Kein passendes Produktbild vorhanden.</small>'}</div></div>
   ${d?'<div class="box"><div class="zk"><h2>Nährwerte '+je(d)+'</h2></div>'+nwTab(d)+(d.eigen?'':'<p class="fuss">Richtwerte. Je nach Marke können sie leicht abweichen.</p>')+'</div>':'<div class="box"><p class="fuss" style="margin:0">Für diese Zutat sind keine Nährwerte hinterlegt.</p></div>'}
   ${d?.eigen?'<div class="zweier"><button class="zweit" id="pb">Bearbeiten</button><button class="zweit rot" id="pl">Löschen</button></div>':''}
   <h3>${l.length?'Kommt vor in '+l.length+(l.length===1?' Rezept':' Rezepten'):'Kommt in keinem Rezept vor'}</h3><div class="karten">${l.map(({r,n})=>'<a class="karte klein" href="#/r/'+r.id+'">'+(r.foto?'<img src="fotos/klein/'+r.foto+'" alt="" loading="lazy">':'')+'<div class="t"><b class="n" lang="de">'+esc(r.titel)+'</b>'+(norm(n)!==norm(x.name)?'<small>'+esc(n)+'</small>':'')+'</div></a>').join('')}</div>
@@ -332,7 +385,7 @@ const vollst=p=>!!p.name&&NK.every(k=>p[k]!=null);
 const stimmig=p=>{const k=4*p.eiweiss+4*p.kh+9*p.fett; return Math.abs(k-p.kcal)<=Math.max(25,.2*p.kcal)};
 function produktSichern(p,alt){ let n=p.name.trim(); const belegt=x=>DB.some(d=>norm(d.name)===norm(x)&&!(d.eigen&&(d.name===alt?.name||p.code&&d.code===p.code)));
   if(belegt(n)) n=n+' ('+(p.marke||p.code||'eigenes')+')'; if(belegt(n)) n=n+' '+(p.code||Date.now().toString(36));
-  const q={...p,name:n,eigen:true,alias:[]}; if(q.ml)q.dichte=1; else delete q.dichte; for(const k of['gesFett','ballast'])if(q[k]==null)delete q[k];
+  const q={...p,name:n,eigen:true,alias:[]}; if(typeof q.zuordnung!=='string') q.zuordnung=erkenneFam(q.name,q.marke); if(q.ml)q.dichte=1; else delete q.dichte; for(const k of['gesFett','ballast'])if(q[k]==null)delete q[k];
   const weg=EP.filter(d=>d.name===alt?.name||p.code&&d.code===p.code), namen=weg.map(d=>d.name); EP=[...EP.filter(d=>!weg.includes(d)),q];
   if(namen.some(x=>x!==n)){ for(const z of Object.values(S)){ (z.extra||[]).forEach(x=>{if(namen.includes(x.db))x.db=n}); Object.values(z.tausch||{}).forEach(x=>{if(namen.includes(x.db))x.db=n}) } merk('rz.rezepte',S) }
   merk('rz.produkte',EP); dbNeu(); if(namen.some(x=>x!==n)){ let ge=false; RK.forEach(x=>{if(namen.includes(x.db)){x.db=n;ge=true}}); if(ge) rkMerk() } return dbVon(n) }
@@ -365,24 +418,34 @@ function produktZeigen(p,fertig,knopf,da){
   sheet(`<div class="shk"><h2>${esc(p.name)}</h2><button data-zu>Abbrechen</button></div><div class="zkopf">${bildHtml(p,'zgross')}<div><b>${esc(p.marke||'Produkt gefunden')}</b><small>${esc(p.code||'')}</small>${da?'<small>Schon auf diesem Gerät gespeichert</small>':''}</div></div>
   <div class="box"><div class="zk"><h2>Nährwerte ${je(p)}</h2></div>${nwTab(p)}</div>${stimmig(p)?'':'<div class="warn">⚠ Kalorien und Nährstoffe passen nicht ganz zusammen. Bitte mit der Packung vergleichen.</div>'}
   <p class="fuss">Angaben aus Open Food Facts, von Nutzern eingetragen. Ein kurzer Blick auf die Packung lohnt sich.</p>
+  ${da?'':'<h3>In Rezepten zur Auswahl bei</h3>'+zuordHtml(erkenneFam(p.name,p.marke),'pz')+'<p class="fuss" id="pzh"></p>'}
   <button class="gross" id="pk">${esc(knopf==='Fertig'?(da?'Anzeigen':'Speichern'):knopf)}</button><button class="scanb" id="pe">Werte korrigieren</button>`,true);
-  $('#pk').onclick=()=>{ const q=da?p:produktSichern(p); zu(); if(!da)toast('„'+q.name+'“ gespeichert'); fertig(q) }; $('#pe').onclick=()=>produktForm(p,fertig) }
+  if(!da) zuordBinden('pz',p.name,p.marke);
+  $('#pk').onclick=()=>{ const q=da?p:produktSichern({...p,zuordnung:$('#pz')?.value??erkenneFam(p.name,p.marke)}); zu(); if(!da)toast('„'+q.name+'“ gespeichert · Auswahl: '+famTitel(q.zuordnung)); fertig(q) }; $('#pe').onclick=()=>produktForm({...p,zuordnung:$('#pz')?.value},fertig) }
+const zuordHtml=(id,eid)=>`<select class="feld" id="${eid}" aria-label="In Rezepten zur Auswahl bei"><option value=""${id?'':' selected'}>Keiner Auswahl</option>${FAM.map(f=>`<option value="${f[0]}"${f[0]===id?' selected':''}>${esc(f[1])}</option>`).join('')}</select>`;
+function zuordBinden(eid,name,marke){ const s=$('#'+eid), hz=$('#'+(eid==='pz'?'pzh':'fzh')); let auto=erkenneFam(name,marke);
+  const txt=()=>{ if(!hz)return; hz.textContent=s.value?(s.value===auto?'Am Namen erkannt. ':'')+'Steht ab jetzt bei '+(famTitel(s.value))+' in den Rezepten zur Auswahl.':(auto?'':'Am Namen nicht eindeutig erkannt. ')+'Erscheint in keiner Auswahl. Du kannst das hier oder später unter „Bearbeiten“ ändern.' }; txt();
+  s.onchange=()=>{s.dataset.m='1';txt()};
+  return neuName=>{ if(s.dataset.m) return; const a=erkenneFam(neuName,marke); auto=a; s.value=a; txt() } }
 function produktForm(p,fertig,hinweis){ const f=[['kcal','Kalorien (kcal)',1],['eiweiss','Eiweiß (g)',1],['kh','Kohlenhydrate (g)',1],['fett','Fett (g)',1],['gesFett','davon gesättigt (g)',0],['ballast','Ballaststoffe (g)',0]]; let ml=!!p.ml; const alt=p.eigen?p:null;
   sheet(`<div class="shk"><h2>${alt?'Produkt bearbeiten':'Produkt eintragen'}</h2><button data-zu>Abbrechen</button></div>${hinweis?'<div class="vorschau un">'+esc(hinweis)+'</div>':''}
   ${p.code?'<p class="fuss">Barcode '+esc(p.code)+'</p>':''}<h3>Name</h3><input class="feld" id="fn" autocomplete="off" maxlength="80" aria-label="Name" value="${esc(p.name||'')}">
   <h3>Nährwerte laut Packung</h3><div class="seg" id="fm" style="margin-top:0"><button data-m="">je 100 g</button><button data-m="1">je 100 ml</button></div>
-  <div class="nform">${f.map(([k,t,m])=>'<label>'+t+(m?'':' <small>freiwillig</small>')+'<input class="feld" id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+(p[k]!=null?eingTxt(p[k],''):'')+'"></label>').join('')}</div><div id="fw" role="alert"></div><button class="gross" id="fs">Speichern</button>`,true);
+  <div class="nform">${f.map(([k,t,m])=>'<label>'+t+(m?'':' <small>freiwillig</small>')+'<input class="feld" id="f_'+k+'" inputmode="decimal" autocomplete="off" value="'+(p[k]!=null?eingTxt(p[k],''):'')+'"></label>').join('')}</div><h3>In Rezepten zur Auswahl bei</h3>${zuordHtml(typeof p.zuordnung==='string'?p.zuordnung:erkenneFam(p.name,p.marke),'fz')}<p class="fuss" id="fzh"></p>
+  <div id="fw" role="alert"></div><button class="gross" id="fs">Speichern</button>`,true);
+  const zNeu=zuordBinden('fz',p.name,p.marke); if(typeof p.zuordnung==='string'&&p.zuordnung!==erkenneFam(p.name,p.marke)) $('#fz').dataset.m='1';
+  $('#fn').oninput=()=>zNeu($('#fn').value);
   const seg=()=>$$('#fm button').forEach(b=>b.classList.toggle('an',!!b.dataset.m===ml)); seg(); $('#fm').onclick=e=>{const b=e.target.closest('button');if(b){ml=!!b.dataset.m;seg()}};
-  let gewarnt=''; $('#fs').onclick=()=>{ const q={...p,name:$('#fn').value.trim(),ml}, feh=[]; delete q.k; if(!q.name)feh.push('Name');
+  let gewarnt=''; $('#fs').onclick=()=>{ const q={...p,name:$('#fn').value.trim(),ml,zuordnung:$('#fz').value}, feh=[]; delete q.k; if(!q.name)feh.push('Name');
     f.forEach(([k,t,m])=>{const s=$('#f_'+k).value.trim(), v=zahl(s); if(!s&&!m){q[k]=null;return} if(!(v>=0)||v>(k==='kcal'?950:100))feh.push(t.replace(/ \(.*/,'')); else q[k]=v});
     if(feh.length){$('#fw').innerHTML='<div class="warn">⚠ Bitte prüfen: '+esc(feh.join(', '))+'</div>';$('#fw').scrollIntoView({block:'nearest'});return}
     const st=JSON.stringify(q); if((!stimmig(q)||q.eiweiss+q.kh+q.fett>101)&&gewarnt!==st){gewarnt=st;$('#fw').innerHTML='<div class="warn">⚠ Kalorien und Nährstoffe passen nicht zusammen. Bitte vergleichen. Wenn es so auf der Packung steht, noch einmal auf Speichern tippen.</div>';$('#fw').scrollIntoView({block:'nearest'});return}
-    const n=produktSichern(q,alt); zu(); toast('„'+n.name+'“ gespeichert'); if(akt){zutatenZeichnen();auffrischen()} fertig(n) } }
+    const n=produktSichern(q,alt); zu(); toast('„'+n.name+'“ gespeichert · Auswahl: '+famTitel(n.zuordnung)); if(akt){zutatenZeichnen();auffrischen()} fertig(n) } }
 
 /* ---------- Zutat ersetzen / weglassen ---------- */
 function aendernSheet(r,x,prod){ const z=Z(r), a=aenderung(z,x), tb=tauschbar(x), orig=tb&&sicher(x), e=x.einheit==='ml'?'ml':'g', m1=e==='ml'?x.menge:x.nw?.g;
   let wahl=(prod&&gramm(prod,1,e)?prod.name:a?.t?.db)||null;
-  const l=tb?TG[x.tausch].zutaten.filter(n=>n!==x.nw.db).map(dbVon).filter(d=>d&&gramm(d,1,e)):[], lg=l.length; if(tb) l.push(...EP.filter(d=>gramm(d,1,e)));
+  const l=tb?TG[x.tausch].zutaten.filter(n=>n!==x.nw.db).map(dbVon).filter(d=>d&&gramm(d,1,e)):[], lg=l.length; if(tb) l.push(...EP.filter(d=>gramm(d,1,e)&&(famVon(famVonProdukt(d))?.[2].includes(x.tausch)||!famVonProdukt(d)||d.name===a?.t?.db)));
   sheet(`<div class="shk"><h2>${esc(x.name)}</h2><button data-zu>Schließen</button></div>
   ${a?'<button class="zweit" id="tz">↺ Original wiederherstellen</button>':''}
   ${l.length?`<h3>Ersetzen durch</h3><div class="wahl" id="tw">${l.map((d,i)=>(i===lg?'<p class="fuss">Eigene Produkte – prüfe selbst, ob sie zum Rezept passen:</p>':'')+`<button data-i="${i}"><b>${esc(d.name)}</b><small>${de(d.kcal,0)} kcal · ${de(d.eiweiss,1)} g Eiweiß je 100 g</small></button>`).join('')}</div><button class="scanb" id="ts">${IC.scan} Produkt scannen</button>

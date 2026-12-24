@@ -14,7 +14,7 @@
 "scheibenkaese":{"titel": "Käsescheiben", "zutaten": ["Light-Schmelzkäse", "Cheddar light", "Gouda 48 %", "Cheddar", "Emmentaler"]},
 "gefluegel":{"titel": "Geflügel, roh", "zutaten": ["Putenbrust, roh", "Hähnchenbrust, roh"]},
 "gefluegelgegart":{"titel": "Geflügel, gegart", "zutaten": ["Putenbrust, gegart", "Hähnchenbrust, gegart"]},
-"hack":{"titel": "Hackfleisch", "zutaten": ["Rinderhack light (5 % Fett)", "Geflügelhackfleisch", "Rinderhackfleisch", "Gemischtes Hackfleisch"]},
+"hack":{"titel": "Hackfleisch", "zutaten": ["Rinderhack light (5 % Fett)", "Lidl Rinderhack light", "Geflügelhackfleisch", "Rinderhackfleisch", "Gemischtes Hackfleisch"]},
 "aufschnitt":{"titel": "Aufschnitt", "zutaten": ["Kochschinken", "Lidl Kochschinken", "Hähnchenbrust-Aufschnitt", "Schinkenwürfel, mager"]},
 "salami":{"titel": "Salami", "zutaten": ["Puten-Salami light", "Salami"]},
 "nudeln":{"titel": "Nudeln, roh", "zutaten": ["Nudeln, roh", "Vollkornnudeln, roh", "Protein-Nudeln, roh", "Rote-Linsen-Nudeln, roh"]},
@@ -26,10 +26,11 @@
 "nuesse":{"titel": "Nüsse", "zutaten": ["Mandeln", "Haselnüsse", "Walnüsse", "Cashews", "Erdnüsse"]},
 "nussmus":{"titel": "Nussmus", "zutaten": ["Erdnussbutter", "Mandelmus", "Cashewmus"]},
 "beeren":{"titel": "Beeren", "zutaten": ["Erdbeeren", "Himbeeren", "Heidelbeeren", "Beerenmix (TK)"]},
-"whey":{"titel": "Whey", "zutaten": ["Whey Vanille", "Whey Schoko"]},
+"whey":{"titel": "Whey", "zutaten": ["Whey Vanille", "ESN Designer Whey Almond Coconut", "Whey Schoko"]},
 "suessfluessig":{"titel": "Flüssige Süße", "zutaten": ["Honig", "Ahornsirup", "Agavendicksaft"]},
 "suesse":{"titel": "Süße, körnig", "zutaten": ["Erythrit", "Zucker"]},
-"suessepuder":{"titel": "Puderzucker & Puder-Erythrit", "zutaten": ["Puder-Erythrit", "Puderzucker"]}
+"suessepuder":{"titel": "Puderzucker & Puder-Erythrit", "zutaten": ["Puder-Erythrit", "Puderzucker"]},
+"proteinpudding":{"titel": "Protein-Pudding", "zutaten": ["Protein-Pudding Schoko", "Protein-Pudding Vanille"]}
 },
 "zutaten":[
 {"name": "Magerquark", "kcal": 66, "eiweiss": 12, "kh": 4.1, "fett": 0.2, "gEL": 15, "gTL": 5, "alias": ["quark", "speisequark magerstufe"], "bild": {"datei": "magerquark.jpg", "code": "4337256186896", "produkt": "Magerquark", "marke": "ja!"}, "gesFett": 0.1},
