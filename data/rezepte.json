@@ -814,7 +814,8 @@
       "db": "Weizen-Tortilla",
       "g": 240.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 80.0,
@@ -3936,7 +3937,8 @@
       "db": "Protein-Wrap",
       "g": 40.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 20.0,
@@ -4046,7 +4048,8 @@
       "db": "Weizen-Tortilla",
       "g": 310
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 1.0,
@@ -4921,7 +4924,8 @@
       "db": "Protein-Wrap",
       "g": 80
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 200.0,
@@ -5087,7 +5091,8 @@
       "db": "Protein-Wrap",
       "g": 120.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 1.0,
@@ -7216,7 +7221,8 @@
       "db": "Weizen-Tortilla",
       "g": 280
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 100,
@@ -8693,7 +8699,8 @@
       "db": "Protein-Wrap",
       "g": 280.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 100.0,
@@ -9991,7 +9998,8 @@
       "db": "Weizen-Tortilla",
       "g": 240.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 120.0,
@@ -11379,7 +11387,8 @@
       "db": "Weizen-Tortilla",
       "g": 240.0
      },
-     "weg": "basis"
+     "weg": "basis",
+     "tausch": "wraps"
     },
     {
      "menge": 60.0,
@@ -14677,6 +14686,186 @@
    ],
    "hinweis": "Angepasste High-Protein-Version des Originals von chrissis.chaoskitchen (Original laut Video: 237 kcal · 29 g Protein; Mandelmilch-Version: ca. 260 kcal · 31 g Eiweiß). Berechnet mit 350 ml ungesüßter Mandelmilch, 50 g More Protein „Hazelnut-Nougat Praliné“, 100 g Magerquark (Milbona), 5 g Backkakao und 5 g Nutella. Chunky Flavour (Scoops ohne Grammangabe), Guarkernmehl/Xanthan und die optionalen Toppings sind nicht eingerechnet. Alle Werte sind Schätzwerte.",
    "pdf": "XL-Protein-Nutella-Fluff-High-Protein.pdf"
+  },
+  {
+   "id": "big-mac-pfannenburritos-high-protein",
+   "titel": "Big Mac Pfannenburritos (High Protein)",
+   "kategorie": "Hauptgerichte",
+   "tags": [
+    "Thermomix",
+    "Familie",
+    "Pfanne"
+   ],
+   "foto": "big-mac-pfannenburritos-high-protein.jpg",
+   "hinzugefuegt": "2026-12-24",
+   "quelle": "bullifoodieclub (TikTok), angepasste Version",
+   "info": [
+    "4 Burritos",
+    "Pfanne · ca. 25 Min."
+   ],
+   "portionen": {
+    "anzahl": 4,
+    "einheit": "Burrito",
+    "mehrzahl": "Burritos"
+   },
+   "hauptzutat": "Lidl Rinderhack light",
+   "naehrwerte": {
+    "gesamt": {
+     "kcal": 1740,
+     "eiweiss": 179,
+     "kh": 100,
+     "fett": 63,
+     "gesFett": 23,
+     "ballast": 27
+    },
+    "portion": {
+     "kcal": 435,
+     "eiweiss": 45,
+     "kh": 25,
+     "fett": 16,
+     "gesFett": 5.8,
+     "ballast": 6.8
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 4.0,
+     "name": "große Protein-Wraps",
+     "zusatz": "je ca. 70 g",
+     "nw": {
+      "db": "Protein-Wrap groß (ca. 70 g)",
+      "g": 280
+     },
+     "tausch": "wraps",
+     "weg": "basis"
+    },
+    {
+     "menge": 400.0,
+     "einheit": "g",
+     "name": "Lidl Rinderhack light",
+     "zusatz": "ca. 5 % Fett; im Original Rinderhackfleisch",
+     "nw": {
+      "db": "Lidl Rinderhack light",
+      "g": 400
+     },
+     "tausch": "hack",
+     "weg": "basis"
+    },
+    {
+     "menge": 100.0,
+     "einheit": "g",
+     "name": "Gewürzgurken",
+     "nw": {
+      "db": "Gewürzgurken",
+      "g": 100
+     },
+     "weg": true
+    },
+    {
+     "menge": 100.0,
+     "einheit": "g",
+     "name": "Light-Streukäse",
+     "zusatz": "im Original Käse Light, gerieben",
+     "nw": {
+      "db": "Light-Streukäse",
+      "g": 100
+     },
+     "tausch": "kaese",
+     "weg": true
+    },
+    {
+     "name": "etwas Öl oder Ölspray für die Pfanne",
+     "zusatz": "Menge nicht angegeben",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "name": "Salz, Pfeffer nach Geschmack",
+     "zusatz": "Menge nicht angegeben",
+     "optional": true,
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 100.0,
+     "einheit": "g",
+     "name": "Exquisa Fitline 0,2 %",
+     "zusatz": "im Original Frischkäse Light",
+     "gruppe": "Burgersoße",
+     "nw": {
+      "db": "Exquisa Fitline 0,2 %",
+      "g": 100
+     },
+     "tausch": "frischkaese",
+     "frischwahl": true,
+     "weg": true
+    },
+    {
+     "menge": 50.0,
+     "einheit": "g",
+     "name": "zuckerfreier Ketchup (Light-Ketchup)",
+     "gruppe": "Burgersoße",
+     "nw": {
+      "db": "Ketchup light",
+      "g": 50
+     },
+     "weg": true
+    },
+    {
+     "menge": 50.0,
+     "einheit": "g",
+     "name": "Senf",
+     "gruppe": "Burgersoße",
+     "nw": {
+      "db": "Senf",
+      "g": 50
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": true,
+       "text": "Gewürzgurken abtropfen lassen und klein schneiden. Für die Burgersoße Fitline, Light-Ketchup und Senf in den Mixtopf geben und 10 Sek./Stufe 3 cremig verrühren (ohne Thermomix: mit dem Löffel verrühren)."
+      },
+      {
+       "tm": false,
+       "text": "Das Rinderhack in vier Kugeln zu je {p:100} g teilen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Je eine Hackfleischkugel mittig auf einen Wrap legen, mit Backpapier abdecken und mit einem Schneidebrett schön flach drücken (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Eine Pfanne leicht einölen und die Wraps mit der Hackfleischseite nach unten bei mittlerer bis hoher Hitze anbraten, bis das Fleisch durchgegart ist (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Wenden und mit Burgersoße, Gewürzgurken und Light-Streukäse belegen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Die Seiten einklappen und den Wrap zweimal umschlagen, sodass eine geschlossene Tasche entsteht (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Von beiden Seiten knusprig goldbraun anbraten. Mit den restlichen Wraps wiederholen (ohne Thermomix)."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Große Wraps: Das Hack wird auf den Wrap gedrückt und zur Tasche gefaltet – dafür eignen sich große Protein-Wraps (ca. 25 cm) am besten.",
+    "Ohne Thermomix: Die Burgersoße einfach mit einem Löffel glatt rühren.",
+    "Für die Kinder: Mild und gut geeignet; für das Kleinkind in mundgerechte Stücke schneiden und das Hack gut durchbraten.",
+    "Aufbewahren: Abgekühlt im Kühlschrank 1–2 Tage haltbar, in der Pfanne wieder knusprig aufwärmen."
+   ],
+   "hinweis": "Angaben im Video (Original, pro Burrito): 549 kcal · 44,5 g Eiweiß · 26 g KH · 28,8 g Fett. Berechnet mit großen Protein-Wraps à ca. 70 g, Lidl Rinderhack light (5 % Fett), Light-Streukäse, Exquisa Fitline 0,2 %, Light-Ketchup, Senf und Gewürzgurken. Mit kleineren Protein-Wraps aus dem Supermarkt (ca. 40 g) ca. 340 kcal · 36 g Eiweiß pro Burrito. Bratöl und Gewürze nicht eingerechnet. Alle Werte sind Schätzwerte.",
+   "pdf": "Big-Mac-Pfannenburritos-High-Protein.pdf"
   }
  ]
 }

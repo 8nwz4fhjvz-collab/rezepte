@@ -69,7 +69,8 @@ const FAM=[
  ['aufschnitt','Kochschinken & Aufschnitt',['aufschnitt']],
  ['hack','Hackfleisch',['hack']],
  ['gefluegel','Geflügel',['gefluegel','gefluegelgegart']],
- ['proteinpudding','Protein-Pudding',['proteinpudding']]];
+ ['proteinpudding','Protein-Pudding',['proteinpudding']],
+ ['wraps','Wraps & Tortillas',['wraps']]];
 function erkenneFam(name,marke){ const t=' '+norm([name,marke].filter(Boolean).join(' '))+' ';
   const h=re=>re.test(t);
   if(h(/huettenkaese|huette kaese|koernig/)) return 'huettenkaese';
@@ -88,6 +89,7 @@ function erkenneFam(name,marke){ const t=' '+norm([name,marke].filter(Boolean).j
   if(h(/saure sahne|schmand/)) return '';
   if(h(/sahne|creme ?fine/)) return 'sahne';
   if(h(/haehnchen|haehnchenbrust|putenbrust|gefluegel|huehnerbrust/)) return 'gefluegel';
+  if(h(/wrap|tortilla/)) return 'wraps';
   return '' }
 const famVon=id=>FAM.find(f=>f[0]===id);
 // Zuordnung eines eigenen Produkts: gespeicherte Wahl (auch „keine“), sonst am Namen erkannt
@@ -99,11 +101,19 @@ function auswahlListe(x,z){ if(!tauschbar(x)) return []; const g=x.tausch, l=[];
   EP.forEach(d=>{ if(famVon(famVonProdukt(d))?.[2].includes(g)) add(d.name) });
   const t=z?.tausch?.[x.k]; if(t) add(t.db);
   return l }
+// Wraps & Tortillas werden Stück für Stück getauscht: gleiche Stückzahl, Gramm = Stückzahl × Stückgewicht des gewählten Wraps.
+// Stückgewicht im Rezept = Gesamtgewicht / Stückzahl (nur wenn die Menge in Stück steht), sonst Stückgewicht aus der Datenbank.
+const stueckG=(x,d)=>{ if(x.nw?.g>0&&x.menge>0&&(!x.einheit||x.einheit==='Stück')) return x.nw.g/x.menge; return dbVon(x.nw?.db)?.gStueck||d?.gStueck||null };
+function wrapGramm(x,d){ if(x.tausch!=="wraps"||!d?.gStueck) return null; const o=stueckG(x,d); return o?x.nw.g*d.gStueck/o:null }
+// Menge des Ersatzes (Basis, unskaliert): bisherige Ersatzmenge bzw. Originalmenge; bei Wraps im Verhältnis der Stückgewichte (Stück für Stück)
+function ersatzMenge(x,t,d){ const w=wrapGramm(x,dbVon(d));
+  if(w!=null){ const vg=t&&t.einheit==='g'?dbVon(t.db)?.gStueck:0; return {menge:vg>0?t.menge*(dbVon(d).gStueck/vg):w,einheit:'g'} }
+  return {menge:t?t.menge:x.nw.g,einheit:t?t.einheit:'g'} }
 const auswahlName=n=>{ const f=FW.find(([d])=>d===n); return (f?f[1]:n)+(dbVon(n)?.eigen?' (eigenes)':'') };
 function auswahlSetzen(r,x,d){ const z=Z(r), t=z.tausch[x.k]; if((t?.db||x.nw.db)===d&&!z.aus.includes(x.k)) return;
   z.tausch={...z.tausch}; z.aus=z.aus.filter(k=>k!==x.k);
   // gleiche Menge: bisherige Ersatzmenge bzw. Originalmenge in Gramm
-  if(d===x.nw.db) delete z.tausch[x.k]; else z.tausch[x.k]={db:d,menge:t?t.menge:x.nw.g,einheit:t?t.einheit:'g'};
+  if(d===x.nw.db) delete z.tausch[x.k]; else z.tausch[x.k]={db:d,...ersatzMenge(x,t,d)};
   setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen(); toast(x.frischwahl?'Frischkäse: '+auswahlName(d):'„'+x.name+'“: '+auswahlName(d)) }
 // Änderung einer Rezept-Zutat: null | {art, d (Differenz bei Originalmenge) | undefined, t}
 function aenderung(z,x){
@@ -476,11 +486,12 @@ function aendernSheet(r,x,prod){ const z=Z(r), a=aenderung(z,x), tb=tauschbar(x)
   if(!l.length) return; $('#ts').onclick=()=>scanSheet(p=>{aendernSheet(r,x,p); if(!gramm(p,1,e)) toast('Für dieses Rezept wird die Menge in '+e+' gebraucht.'); else $('#to').scrollIntoView({block:'nearest'})},'Als Ersatz verwenden');
   const ti=$('#ti'), qz=qVon(z,x); ti.value=eingTxt((a?.t?.menge??m1)*z.f*qz,e);
   let roh=(a?.t?.menge??m1); // ungerundet, solange nichts eingetippt wird
+  if(prod&&wahl===prod.name&&!a?.t&&x.tausch==='wraps'){ const w=wrapGramm(x,prod); if(w!=null) roh=w }
   const neu=()=>{ $$('#tw button').forEach((b,i)=>{b.classList.toggle('an',l[i].name===wahl);b.setAttribute('aria-pressed',l[i].name===wahl)}); $('#tm').hidden=!wahl; if(!wahl)return;
     const ok=roh>0&&roh<=1e5; $('#to').disabled=!ok; let fz=z.f*qz; let v=ok?aenderung({aus:[],tausch:{[x.k]:{db:wahl,menge:roh,einheit:e}}},x):null;
     if(v&&Math.abs(qz-1)>1e-9){ const w=zutatNW({aus:[],tausch:{[x.k]:{db:wahl,menge:roh,einheit:e}}},x), o=nwG(sicher(x),x.nw.g); v={...v,d:w?Object.fromEntries(NK.map(k=>[k,w[k]*qz-o[k]])):undefined}; fz=z.f }
     $('#tp').textContent=v?(basis(r,z.v)?'Gesamt '+diffTxt(v.d,fz)+' · pro '+r.portionen.einheit+' '+diffTxt(v.d,fz/z.n):'Für dieses Rezept sind keine Nährwerte angegeben.'):'Bitte eine Menge über 0 eingeben.' };
-  $('#tw').onclick=ev=>{const b=ev.target.closest('button'); if(b){wahl=l[+b.dataset.i].name;neu();$('#to').scrollIntoView({block:'nearest'})}};
+  $('#tw').onclick=ev=>{const b=ev.target.closest('button'); if(b){wahl=l[+b.dataset.i].name; if(x.tausch==='wraps'){ const m=ersatzMenge(x,a?.t,wahl); if(m.einheit===e){roh=m.menge; ti.value=eingTxt(roh*z.f*qz,e)} } neu();$('#to').scrollIntoView({block:'nearest'})}};
   ti.onfocus=()=>ti.select(); ti.oninput=()=>{roh=zahl(ti.value)/(z.f*qz);neu()}; ti.onkeydown=ev=>{if(ev.key==='Enter')ti.blur()};
   $('#to').onclick=()=>{ if(!(roh>0)||!wahl)return; const z=Z(r); z.aus=z.aus.filter(k=>k!==x.k); z.tausch={...z.tausch,[x.k]:{db:wahl,menge:roh,einheit:e}}; setZ(r,z); akt.i=null; zu(); zutatenZeichnen(); auffrischen(); toast('„'+x.name+'“ ersetzt') }; neu() }
 

@@ -31,8 +31,8 @@
 "suesse":{"titel": "Süße, körnig", "zutaten": ["Erythrit", "Zucker"]},
 "vanillezucker":{"titel": "Vanillezucker & Erythrit", "zutaten": ["Vanillezucker", "Erythrit"]},
 "suessepuder":{"titel": "Puderzucker & Puder-Erythrit", "zutaten": ["Puder-Erythrit", "Puderzucker"]},
-"proteinpudding":{"titel": "Protein-Pudding", "zutaten": ["Protein-Pudding Schoko", "Protein-Pudding Vanille"]}
-},
+"proteinpudding":{"titel": "Protein-Pudding", "zutaten": ["Protein-Pudding Schoko", "Protein-Pudding Vanille"]},
+"wraps":{"titel": "Wraps & Tortillas", "zutaten": ["Weizen-Tortilla", "Vollkorn-Tortilla", "Protein-Wrap", "Protein-Wrap klein (ca. 40 g)", "Protein-Wrap groß (ca. 70 g)"]}},
 "zutaten":[
 {"name": "Magerquark", "kcal": 66, "eiweiss": 12, "kh": 4.1, "fett": 0.2, "gEL": 15, "gTL": 5, "alias": ["quark", "speisequark magerstufe"], "bild": {"datei": "magerquark.jpg", "code": "4337256186896", "produkt": "Magerquark", "marke": "ja!"}, "gesFett": 0.1},
 {"name": "Skyr natur", "kcal": 59, "eiweiss": 10, "kh": 4.2, "fett": 0.2, "gEL": 20, "gTL": 7, "alias": ["skyr"], "bild": {"datei": "skyr-natur.jpg", "code": "4016241050083", "produkt": "Skyr", "marke": "Arla"}, "gesFett": 0.1},
@@ -109,6 +109,9 @@
 {"name": "Gnocchi", "kcal": 148, "eiweiss": 3.9, "kh": 30.5, "fett": 0.9, "alias": [], "bild": {"datei": "gnocchi.jpg", "code": "4311501672556", "produkt": "GUT&GÜNSTIG Gnocchi 600g 1.99€ 1kg 3.32€", "marke": "EDEKA GUT&GÜNSTIG"}, "gesFett": 0.3},
 {"name": "Weizen-Tortilla", "kcal": 310, "eiweiss": 8, "kh": 51, "fett": 7.5, "gStueck": 60, "alias": ["tortilla", "wrap", "weizen-tortillas", "wraps"], "bild": {"datei": "weizen-tortilla.jpg", "code": "4337185855603", "produkt": "Tortilla Wraps", "marke": "K-Classic"}, "gesFett": 1.4, "ballast": 4.5},
 {"name": "Protein-Wrap", "kcal": 270, "eiweiss": 23, "kh": 17, "fett": 9, "gStueck": 60, "alias": ["protein-wraps", "high-protein-wrap"], "bild": {"datei": "protein-wrap.jpg", "code": "4068706955914", "produkt": "Protein Wraps", "marke": "Aldi"}},
+{"name": "Protein-Wrap klein (ca. 40 g)", "kcal": 270, "eiweiss": 23, "kh": 17, "fett": 9, "gStueck": 40, "alias": ["kleiner protein-wrap", "protein-wrap 40 g"]},
+{"name": "Protein-Wrap groß (ca. 70 g)", "kcal": 304, "eiweiss": 22, "kh": 30, "fett": 8.7, "gStueck": 70, "alias": ["großer protein-wrap", "grosser protein-wrap", "protein-wrap 70 g", "prozis protein-wrap"], "gesFett": 1.5, "ballast": 8.7},
+{"name": "Vollkorn-Tortilla", "kcal": 290, "eiweiss": 9.3, "kh": 46.5, "fett": 6, "gStueck": 62, "alias": ["vollkorn-wrap", "vollkorn wrap", "vollkorn-tortillas", "vollkorn tortilla wraps"], "gesFett": 1.1, "ballast": 7},
 {"name": "Vollkornbrot", "kcal": 215, "eiweiss": 7, "kh": 39, "fett": 1.5, "gStueck": 50, "alias": ["brot"], "bild": {"datei": "vollkornbrot.jpg", "code": "4316268715768", "produkt": "Bio-Roggenvollkornbrot", "marke": "BioBio"}},
 {"name": "Roggen-Knäckebrot", "kcal": 340, "eiweiss": 9.5, "kh": 64, "fett": 1.8, "gStueck": 10, "alias": ["knäckebrot"], "bild": {"datei": "roggen-knaeckebrot.jpg", "code": "20323035", "produkt": "BIO-Knäckebrot Roggen", "marke": "Bioline"}, "gesFett": 0.3, "ballast": 14.5},
 {"name": "Brötchen", "kcal": 270, "eiweiss": 9, "kh": 53, "fett": 1.8, "gStueck": 60, "alias": []},
@@ -247,5 +250,6 @@
 {"name": "Soja-Crispies mit Kakao", "kcal": 362, "eiweiss": 58, "kh": 28.2, "fett": 1.9, "alias": ["soja crispies", "soja-crispies", "soja protein crispies"], "ballast": 1.8},
 {"name": "Kakao-Nibs", "kcal": 662, "eiweiss": 14, "kh": 24, "fett": 57, "gEL": 10, "alias": ["kakaonibs", "kakao nibs"], "gesFett": 21, "ballast": 11.2},
 {"name": "Veggie-Salami", "kcal": 267, "eiweiss": 30.6, "kh": 5.1, "fett": 13.3, "alias": ["vegane salami"]},
-{"name": "Zuckerfreie Schokodrops", "kcal": 420, "eiweiss": 7, "kh": 34, "fett": 38, "alias": ["zuckerfreie schoko drops"]}
+{"name": "Zuckerfreie Schokodrops", "kcal": 420, "eiweiss": 7, "kh": 34, "fett": 38, "alias": ["zuckerfreie schoko drops"]},
+{"name": "Gewürzgurken", "kcal": 20, "eiweiss": 0.6, "kh": 3, "fett": 0.2, "alias": ["gewürzgurke", "essiggurken"], "gesFett": 0, "ballast": 1}
 ]}
