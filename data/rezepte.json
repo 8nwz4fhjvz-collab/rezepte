@@ -14866,6 +14866,375 @@
    ],
    "hinweis": "Angaben im Video (Original, pro Burrito): 549 kcal · 44,5 g Eiweiß · 26 g KH · 28,8 g Fett. Berechnet mit großen Protein-Wraps à ca. 70 g, Lidl Rinderhack light (5 % Fett), Light-Streukäse, Exquisa Fitline 0,2 %, Light-Ketchup, Senf und Gewürzgurken. Mit kleineren Protein-Wraps aus dem Supermarkt (ca. 40 g) ca. 340 kcal · 36 g Eiweiß pro Burrito. Bratöl und Gewürze nicht eingerechnet. Alle Werte sind Schätzwerte.",
    "pdf": "Big-Mac-Pfannenburritos-High-Protein.pdf"
+  },
+  {
+   "id": "high-protein-bienenstich-kuchenbowl",
+   "titel": "High-Protein-Bienenstich-Kuchenbowl",
+   "kategorie": "Frühstück",
+   "tags": [
+    "Thermomix",
+    "Meal Prep"
+   ],
+   "foto": "high-protein-bienenstich-kuchenbowl.jpg",
+   "hinzugefuegt": "2026-12-24",
+   "quelle": "marinaa.th (TikTok), angepasste Version",
+   "info": [
+    "1 Bowl (1 Portion)",
+    "Mikrowelle · ca. 3 Min. bei 450 W",
+    "Vorbereitung ca. 10 Min."
+   ],
+   "portionen": {
+    "anzahl": 1,
+    "einheit": "Bowl",
+    "mehrzahl": "Bowls"
+   },
+   "hauptzutat": "More Proteinpulver Vanilla Ice Cream",
+   "naehrwerte": {
+    "gesamt": {
+     "kcal": 395,
+     "eiweiss": 47,
+     "kh": 20,
+     "fett": 13,
+     "gesFett": 3.7,
+     "ballast": 1.0
+    },
+    "portion": {
+     "kcal": 395,
+     "eiweiss": 47,
+     "kh": 20,
+     "fett": 13,
+     "gesFett": 3.7,
+     "ballast": 1.0
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "More Proteinpulver Vanilla Ice Cream",
+     "zusatz": "alternativ Vanille-Whey",
+     "gruppe": "Cake Base",
+     "nw": {
+      "db": "More Protein Vanilla Ice Cream",
+      "g": 20
+     },
+     "tausch": "whey",
+     "weg": "basis"
+    },
+    {
+     "menge": 50,
+     "einheit": "ml",
+     "name": "Milch 1,5 %",
+     "zusatz": "im Original ungesüßte Mandelmilch",
+     "gruppe": "Cake Base",
+     "nw": {
+      "db": "Milch 1,5 %",
+      "g": 50
+     },
+     "tausch": "milch",
+     "weg": "basis"
+    },
+    {
+     "menge": 10,
+     "einheit": "g",
+     "name": "More Protein Sahne",
+     "gruppe": "Cake Base",
+     "nw": {
+      "db": "More Protein Sahne",
+      "g": 10
+     },
+     "tausch": "whey",
+     "weg": "basis"
+    },
+    {
+     "menge": 10,
+     "einheit": "g",
+     "name": "Vanille-Puddingpulver",
+     "gruppe": "Cake Base",
+     "nw": {
+      "db": "Vanille-Puddingpulver",
+      "g": 10
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Backpulver",
+     "gruppe": "Cake Base",
+     "nw": {
+      "db": "Backpulver",
+      "g": 3
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 1,
+     "name": "Ei",
+     "zusatz": "Gr. M",
+     "gruppe": "Cake Base",
+     "nw": {
+      "db": "Ei (Gr. M)",
+      "g": 55
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 60,
+     "einheit": "g",
+     "name": "Magerquark",
+     "gruppe": "Creme",
+     "nw": {
+      "db": "Magerquark",
+      "g": 60
+     },
+     "tausch": "creme",
+     "weg": "basis"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Chunky Flavour Vanille",
+     "zusatz": "1 Scoop",
+     "gruppe": "Creme",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     },
+     "weg": true
+    },
+    {
+     "menge": 50,
+     "einheit": "g",
+     "name": "High-Protein-Pudding Vanille",
+     "gruppe": "Topping",
+     "nw": {
+      "db": "Protein-Pudding Vanille",
+      "g": 50
+     },
+     "tausch": "proteinpudding",
+     "weg": true
+    },
+    {
+     "menge": 8,
+     "einheit": "g",
+     "name": "gehackte Mandeln",
+     "zusatz": "Mandelblättchen",
+     "gruppe": "Topping",
+     "nw": {
+      "db": "Mandeln",
+      "g": 8
+     },
+     "tausch": "nuesse",
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": true,
+       "text": "Für die Cake Base More Proteinpulver, Milch, More Protein Sahne, Vanille-Puddingpulver, Backpulver und das Ei in den Mixtopf geben und 20 Sek./Stufe 4 glatt verrühren. Den Teig in eine mikrowellengeeignete Form (z. B. Glasdose) umfüllen (ohne Thermomix: alle Zutaten in einer Schüssel glatt verrühren)."
+      },
+      {
+       "tm": false,
+       "text": "Ca. 3 Minuten bei 450 Watt in der Mikrowelle garen. Zwischendurch bei Bedarf ein paar Sekunden Pause machen, da der Teig etwas hochgeht."
+      },
+      {
+       "tm": true,
+       "text": "Währenddessen für die Creme Magerquark und Chunky Flavour Vanille in den Mixtopf geben und 10 Sek./Stufe 3 glatt rühren (ohne Thermomix: mit dem Schneebesen verrühren)."
+      },
+      {
+       "tm": false,
+       "text": "Die Cake Bowl kurz abkühlen lassen, anschließend waagerecht aufschneiden und mit der Quarkcreme füllen."
+      },
+      {
+       "tm": false,
+       "text": "Den High-Protein-Pudding Vanille ca. 10–15 Sekunden in der Mikrowelle erwärmen und über die Bowl geben."
+      },
+      {
+       "tm": false,
+       "text": "Mit den gehackten Mandeln toppen und genießen."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Aufschneiden: Den Kuchen mit einem langen Messer rundum vom Rand lösen, dann waagerecht durchschneiden und die obere Hälfte zum Füllen abheben.",
+    "Ohne More-Produkte: Statt Vanilla Ice Cream geht auch normales Vanille-Whey; More Protein Sahne lässt sich durch ca. 10 g Vanille-Proteinpulver ersetzen.",
+    "Mit ungesüßter Mandelmilch statt 1,5-%-Milch: ca. 380 kcal und 45 g Eiweiß.",
+    "Meal Prep: Am Vorabend zubereiten und abgedeckt in den Kühlschrank stellen – ideal für die Frühschicht.",
+    "Für die Kinder: Mild und süß, gut geeignet; für das Kleinkind die Mandeln fein hacken oder weglassen."
+   ],
+   "hinweis": "Angaben in der Caption (Original, gesamt): 340 kcal · 43,6 g Eiweiß · 12,3 g KH · 11,7 g Fett. Berechnet mit More Proteinpulver Vanilla Ice Cream, 1,5-%-Milch statt Mandelmilch, More Protein Sahne, Vanille-Puddingpulver, 1 Ei (Gr. M, ca. 55 g), Magerquark, Chunky Flavour (1 Scoop = 3 g), High-Protein-Pudding Vanille und gehackten Mandeln. Alle Zutaten sind eingerechnet. Mit Mandelmilch (Original) ca. 380 kcal · 45 g Eiweiß · 18 g KH · 13 g Fett. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Bienenstich-Kuchenbowl.pdf"
+  },
+  {
+   "id": "sour-cream-onion-kartoffelchips-backofen",
+   "titel": "Sour-Cream-&-Onion-Kartoffelchips aus dem Backofen",
+   "kategorie": "Herzhafte Snacks",
+   "tags": [
+    "Thermomix",
+    "Backofen"
+   ],
+   "foto": "sour-cream-onion-kartoffelchips-backofen.jpg",
+   "hinzugefuegt": "2026-12-24",
+   "quelle": "aussiefitness (TikTok), für den Backofen angepasst",
+   "info": [
+    "1 große Schüssel (2 Snack-Portionen)",
+    "Backofen 200 °C · 15–25 Min.",
+    "Thermomix TM6 geeignet"
+   ],
+   "portionen": {
+    "anzahl": 2,
+    "einheit": "Snack-Portion",
+    "mehrzahl": "Snack-Portionen"
+   },
+   "hauptzutat": "Kartoffeln",
+   "naehrwerte": {
+    "gesamt": {
+     "kcal": 365,
+     "eiweiss": 11,
+     "kh": 77,
+     "fett": 0.7,
+     "gesFett": 0.3,
+     "ballast": 11
+    },
+    "portion": {
+     "kcal": 185,
+     "eiweiss": 5.7,
+     "kh": 38,
+     "fett": 0.4,
+     "gesFett": 0.1,
+     "ballast": 5.4
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 500,
+     "einheit": "g",
+     "name": "Kartoffeln",
+     "zusatz": "geschält; im Original Carisma-Kartoffeln mit weniger KH, normale festkochende Kartoffeln gehen auch",
+     "nw": {
+      "db": "Kartoffeln",
+      "g": 500
+     },
+     "tausch": "kartoffeln",
+     "weg": "basis"
+    },
+    {
+     "name": "Schüssel kaltes Wasser mit Eiswürfeln",
+     "ohneNw": true,
+     "weg": "struktur"
+    },
+    {
+     "name": "Ölspray",
+     "zusatz": "Menge nicht angegeben",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 0.5,
+     "einheit": "EL",
+     "name": "Salz",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 1,
+     "einheit": "TL",
+     "name": "getrocknete Petersilie",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 1,
+     "einheit": "TL",
+     "name": "Knoblauchpulver",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 2,
+     "einheit": "TL",
+     "name": "Zwiebelpulver",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 1,
+     "einheit": "TL",
+     "name": "Süßstoff",
+     "zusatz": "z. B. Erythrit oder Stevia (im Original Monk Fruit, Stevia o. Ä.)",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 4,
+     "einheit": "g",
+     "name": "Buttermilchpulver",
+     "zusatz": "½ EL",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "nw": {
+      "db": "Buttermilchpulver",
+      "g": 4
+     },
+     "weg": true
+    },
+    {
+     "menge": 0.5,
+     "einheit": "TL",
+     "name": "getrockneter Dill",
+     "gruppe": "Sour-Cream-&-Onion-Gewürz",
+     "ohneNw": true,
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": false,
+       "text": "Kartoffeln schälen und mit einem Gemüsehobel (am besten mit Wellenklinge) oder Messer sehr dünn hobeln – je dünner, desto knuspriger (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Die Scheiben unter kaltem Wasser abspülen, bis das Wasser klar ist, dann 10–20 Min. in Eiswasser einlegen, damit überschüssige Stärke entfernt wird (ohne Thermomix)."
+      },
+      {
+       "tm": true,
+       "text": "In der Zwischenzeit Salz, Petersilie, Knoblauch- und Zwiebelpulver, Süßstoff, Buttermilchpulver und Dill in den Mixtopf geben und 10 Sek./Stufe 10 zu einem feinen Pulver mixen (ohne Thermomix: im Mörser oder Gewürzmixer fein mahlen)."
+      },
+      {
+       "tm": false,
+       "text": "Backofen auf 200 °C Umluft vorheizen. Kartoffelscheiben abgießen, mit Küchenpapier sehr gut trocken tupfen und beide Seiten mit Ölspray besprühen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Die Scheiben nebeneinander in einer Schicht auf mit Backpapier belegte Bleche legen und bei 200 °C Umluft ca. 15–25 Min. backen. Nach der Hälfte wenden und noch einmal leicht mit Öl besprühen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Wenn die Chips goldbraun und knusprig sind, in eine Schüssel geben und mit dem Gewürz mischen, bis alles gleichmäßig bedeckt ist (ohne Thermomix)."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Knusprig werden: Dünn hobeln, gut wässern und vor allem sehr gründlich trocken tupfen – sonst werden die Chips eher weich.",
+    "Nicht überladen: Die Scheiben dürfen nicht übereinanderliegen, lieber auf zwei Blechen oder in mehreren Durchgängen backen. Gegen Ende gut beobachten, sie verbrennen schnell.",
+    "Gewürz haftet besser: Die fertigen Chips vor dem Würzen noch einmal ganz leicht mit Ölspray besprühen. Gewürzmenge nach Geschmack anpassen.",
+    "Für die Kinder: Ungesalzen bzw. milder würzen und gut abkühlen lassen; für das Kleinkind eher ungeeignet, da harte, scharfkantige Chips."
+   ],
+   "hinweis": "Angaben im Video (Original, gesamte Schüssel, mit Carisma-Kartoffeln): 293 kcal · 14 g Eiweiß · 57 g KH · 4 g Fett. Berechnet mit 500 g normalen Kartoffeln (geschält) und Buttermilchpulver. Ölspray (Menge nicht angegeben), Salz, Süßstoff und Gewürze nicht eingerechnet; je nach Ölspray kommen ca. 2–4 g Fett (ca. 20–35 kcal) dazu. Die Aufteilung in 2 Snack-Portionen ist eine Annahme. Alle Werte sind Schätzwerte.",
+   "pdf": "Sour-Cream-Onion-Kartoffelchips-Backofen.pdf"
   }
  ]
 }

@@ -26,7 +26,7 @@
 "nuesse":{"titel": "Nüsse", "zutaten": ["Mandeln", "Haselnüsse", "Walnüsse", "Cashews", "Erdnüsse"]},
 "nussmus":{"titel": "Nussmus", "zutaten": ["Erdnussbutter", "Mandelmus", "Cashewmus"]},
 "beeren":{"titel": "Beeren", "zutaten": ["Erdbeeren", "Himbeeren", "Heidelbeeren", "Beerenmix (TK)"]},
-"whey":{"titel": "Whey", "zutaten": ["Whey Vanille", "ESN Designer Whey Almond Coconut", "Whey Schoko"]},
+"whey":{"titel": "Whey", "zutaten": ["Whey Vanille", "ESN Designer Whey Almond Coconut", "Whey Schoko", "More Protein Vanilla Ice Cream", "More Protein Sahne"]},
 "suessfluessig":{"titel": "Flüssige Süße", "zutaten": ["Honig", "Ahornsirup", "Agavendicksaft"]},
 "suesse":{"titel": "Süße, körnig", "zutaten": ["Erythrit", "Zucker"]},
 "vanillezucker":{"titel": "Vanillezucker & Erythrit", "zutaten": ["Vanillezucker", "Erythrit"]},
@@ -251,5 +251,8 @@
 {"name": "Kakao-Nibs", "kcal": 662, "eiweiss": 14, "kh": 24, "fett": 57, "gEL": 10, "alias": ["kakaonibs", "kakao nibs"], "gesFett": 21, "ballast": 11.2},
 {"name": "Veggie-Salami", "kcal": 267, "eiweiss": 30.6, "kh": 5.1, "fett": 13.3, "alias": ["vegane salami"]},
 {"name": "Zuckerfreie Schokodrops", "kcal": 420, "eiweiss": 7, "kh": 34, "fett": 38, "alias": ["zuckerfreie schoko drops"]},
-{"name": "Gewürzgurken", "kcal": 20, "eiweiss": 0.6, "kh": 3, "fett": 0.2, "alias": ["gewürzgurke", "essiggurken"], "gesFett": 0, "ballast": 1}
+{"name": "Gewürzgurken", "kcal": 20, "eiweiss": 0.6, "kh": 3, "fett": 0.2, "alias": ["gewürzgurke", "essiggurken"], "gesFett": 0, "ballast": 1},
+{"name": "More Protein Vanilla Ice Cream", "kcal": 379, "eiweiss": 79, "kh": 5.4, "fett": 3.7, "alias": ["more proteinpulver vanilla ice cream", "vanilla ice cream", "more vanilla ice cream"], "gesFett": 2.1},
+{"name": "More Protein Sahne", "kcal": 397, "eiweiss": 77, "kh": 6, "fett": 6.9, "alias": ["protein sahne", "more proteinsahne"], "gesFett": 4.3, "ballast": 0},
+{"name": "Buttermilchpulver", "kcal": 387, "eiweiss": 34.3, "kh": 49, "fett": 5.8, "gEL": 8, "gTL": 2.7, "alias": ["buttermilch pulver", "buttermilch-pulver"], "gesFett": 3.6, "ballast": 0}
 ]}
