@@ -255,5 +255,7 @@
 {"name": "More Protein Vanilla Ice Cream", "kcal": 379, "eiweiss": 79, "kh": 5.4, "fett": 3.7, "alias": ["more proteinpulver vanilla ice cream", "vanilla ice cream", "more vanilla ice cream"], "gesFett": 2.1},
 {"name": "More Protein Sahne", "kcal": 397, "eiweiss": 77, "kh": 6, "fett": 6.9, "alias": ["protein sahne", "more proteinsahne"], "gesFett": 4.3, "ballast": 0},
 {"name": "Buttermilchpulver", "kcal": 387, "eiweiss": 34.3, "kh": 49, "fett": 5.8, "gEL": 8, "gTL": 2.7, "alias": ["buttermilch pulver", "buttermilch-pulver"], "gesFett": 3.6, "ballast": 0},
-{"name": "Petersilie, frisch", "kcal": 36, "eiweiss": 3.0, "kh": 6.3, "fett": 0.8, "alias": ["petersilie", "frische petersilie"], "ballast": 3.3}
+{"name": "Petersilie, frisch", "kcal": 36, "eiweiss": 3.0, "kh": 6.3, "fett": 0.8, "alias": ["petersilie", "frische petersilie"], "ballast": 3.3},
+{"name": "Fladenbrot", "kcal": 232, "eiweiss": 7.5, "kh": 49, "fett": 0.7, "gStueck": 200, "alias": ["fladenbrote", "lidl fladenbrot", "frisches fladenbrot"], "gesFett": 0.3, "ballast": 3.0},
+{"name": "Rotkohl", "kcal": 31, "eiweiss": 1.4, "kh": 7.4, "fett": 0.2, "alias": ["rotkohl roh", "blaukraut", "rotkraut"], "gesFett": 0, "ballast": 2.1}
 ]}

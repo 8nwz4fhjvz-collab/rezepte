@@ -15462,6 +15462,191 @@
    ],
    "hinweis": "Angaben in der Caption (Original, pro Lahmacun): 174 kcal · 12 g Eiweiß; das Original ergibt 5 Lahmacun. Vom Original (150 g Rinderhack) auf die dreifache Menge (450 g Rinderhack light) hochgerechnet. Berechnet mit Skyr natur, Dinkelmehl Type 630, Lidl Rinderhack light (5 % Fett, 117 kcal / 18 g Eiweiß pro 100 g) sowie für Petersilie, Tomaten, Paprika und Zwiebeln mit üblichen Stückgewichten. Optionale Zutaten zum Servieren (Zitrone, Salat, Petersilie; Menge nicht angegeben), Backpulver und Gewürze nicht eingerechnet. Die Aufteilung in Portionen à 3 Stück ist eine Annahme. Alle Werte sind Schätzwerte.",
    "pdf": "Protein-Lahmacun-mit-Skyr-Teig.pdf"
+  },
+  {
+   "id": "fuenf-minuten-doener",
+   "titel": "5-Minuten-Döner",
+   "kategorie": "Hauptgerichte",
+   "tags": [
+    "Thermomix",
+    "Familie",
+    "Pfanne"
+   ],
+   "foto": "fuenf-minuten-doener.jpg",
+   "hinzugefuegt": "2026-12-24",
+   "quelle": "schmaleschulter (TikTok)",
+   "info": [
+    "2 Döner (2 Portionen)",
+    "ca. 10 Min.",
+    "Thermomix TM6 geeignet"
+   ],
+   "portionen": {
+    "anzahl": 2,
+    "einheit": "Döner",
+    "mehrzahl": "Döner"
+   },
+   "hauptzutat": "Fladenbrote",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 675,
+     "eiweiss": 43,
+     "kh": 113,
+     "fett": 5.2,
+     "gesFett": 2.5,
+     "ballast": 6.5
+    },
+    "gesamt": {
+     "kcal": 1345,
+     "eiweiss": 86,
+     "kh": 226,
+     "fett": 10,
+     "gesFett": 4.9,
+     "ballast": 13
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 2,
+     "name": "Fladenbrote",
+     "zusatz": "ca. {200} g pro Stück",
+     "nw": {
+      "db": "Fladenbrot",
+      "g": 400
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 200,
+     "einheit": "g",
+     "name": "Hähnchenbrustaufschnitt",
+     "nw": {
+      "db": "Hähnchenbrust-Aufschnitt",
+      "g": 200
+     },
+     "tausch": "aufschnitt",
+     "weg": true
+    },
+    {
+     "menge": 1,
+     "name": "große Tomate",
+     "zusatz": "ca. {150} g",
+     "nw": {
+      "db": "Tomate",
+      "g": 150
+     },
+     "weg": true
+    },
+    {
+     "menge": 0.5,
+     "name": "Gurke",
+     "zusatz": "ca. {175} g",
+     "nw": {
+      "db": "Gurke",
+      "g": 175
+     },
+     "weg": true
+    },
+    {
+     "menge": 0.5,
+     "name": "rote Zwiebel",
+     "zusatz": "ca. {40} g",
+     "nw": {
+      "db": "Zwiebel",
+      "g": 40
+     },
+     "weg": true
+    },
+    {
+     "menge": 4,
+     "name": "Blätter Rotkohl",
+     "zusatz": "ca. {60} g",
+     "nw": {
+      "db": "Rotkohl",
+      "g": 60
+     },
+     "weg": true
+    },
+    {
+     "menge": 1,
+     "name": "Zehe Knoblauch",
+     "zusatz": "ca. {4} g",
+     "nw": {
+      "db": "Knoblauch",
+      "g": 4
+     },
+     "weg": true
+    },
+    {
+     "name": "Petersilie",
+     "zusatz": "Menge nicht angegeben",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 250,
+     "einheit": "g",
+     "name": "Naturjoghurt 1,5 %",
+     "gruppe": "Joghurt-Zitronen-Soße",
+     "nw": {
+      "db": "Naturjoghurt 1,5 %",
+      "g": 250
+     },
+     "tausch": "creme",
+     "weg": true
+    },
+    {
+     "menge": 0.5,
+     "name": "Zitrone",
+     "zusatz": "Saft, ca. {20} ml",
+     "gruppe": "Joghurt-Zitronen-Soße",
+     "nw": {
+      "db": "Zitronensaft",
+      "g": 20
+     },
+     "weg": true
+    },
+    {
+     "name": "Gyrosgewürz, Salz, Chiliflocken",
+     "gruppe": "Gewürze",
+     "ohneNw": true,
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": false,
+       "text": "Den Hähnchenbrustaufschnitt mit Gyrosgewürz würzen und in einer beschichteten Pfanne kurz von beiden Seiten anbraten. Herausnehmen und etwas abkühlen lassen (ohne Thermomix)."
+      },
+      {
+       "tm": true,
+       "text": "Tomate, Gurke, rote Zwiebel, Rotkohl, Knoblauch und Petersilie grob zerkleinern, in den Mixtopf geben und 3–4 Sek./Stufe 5 hacken; bei Bedarf in zwei Portionen arbeiten (ohne Thermomix: alles auf ein großes Brett geben und mit einem großen Messer fein hacken)."
+      },
+      {
+       "tm": false,
+       "text": "Das gebratene Hähnchen dazugeben und mit dem Gemüse auf dem Brett bzw. in einer großen Schüssel verteilen. Joghurt und Zitronensaft darübergießen, mit Salz und Chiliflocken würzen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Alles noch einmal gut durchhacken und vermengen, bis eine fein gehackte, saftige Döner-Füllung entsteht, und abschmecken (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Die Fladenbrote kurz in der Pfanne oder im Ofen erwärmen, seitlich einschneiden bzw. aufklappen und mit der Füllung füllen – fertig! (ohne Thermomix)."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Fein hacken: Je feiner Gemüse und Hähnchen gehackt werden, desto besser vermischt sich alles und desto mehr schmeckt es nach Dönerbude.",
+    "Noch mehr Eiweiß: Den Joghurt durch Skyr oder fettarmen griechischen Joghurt ersetzen – das bringt pro Döner ca. 7 g mehr Eiweiß.",
+    "Im Video liegt zusätzlich ein Stück heller Käse (vermutlich Feta) auf dem Brett; in der Caption ist er nicht aufgeführt und daher nicht eingerechnet.",
+    "Für die Kinder: Ohne Chiliflocken und milder würzen; für das Kleinkind das Fladenbrot in kleine Stücke schneiden."
+   ],
+   "hinweis": "Angaben in der Caption (pro Döner): 697 kcal · 45 g Eiweiß · 112 g KH · 6 g Fett. Berechnet mit 2 Fladenbroten à ca. 200 g (Lidl, frisch: 232 kcal / 7,5 g Eiweiß pro 100 g), Hähnchenbrustaufschnitt, Naturjoghurt 1,5 % sowie Tomate, Gurke, Zwiebel, Rotkohl, Knoblauch und Zitronensaft mit üblichen Stückgewichten. Petersilie (Menge nicht angegeben), Gyrosgewürz, Salz und Chiliflocken nicht eingerechnet; Bratfett wurde keines angenommen. Alle Werte sind Schätzwerte.",
+   "pdf": "Fuenf-Minuten-Doener.pdf"
   }
  ]
 }
