@@ -15235,6 +15235,233 @@
    ],
    "hinweis": "Angaben im Video (Original, gesamte Schüssel, mit Carisma-Kartoffeln): 293 kcal · 14 g Eiweiß · 57 g KH · 4 g Fett. Berechnet mit 500 g normalen Kartoffeln (geschält) und Buttermilchpulver. Ölspray (Menge nicht angegeben), Salz, Süßstoff und Gewürze nicht eingerechnet; je nach Ölspray kommen ca. 2–4 g Fett (ca. 20–35 kcal) dazu. Die Aufteilung in 2 Snack-Portionen ist eine Annahme. Alle Werte sind Schätzwerte.",
    "pdf": "Sour-Cream-Onion-Kartoffelchips-Backofen.pdf"
+  },
+  {
+   "id": "protein-lahmacun-mit-skyr-teig",
+   "titel": "Protein-Lahmacun mit Skyr-Teig",
+   "kategorie": "Hauptgerichte",
+   "tags": [
+    "Thermomix",
+    "Familie",
+    "Backofen",
+    "Meal Prep"
+   ],
+   "foto": "protein-lahmacun-mit-skyr-teig.jpg",
+   "hinzugefuegt": "2026-12-24",
+   "quelle": "fitmitkev (TikTok), angepasste Version",
+   "info": [
+    "15 Stück (5 Portionen à 3 Stück)",
+    "Backofen 180 °C O/U · ca. 12 Min.",
+    "Thermomix TM6 geeignet"
+   ],
+   "portionen": {
+    "anzahl": 5,
+    "einheit": "Portion",
+    "mehrzahl": "Portionen"
+   },
+   "weiterePortion": {
+    "name": "Stück",
+    "faktor": 0.3333333333333333
+   },
+   "hauptzutat": "Lidl Rinderhack light",
+   "naehrwerte": {
+    "gesamt": {
+     "kcal": 2660,
+     "eiweiss": 197,
+     "kh": 389,
+     "fett": 34,
+     "gesFett": 12,
+     "ballast": 43
+    },
+    "portion": {
+     "kcal": 530,
+     "eiweiss": 39,
+     "kh": 78,
+     "fett": 6.8,
+     "gesFett": 2.4,
+     "ballast": 8.6
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 450,
+     "einheit": "g",
+     "name": "Skyr natur",
+     "gruppe": "Teig",
+     "nw": {
+      "db": "Skyr natur",
+      "g": 450
+     },
+     "tausch": "teig",
+     "weg": "basis"
+    },
+    {
+     "menge": 450,
+     "einheit": "g",
+     "name": "Dinkelmehl Type 630",
+     "gruppe": "Teig",
+     "nw": {
+      "db": "Dinkelmehl Type 630",
+      "g": 450
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 15,
+     "einheit": "g",
+     "name": "Backpulver",
+     "zusatz": "ca. 1 Pck.",
+     "gruppe": "Teig",
+     "nw": {
+      "db": "Backpulver",
+      "g": 15
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 450,
+     "einheit": "g",
+     "name": "Lidl Rinderhack light",
+     "zusatz": "ca. 5 % Fett",
+     "gruppe": "Lahmacun-Masse",
+     "nw": {
+      "db": "Lidl Rinderhack light",
+      "g": 450
+     },
+     "tausch": "hack",
+     "weg": "basis"
+    },
+    {
+     "menge": 45,
+     "ca": true,
+     "einheit": "g",
+     "name": "Petersilie, frisch",
+     "zusatz": "3 Handvoll",
+     "gruppe": "Lahmacun-Masse",
+     "nw": {
+      "db": "Petersilie, frisch",
+      "g": 45
+     },
+     "weg": true
+    },
+    {
+     "menge": 3,
+     "name": "Tomaten",
+     "zusatz": "ca. {330} g",
+     "gruppe": "Lahmacun-Masse",
+     "nw": {
+      "db": "Tomate",
+      "g": 330
+     },
+     "weg": true
+    },
+    {
+     "menge": 3,
+     "name": "Paprika",
+     "zusatz": "ca. {450} g; Ersatz: ca. {300} g Zucchini oder eine weitere Tomate und Zwiebel",
+     "gruppe": "Lahmacun-Masse",
+     "nw": {
+      "db": "Paprika",
+      "g": 450
+     },
+     "weg": true
+    },
+    {
+     "menge": 3,
+     "name": "rote Zwiebeln",
+     "zusatz": "ca. {240} g",
+     "gruppe": "Lahmacun-Masse",
+     "nw": {
+      "db": "Zwiebel",
+      "g": 240
+     },
+     "weg": true
+    },
+    {
+     "menge": 60,
+     "ca": true,
+     "einheit": "g",
+     "name": "Tomatenmark",
+     "zusatz": "3 EL",
+     "gruppe": "Lahmacun-Masse",
+     "nw": {
+      "db": "Tomatenmark",
+      "g": 60
+     },
+     "weg": true
+    },
+    {
+     "name": "Salz, Pfeffer, Knoblauchpulver",
+     "zusatz": "Menge nicht angegeben",
+     "gruppe": "Gewürze",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "name": "Paprikapulver edelsüß und rosenscharf",
+     "zusatz": "Menge nicht angegeben",
+     "gruppe": "Gewürze",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "name": "Zitrone, Salat und frische Petersilie",
+     "zusatz": "Menge nicht angegeben",
+     "optional": true,
+     "gruppe": "Optional zum Servieren",
+     "ohneNw": true,
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": false,
+       "text": "Backofen auf 180 °C Ober-/Unterhitze vorheizen (ohne Thermomix)."
+      },
+      {
+       "tm": true,
+       "text": "{450} g Skyr, {450} g Dinkelmehl und Backpulver in den Mixtopf geben und 1 Min. 30 Sek./Teigknetstufe zu einem glatten Teig verkneten. Umfüllen und kurz beiseitestellen (ohne Thermomix: in einer Schüssel mit den Händen glatt kneten)."
+      },
+      {
+       "tm": true,
+       "text": "Petersilie, Tomaten, Paprika und rote Zwiebeln in groben Stücken in den Mixtopf geben und in mehreren Portionen 4–5 Sek./Stufe 5 sehr fein zerkleinern (ohne Thermomix: mit dem Messer sehr fein hacken)."
+      },
+      {
+       "tm": false,
+       "text": "Gemüse mit Rinderhack und Tomatenmark in einer Schüssel gut vermengen und mit Salz, Pfeffer, Knoblauchpulver sowie Paprikapulver edelsüß und rosenscharf würzen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Teig in gleich große Portionen teilen (für das ganze Rezept 15 Stück) und jede auf wenig Mehl sehr dünn und rund ausrollen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Die Masse mit den Händen dünn bis zum Rand auf den Teigfladen verstreichen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Auf mit Backpapier belegte Bleche legen und ca. 12 Min. backen, bis der Rand goldbraun und das Hack durchgegart ist. In mehreren Durchgängen backen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Optional mit Zitronensaft beträufeln, Salat und Petersilie daraufgeben und zusammenklappen – fertig! (ohne Thermomix)."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Dünn ausrollen: Je dünner Teig und Belag, desto knuspriger und gleichmäßiger garen die Lahmacun.",
+    "Gemüse fein hacken: Das Gemüse wirklich sehr fein zerkleinern – das ist laut Video wichtig für den Geschmack.",
+    "Ohne Paprika: Die Paprika lässt sich durch ca. 300 g Zucchini oder eine weitere Tomate und Zwiebel ersetzen.",
+    "Für die Kinder: Das rosenscharfe Paprikapulver weglassen und mild würzen; für das Kleinkind in Streifen schneiden und abkühlen lassen.",
+    "Meal Prep: Abgekühlt im Kühlschrank 2–3 Tage haltbar, im Ofen kurz wieder aufbacken.",
+    "Einfrieren: Fertig backen, komplett abkühlen lassen und mit jeweils einem Stück Backpapier dazwischen stapeln, dann im Gefrierbeutel oder in einer Dose einfrieren. So halten sie sich 2–3 Monate. Zum Aufwärmen bei 180 °C 5–8 Min. im Backofen aufbacken; Salat und Zitrone erst danach frisch dazugeben."
+   ],
+   "hinweis": "Angaben in der Caption (Original, pro Lahmacun): 174 kcal · 12 g Eiweiß; das Original ergibt 5 Lahmacun. Vom Original (150 g Rinderhack) auf die dreifache Menge (450 g Rinderhack light) hochgerechnet. Berechnet mit Skyr natur, Dinkelmehl Type 630, Lidl Rinderhack light (5 % Fett, 117 kcal / 18 g Eiweiß pro 100 g) sowie für Petersilie, Tomaten, Paprika und Zwiebeln mit üblichen Stückgewichten. Optionale Zutaten zum Servieren (Zitrone, Salat, Petersilie; Menge nicht angegeben), Backpulver und Gewürze nicht eingerechnet. Die Aufteilung in Portionen à 3 Stück ist eine Annahme. Alle Werte sind Schätzwerte.",
+   "pdf": "Protein-Lahmacun-mit-Skyr-Teig.pdf"
   }
  ]
 }
