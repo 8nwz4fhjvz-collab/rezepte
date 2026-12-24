@@ -330,28 +330,30 @@
      "weg": true
     },
     {
-     "menge": 1.0,
+     "menge": 15,
      "ca": true,
-     "einheit": "EL",
+     "einheit": "g",
      "name": "Light-Mayonnaise",
      "gruppe": "Außerdem",
      "nw": {
       "db": "Light-Mayonnaise",
       "g": 15.0
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "1 EL"
     },
     {
-     "menge": 2.0,
+     "menge": 12,
      "ca": true,
-     "einheit": "TL",
+     "einheit": "g",
      "name": "Ketchup ohne Zuckerzusatz",
      "gruppe": "Außerdem",
      "nw": {
       "db": "Ketchup light",
       "g": 12.0
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "2 TL"
     },
     {
      "menge": 2.0,
@@ -468,10 +470,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "gehäufter EL",
+     "menge": 7,
+     "einheit": "g",
      "name": "ungesüßtes Kakaopulver",
-     "zusatz": "ca. {7} g",
+     "zusatz": "1 gehäufter EL",
      "gruppe": "Basis",
      "nw": {
       "db": "Backkakao",
@@ -509,10 +511,10 @@
      "weg": "struktur"
     },
     {
-     "menge": 1.0,
-     "einheit": "Scoop",
+     "menge": 32,
+     "einheit": "g",
      "name": "Schoko-Proteinpulver",
-     "zusatz": "ca. {32} g",
+     "zusatz": "1 Scoop",
      "gruppe": "Basis",
      "nw": {
       "db": "Whey Schoko",
@@ -522,8 +524,8 @@
      "weg": "basis"
     },
     {
-     "menge": 0.25,
-     "einheit": "Cup",
+     "menge": 37,
+     "einheit": "g",
      "name": "TK-Blaubeeren",
      "optional": true,
      "gruppe": "Basis",
@@ -531,13 +533,14 @@
      "nw": {
       "db": "Heidelbeeren",
       "g": 37.0
-     }
+     },
+     "zusatz": "¼ Cup"
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 10,
+     "einheit": "g",
      "name": "ungesüßtes Kakaopulver",
-     "zusatz": "ca. {10} g",
+     "zusatz": "2 EL",
      "gruppe": "Brownie-Ganache",
      "nw": {
       "db": "Backkakao",
@@ -546,12 +549,13 @@
      "weg": "basis"
     },
     {
-     "menge": 3.0,
-     "einheit": "EL",
+     "menge": 45,
+     "einheit": "ml",
      "name": "kochendes Wasser",
      "gruppe": "Brownie-Ganache",
      "ohneNw": true,
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "3 EL"
     },
     {
      "menge": 1.0,
@@ -562,12 +566,13 @@
      "weg": true
     },
     {
-     "menge": 0.25,
-     "einheit": "TL",
+     "menge": 1.25,
+     "einheit": "g",
      "name": "Vanilleextrakt",
      "gruppe": "Brownie-Ganache",
      "ohneNw": true,
-     "weg": true
+     "weg": true,
+     "zusatz": "0,25 TL"
     }
    ],
    "zubereitung": [
@@ -914,10 +919,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5,
+     "einheit": "ml",
      "name": "Olivenöl",
-     "zusatz": "{5} ml",
+     "zusatz": "1 TL",
      "gruppe": "Knusprige Ofenkartoffeln",
      "nw": {
       "db": "Olivenöl",
@@ -979,10 +984,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5,
+     "einheit": "ml",
      "name": "Olivenöl",
-     "zusatz": "{5} ml",
+     "zusatz": "1 TL",
      "gruppe": "Hähnchen & Knoblauch-Rahmsauce",
      "nw": {
       "db": "Olivenöl",
@@ -1180,10 +1185,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5,
+     "einheit": "ml",
      "name": "Olivenöl",
-     "zusatz": "{5} ml",
+     "zusatz": "1 TL",
      "gruppe": "Hähnchen & Pasta",
      "nw": {
       "db": "Olivenöl",
@@ -1463,14 +1468,15 @@
      "weg": true
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 30,
+     "einheit": "g",
      "name": "Tomatenmark",
      "nw": {
       "db": "Tomatenmark",
       "g": 30.0
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "2 EL"
     },
     {
      "menge": 400.0,
@@ -1652,15 +1658,16 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4.5,
+     "einheit": "g",
      "name": "Olivenöl",
      "gruppe": "Hähnchen, Pasta & Röstmais",
      "nw": {
       "db": "Olivenöl",
       "g": 4.5
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "1 TL"
     },
     {
      "menge": 0.5,
@@ -1838,8 +1845,8 @@
      "weg": true
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 30,
+     "einheit": "g",
      "name": "Milch 1,5 %",
      "gruppe": "Cremiges Limetten-Dressing",
      "nw": {
@@ -1847,7 +1854,8 @@
       "g": 30.0
      },
      "tausch": "milch",
-     "weg": "basis"
+     "weg": "basis",
+     "zusatz": "2 EL"
     },
     {
      "menge": 0.5,
@@ -1984,14 +1992,15 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "EL",
+     "menge": 15,
+     "einheit": "g",
      "name": "Tomatenmark",
      "nw": {
       "db": "Tomatenmark",
       "g": 15.0
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "1 EL"
     },
     {
      "menge": 300.0,
@@ -2015,10 +2024,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "EL",
+     "menge": 15,
+     "einheit": "g",
      "name": "Balance-Frischkäse",
-     "zusatz": "ca. {15} g, z. B. Lidl Balance / Exquisa Balance – statt Schmand",
+     "zusatz": "1 EL; z. B. Lidl Balance / Exquisa Balance – statt Schmand",
      "nw": {
       "db": "Milbona Frischkäse Balance",
       "g": 15.0
@@ -2385,10 +2394,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.5,
-     "einheit": "Scoops",
+     "menge": 6,
+     "einheit": "g",
      "name": "Flavor Powder Strawberry",
-     "zusatz": "Inlead, ca. {6} g",
+     "zusatz": "1,5 Scoops; Inlead",
      "gruppe": "Füllung",
      "nw": {
       "db": "Flavor Powder",
@@ -3477,15 +3486,14 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "EL",
+     "menge": 10,
+     "einheit": "g",
      "name": "ESN Designer Whey, z. B. Almond Coconut oder Vanille",
-     "zusatz": "ca. {10} g; im Original veganes Proteinpulver",
+     "zusatz": "1 EL; im Original veganes Proteinpulver",
      "gruppe": "Kokos-Füllung",
      "nw": {
       "db": "Whey Vanille",
-      "g": 10.0,
-      "unsicher": true
+      "g": 10.0
      },
      "weg": "basis"
     },
@@ -3603,11 +3611,16 @@
      "weg": "struktur"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4,
+     "einheit": "g",
      "name": "Backpulver",
      "gruppe": "Teig",
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "1 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 4
+     }
     },
     {
      "menge": 0.75,
@@ -4309,10 +4322,10 @@
      "weg": "basis"
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 30,
+     "einheit": "g",
      "name": "Miracle Whip Balance",
-     "zusatz": "ca. {30} g",
+     "zusatz": "2 EL",
      "nw": {
       "db": "Miracel Whip mit Joghurt",
       "g": 30.0
@@ -4327,14 +4340,15 @@
      "weg": true
     },
     {
-     "menge": 2.0,
-     "einheit": "TL",
+     "menge": 12,
+     "einheit": "g",
      "name": "Sojasoße",
      "nw": {
       "db": "Sojasauce",
       "g": 12.0
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "2 TL"
     },
     {
      "name": "Salz und Pfeffer",
@@ -5876,11 +5890,16 @@
      "weg": "struktur"
     },
     {
-     "menge": 0.5,
-     "einheit": "TL",
+     "menge": 2,
+     "einheit": "g",
      "name": "Backpulver",
      "gruppe": "Schoko-Biskuit",
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "0,5 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 2
+     }
     },
     {
      "menge": 1.0,
@@ -5892,12 +5911,13 @@
      "weg": "struktur"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5.0,
+     "einheit": "g",
      "name": "Vanilleextrakt",
      "gruppe": "Schoko-Biskuit",
      "ohneNw": true,
-     "weg": true
+     "weg": true,
+     "zusatz": "1 TL"
     },
     {
      "menge": 30.0,
@@ -5961,12 +5981,13 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5.0,
+     "einheit": "g",
      "name": "Vanilleextrakt",
      "gruppe": "Vanille-Füllung",
      "ohneNw": true,
-     "weg": true
+     "weg": true,
+     "zusatz": "1 TL"
     },
     {
      "menge": 50.0,
@@ -6290,11 +6311,11 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "mengeBis": 2.0,
-     "einheit": "EL",
+     "menge": 15,
+     "mengeBis": 30,
+     "einheit": "g",
      "name": "Milch 1,5 %",
-     "zusatz": "nach Bedarf",
+     "zusatz": "1–2 EL; nach Bedarf",
      "gruppe": "Boden",
      "nw": {
       "db": "Milch 1,5 %",
@@ -6329,10 +6350,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "EL",
+     "menge": 10,
+     "einheit": "g",
      "name": "Schoko-Puddingpulver",
-     "zusatz": "ca. {10} g",
+     "zusatz": "1 EL",
      "gruppe": "Cheesecake-Creme",
      "nw": {
       "db": "Vanille-Puddingpulver",
@@ -6348,10 +6369,10 @@
      "weg": true
     },
     {
-     "menge": 3.0,
-     "einheit": "EL",
+     "menge": 21,
+     "einheit": "g",
      "name": "Backkakao",
-     "zusatz": "ca. {21} g",
+     "zusatz": "3 EL",
      "gruppe": "Schoko-Topping",
      "nw": {
       "db": "Backkakao",
@@ -6360,10 +6381,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "EL",
+     "menge": 20,
+     "einheit": "g",
      "name": "Honig",
-     "zusatz": "ca. {20} g",
+     "zusatz": "1 EL",
      "gruppe": "Schoko-Topping",
      "nw": {
       "db": "Honig",
@@ -6373,10 +6394,10 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5,
+     "einheit": "g",
      "name": "Butter",
-     "zusatz": "ca. {5} g",
+     "zusatz": "1 TL",
      "gruppe": "Schoko-Topping",
      "nw": {
       "db": "Butter",
@@ -6385,9 +6406,9 @@
      "weg": "basis"
     },
     {
-     "menge": 3.0,
-     "mengeBis": 5.0,
-     "einheit": "EL",
+     "menge": 45,
+     "mengeBis": 75,
+     "einheit": "g",
      "name": "Milch 1,5 %",
      "gruppe": "Schoko-Topping",
      "nw": {
@@ -6395,7 +6416,8 @@
       "g": 45.0,
       "unsicher": true
      },
-     "weg": "basis"
+     "weg": "basis",
+     "zusatz": "3–5 EL"
     }
    ],
    "zubereitung": [
@@ -6700,10 +6722,15 @@
      "weg": "basis"
     },
     {
-     "menge": 0.5,
-     "einheit": "TL",
+     "menge": 2,
+     "einheit": "g",
      "name": "Backpulver",
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "0,5 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 2
+     }
     },
     {
      "menge": 75.0,
@@ -6717,10 +6744,10 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 8,
+     "einheit": "g",
      "name": "Honig oder Süßungsmittel",
-     "zusatz": "z. B. Erythrit oder zuckerfreier Sirup",
+     "zusatz": "1 TL; z. B. Erythrit oder zuckerfreier Sirup",
      "optional": true,
      "weg": true,
      "nw": {
@@ -9267,10 +9294,10 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4.5,
+     "einheit": "g",
      "name": "Olivenöl",
-     "zusatz": "oder optional etwas Ölspray",
+     "zusatz": "1 TL; oder optional etwas Ölspray",
      "gruppe": "Honey-BBQ-Hähnchen",
      "nw": {
       "db": "Olivenöl",
@@ -9546,10 +9573,10 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5,
+     "einheit": "ml",
      "name": "Sesamöl",
-     "zusatz": "{5} ml",
+     "zusatz": "1 TL",
      "gruppe": "Hähnchen & Gebratener Reis",
      "nw": {
       "db": "Sesamöl",
@@ -9558,15 +9585,16 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 3,
+     "einheit": "g",
      "name": "Speisestärke",
      "gruppe": "Hähnchen & Gebratener Reis",
      "nw": {
       "db": "Speisestärke",
       "g": 3.0
      },
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "1 TL"
     },
     {
      "menge": 60.0,
@@ -9724,10 +9752,10 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4.5,
+     "einheit": "g",
      "name": "Olivenöl",
-     "zusatz": "oder optional etwas Ölspray",
+     "zusatz": "1 TL; oder optional etwas Ölspray",
      "gruppe": "Hähnchen",
      "nw": {
       "db": "Olivenöl",
@@ -10123,10 +10151,10 @@
      "weg": "basis"
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 14,
+     "einheit": "g",
      "name": "Backkakao",
-     "zusatz": "ca. {14} g",
+     "zusatz": "2 EL",
      "nw": {
       "db": "Backkakao",
       "g": 14.0
@@ -10154,10 +10182,10 @@
      "weg": true
     },
     {
-     "menge": 1.0,
-     "einheit": "EL",
+     "menge": 15,
+     "einheit": "g",
      "name": "Magerquark als Kern",
-     "zusatz": "ca. {15} g",
+     "zusatz": "1 EL",
      "optional": true,
      "nw": {
       "db": "Magerquark",
@@ -11047,15 +11075,16 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4.5,
+     "einheit": "g",
      "name": "Olivenöl",
      "gruppe": "Ofenkartoffeln & Hack",
      "nw": {
       "db": "Olivenöl",
       "g": 4.5
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "1 TL"
     },
     {
      "menge": 0.5,
@@ -11141,10 +11170,10 @@
      "weg": true
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 33.6,
+     "einheit": "g",
      "name": "Worcestersauce",
-     "zusatz": "oder Sojasauce",
+     "zusatz": "2 EL; oder Sojasauce",
      "gruppe": "Ofenkartoffeln & Hack",
      "weg": true,
      "nw": {
@@ -11309,15 +11338,16 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4.5,
+     "einheit": "g",
      "name": "Olivenöl",
      "gruppe": "Ofenkartoffeln & Taco-Hack",
      "nw": {
       "db": "Olivenöl",
       "g": 4.5
      },
-     "weg": true
+     "weg": true,
+     "zusatz": "1 TL"
     },
     {
      "menge": 1.0,
@@ -11624,10 +11654,15 @@
      "weg": "struktur"
     },
     {
-     "menge": 4,
-     "einheit": "TL",
+     "menge": 16,
+     "einheit": "g",
      "name": "Backpulver",
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "4 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 16
+     }
     },
     {
      "name": "Süßstoff oder Erythrit nach Geschmack",
@@ -11734,10 +11769,10 @@
      "weg": "basis"
     },
     {
-     "menge": 2.0,
-     "einheit": "Scoops",
+     "menge": 6,
+     "einheit": "g",
      "name": "schokoladiges Flavour Powder (z. B. More Chunky Flavour Fudge Brownie)",
-     "zusatz": "ca. {6} g",
+     "zusatz": "2 Scoops",
      "gruppe": "Süße nach Wahl",
      "nw": {
       "db": "Flavor Powder",
@@ -11962,11 +11997,16 @@
      "weg": "struktur"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4,
+     "einheit": "g",
      "name": "Backpulver",
      "gruppe": "Teig",
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "1 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 4
+     }
     },
     {
      "menge": 10.0,
@@ -12170,11 +12210,16 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 4,
+     "einheit": "g",
      "name": "Backpulver",
      "gruppe": "Teig",
-     "weg": "struktur"
+     "weg": "struktur",
+     "zusatz": "1 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 4
+     }
     },
     {
      "name": "Salz, Pfeffer, Kräuter",
@@ -13058,10 +13103,10 @@
      "weg": "struktur"
     },
     {
-     "menge": 2.0,
-     "einheit": "EL",
+     "menge": 14,
+     "einheit": "g",
      "name": "Kakao",
-     "zusatz": "ca. {14} g",
+     "zusatz": "2 EL",
      "nw": {
       "db": "Backkakao",
       "g": 14.0
@@ -13081,10 +13126,10 @@
      "weg": "basis"
     },
     {
-     "menge": 1.5,
-     "einheit": "EL",
+     "menge": 30,
+     "einheit": "g",
      "name": "Ahornsirup",
-     "zusatz": "ca. {30} g",
+     "zusatz": "1,5 EL",
      "nw": {
       "db": "Ahornsirup",
       "g": 30.0
@@ -13894,11 +13939,12 @@
      "weg": "basis"
     },
     {
-     "menge": 1.0,
-     "einheit": "TL",
+     "menge": 5.0,
+     "einheit": "g",
      "name": "Vanilleextrakt",
      "ohneNw": true,
-     "weg": true
+     "weg": true,
+     "zusatz": "1 TL"
     },
     {
      "name": "Zimt & Süße nach Geschmack",
@@ -14178,10 +14224,10 @@
        "weg": "basis"
       },
       {
-       "menge": 1,
-       "einheit": "EL",
+       "menge": 15,
+       "einheit": "g",
        "name": "Honig",
-       "zusatz": "ca. {15} g",
+       "zusatz": "1 EL",
        "nw": {
         "db": "Honig",
         "g": 15.0,

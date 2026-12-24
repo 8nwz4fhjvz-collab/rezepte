@@ -79,6 +79,9 @@ Rechnung: PDF-Werte − Original + Ersatz. Das Rezept wird nie aus der Datenbank
 `lib/` enthält zxing-wasm 3.1.9 (MIT). Produktdaten kommen beim Scannen von Open Food Facts; eigene Produkte liegen nur auf dem Gerät (`rz.produkte`).
 Nach Änderungen an `app.js`/`style.css` die Nummer `rezepte-shell-vN` in `sw.js` erhöhen.
 
+### Mengen zum Abwiegen
+Zutaten, die im PDF in EL, TL, Scoop oder Cup stehen, werden in der App in g angegeben (Flüssigkeiten in ml, wenn das Rezept ml nennt), sofern eine Grammzahl bekannt ist: aus dem Rezept/PDF (`ca. {10} g`), aus `nw.g` oder aus `gTL`/`gEL` der Datenbank. Die Löffelmenge steht klein im `zusatz` (z. B. `1 EL`). Nicht umgestellt wird ohne verlässliche Grammzahl (Gewürze, Salz in TL, „Süße nach Wahl“, Scoops ohne Grammangabe). Bei solchen Zutaten muss `nw` gesetzt und nicht `unsicher` sein, sonst passen sich die Nährwerte beim Ändern nicht an.
+
 ## Umrechnung
 - Portionszahl ändern → alle Mengen und Gesamtwerte ändern sich, Werte pro Portion bleiben.
 - Hauptzutat ändern → alle anderen Zutaten im gleichen Verhältnis, Portionszahl bleibt, Werte pro Portion ändern sich. „So aufteilen“ passt die Portionszahl an.
