@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-25",
  "rezepte": [
   {
    "id": "butter-chicken-lasagna",
@@ -15647,6 +15647,190 @@
    ],
    "hinweis": "Angaben in der Caption (pro Döner): 697 kcal · 45 g Eiweiß · 112 g KH · 6 g Fett. Berechnet mit 2 Fladenbroten à ca. 200 g (Lidl, frisch: 232 kcal / 7,5 g Eiweiß pro 100 g), Hähnchenbrustaufschnitt, Naturjoghurt 1,5 % sowie Tomate, Gurke, Zwiebel, Rotkohl, Knoblauch und Zitronensaft mit üblichen Stückgewichten. Petersilie (Menge nicht angegeben), Gyrosgewürz, Salz und Chiliflocken nicht eingerechnet; Bratfett wurde keines angenommen. Alle Werte sind Schätzwerte.",
    "pdf": "Fuenf-Minuten-Doener.pdf"
+  },
+  {
+   "id": "high-protein-kaese-schinken-croissants",
+   "titel": "High-Protein-Käse-Schinken-Croissants",
+   "kategorie": "Herzhafte Snacks",
+   "tags": [
+    "Thermomix",
+    "Familie",
+    "Backofen",
+    "Meal Prep"
+   ],
+   "foto": "high-protein-kaese-schinken-croissants.jpg",
+   "hinzugefuegt": "2026-12-25",
+   "quelle": "_fit_mo_ (TikTok), angepasste Version",
+   "info": [
+    "4 Croissants",
+    "180 °C O/U + Umluft · ca. 30 Min.",
+    "Thermomix TM6 geeignet"
+   ],
+   "portionen": {
+    "anzahl": 4,
+    "einheit": "Croissant",
+    "mehrzahl": "Croissants"
+   },
+   "hauptzutat": "Magerquark",
+   "naehrwerte": {
+    "gesamt": {
+     "kcal": 1185,
+     "eiweiss": 111,
+     "kh": 116,
+     "fett": 28.5,
+     "gesFett": 13,
+     "ballast": 6.9
+    },
+    "portion": {
+     "kcal": 295,
+     "eiweiss": 28,
+     "kh": 29,
+     "fett": 7.1,
+     "gesFett": 3.3,
+     "ballast": 1.7
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 250,
+     "einheit": "g",
+     "name": "Magerquark",
+     "gruppe": "Teig",
+     "nw": {
+      "db": "Magerquark",
+      "g": 250
+     },
+     "tausch": "teig",
+     "weg": "basis"
+    },
+    {
+     "menge": 150,
+     "einheit": "g",
+     "name": "Dinkelmehl Type 630",
+     "gruppe": "Teig",
+     "nw": {
+      "db": "Dinkelmehl Type 630",
+      "g": 150
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 8,
+     "einheit": "g",
+     "name": "Backpulver",
+     "zusatz": "½ Pck.",
+     "gruppe": "Teig",
+     "nw": {
+      "db": "Backpulver",
+      "g": 8
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 1,
+     "einheit": "Prise",
+     "name": "Salz",
+     "fix": true,
+     "gruppe": "Teig",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "name": "etwas Mehl zum Ausrollen",
+     "gruppe": "Teig",
+     "weg": true
+    },
+    {
+     "menge": 150,
+     "einheit": "g",
+     "name": "Lidl Kochschinken",
+     "zusatz": "1 Packung",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Lidl Kochschinken",
+      "g": 150
+     },
+     "tausch": "aufschnitt",
+     "weg": true
+    },
+    {
+     "menge": 50,
+     "einheit": "g",
+     "name": "Light-Streukäse",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Light-Streukäse",
+      "g": 50
+     },
+     "tausch": "kaese",
+     "weg": true
+    },
+    {
+     "menge": 50,
+     "einheit": "g",
+     "name": "Cheddar light",
+     "zusatz": "statt Cheddar",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Cheddar light",
+      "g": 50
+     },
+     "tausch": "kaese",
+     "weg": true
+    },
+    {
+     "menge": 18,
+     "einheit": "g",
+     "name": "Eigelb",
+     "zusatz": "1 Stück, nur für die Optik",
+     "optional": true,
+     "gruppe": "Zum Bestreichen",
+     "nw": {
+      "db": "Eigelb",
+      "g": 18
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": false,
+       "text": "Backofen auf 180 °C Ober-/Unterhitze mit Umluft vorheizen und ein Blech mit Backpapier belegen (ohne Thermomix)."
+      },
+      {
+       "tm": true,
+       "text": "{250} g Magerquark, {150} g Dinkelmehl, {8} g Backpulver und Salz in den Mixtopf geben und 1 Min./Teigknetstufe zu einem glatten Teig verkneten. Umfüllen (ohne Thermomix: in einer Schüssel verrühren und mit den Händen glatt kneten)."
+      },
+      {
+       "tm": false,
+       "text": "Den Teig auf wenig Mehl zu einem Rechteck ausrollen. Ist er zu klebrig, etwas Mehl zum Formen nehmen, danach aber nicht weiterkneten (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "{150} g Kochschinken, {50} g Light-Streukäse und {50} g Cheddar light auf dem Teig verteilen. Den Teig in 4 gleich große Stücke teilen und jedes Stück zu einem Croissant aufrollen (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Die Croissants auf das Blech legen, mit dem verquirlten Eigelb bestreichen und heruntergefallenen Käse daraufgeben (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Ca. 30 Minuten goldbraun backen. Warm oder kalt servieren (ohne Thermomix)."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Teig klebrig? Nur wenig Mehl zum Formen nehmen und danach nicht weiterkneten, sonst wird er wieder klebriger.",
+    "Ohne Eigelb: Das Eigelb ist nur für die goldene Optik und kann weggelassen werden (dann ca. 15 kcal und 1,4 g Fett weniger pro Croissant).",
+    "Mehr Eiweiß: Einen Teil des Mehls durch Proteinpulver ersetzen. Dazu passen die Croissants waagerecht aufgeschnitten mit Rührei.",
+    "Meal Prep: Warm und kalt lecker. Für die Kinder abkühlen lassen und für das Kleinkind in mundgerechte Stücke schneiden."
+   ],
+   "hinweis": "Angaben in der Caption (pro Stück): 325 kcal · 32 g Eiweiß · 32 g KH · 8 g Fett; dort ohne Eigelb und mit normalem Cheddar. Berechnet mit Magerquark, Dinkelmehl Type 630, Lidl Kochschinken (115 kcal / 20 g Eiweiß pro 100 g), Light-Streukäse, Cheddar light statt Cheddar und dem optionalen Eigelb (ca. 18 g). Salz und Mehl zum Ausrollen sind nicht eingerechnet. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Kaese-Schinken-Croissants.pdf"
   }
  ]
 }
