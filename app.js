@@ -13,7 +13,7 @@ const IC={
  zut:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-3-2.500-8-1-8 4.500C4 17 7 21.500 9.500 21.500c1 0 1.500-.5 2.500-.5s1.500.5 2.500.5c2.500 0 5.500-4.500 5.500-9C20 7 15 5.500 12 8zM12 8c0-2.500 1-4.500 3.500-5.500"/></svg>',
  scan:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.500 8v8M11 8v8M14 8v8M17 8v8"/></svg>',
  rechn:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="2.500" width="15" height="19" rx="2.500"/><path d="M8 6.500h8M8.500 11h.010M12 11h.010M15.500 11h.010M8.500 14.500h.010M12 14.500h.010M15.500 14.500h.010M8.500 18h.010M12 18h.010M15.500 18h.010"/></svg>',
- zur:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>'};
+ teilen:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5m0 0L7.5 8M12 3.5 16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>', zur:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>'};
 const KATS=['Frühstück','Hauptgerichte','Herzhafte Snacks','Desserts','Kuchen & Gebäck'];
 const FAMILIE='Familie';
 const ZUT=['Magerquark','Skyr','Hähnchen','Hack','Haferflocken','Ei','Whey','Hüttenkäse','Streukäse','Himbeeren','Tortilla','Kartoffeln'];
@@ -259,7 +259,7 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   ${r.varianten?`<h2 class="ab" style="margin-top:18px">Variante</h2><div class="umbruch" id="var">${r.varianten.map((v,i)=>'<button class="chip" data-i="'+i+'">'+esc(v.titel)+'</button>').join('')}</div><p class="fuss" id="vt"></p>`:''}
   <div class="naehr" id="naehr" aria-live="polite"></div>
   <div class="box"><div class="port"><b>${esc(r.portionen.mehrzahl)}</b><div class="step"><button id="pm" aria-label="Weniger">−</button><input id="pn" inputmode="decimal" aria-label="Anzahl ${esc(r.portionen.mehrzahl)}"><button id="pp" aria-label="Mehr">+</button></div></div><div id="ph"></div></div>
-  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><p class="fuss" style="margin:0 0 8px">Name antippen: weglassen, bei <b class="tau">⇄</b> auch ersetzen. Unter der Zutat kannst du bei <b class="tau">⇄ Auswahl</b> direkt eine andere Sorte wählen.</p><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button><button class="scanb" id="nscan">${IC.scan} Zutat scannen</button></div>
+  <div class="box"><div class="zk"><h2>Zutaten</h2><span id="zr"></span></div><p class="fuss" style="margin:0 0 8px">Name antippen: weglassen, bei <b class="tau">⇄</b> auch ersetzen. Unter der Zutat kannst du bei <b class="tau">⇄ Auswahl</b> direkt eine andere Sorte wählen.</p><div id="zl"></div><button class="plus" id="neu">+ Zutat hinzufügen</button><button class="scanb" id="nscan">${IC.scan} Zutat scannen</button><button class="fddb" id="fddb">${IC.teilen} An FDDB senden</button><p class="fuss fddbh">Öffnet das Teilen-Menü mit dem aktuellen Stand (Mengen, Änderungen, Portionen) zum Einfügen in den Chat.</p></div>
   <div class="box" id="werte"></div>
   <h2 class="ab">Zubereitung</h2><div id="zb"></div>
   ${r.tipps?.length?'<h2 class="ab">Tipps</h2><div class="box"><ul class="tipps">'+r.tipps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':''}
@@ -274,6 +274,7 @@ function detail(id){ const r=R(id); if(!r){location.replace('#/');return}
   $('#pm').onclick=()=>{const n=Z(r).n; port(n>1?Math.ceil(n)-1:n)}; $('#pp').onclick=()=>port(Math.floor(Z(r).n)+1);
   const pn=$('#pn'); pn.onfocus=()=>pn.select(); pn.oninput=()=>port(zahl(pn.value)); pn.onblur=()=>auffrischen(); pn.onkeydown=e=>{if(e.key==='Enter')pn.blur()};
   if(r.varianten) $('#var').onclick=e=>{const b=e.target.closest('button'); if(!b)return; z=Z(r); z.v=+b.dataset.i; setZ(r,z); akt.i=null; zutatenZeichnen(); auffrischen()};
+  $('#fddb').onclick=()=>fddbSenden(r);
   $('#neu').onclick=()=>zutatSheet(r); $('#nscan').onclick=()=>scanSheet(p=>zutatSheet(r,p),'Für dieses Rezept verwenden');
   zutatenZeichnen(); auffrischen(); notizEinrichten(r); scrollTo(0,0) }
 // Rundungsreste wegräumen, damit "zurück auf Original" wirklich exakt 1 ergibt
@@ -360,6 +361,36 @@ function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.
    +(geae.length?'<div class="hinw" style="margin:0 0 10px"><span>Deine Änderungen: '+esc(geae.join(', '))+'. In den Schritten steht noch das Original.</span></div>':'')
    +seg.schritte.map((s,i)=>`<div class="schritt"><i>${i+1}</i><div>${marken(s.text,z.f,pf)}${zb.length<2&&s.tm===true?'<br><span class="tm">Thermomix TM6</span>':zb.length<2&&s.tm===false?'<br><span class="tm o">ohne Thermomix</span>':''}</div></div>`).join('');
   if(zb.length>1)$('#zb .seg').onclick=e=>{const b=e.target.closest('button');if(b){akt.seg=+b.dataset.i;auffrischen()}} }
+
+/* ---------- An FDDB senden: aktueller Stand als Teilen-Text (wird in den Chat geschickt) ---------- */
+const fddbZahl=v=>Array.isArray(v)?fddbZahl(v[0])+'–'+fddbZahl(v[1]):v.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1,useGrouping:false});
+// Produkt/Marke, falls bekannt: Marke + Produktname aus der Datenbank (bzw. eigenes gescanntes Produkt)
+function fddbProdukt(d){ if(!d) return ''; const m=(d.marke||d.bild?.marke||'').trim(), p=(d.bild?.produkt||'').trim();
+  if(m&&p) return norm(p).startsWith(norm(m))?p:m+' '+p; return m||p||(d.eigen?d.name:'') }
+function fddbMenge(v,e,bis){ const u=einh(e,bis?bis:v); return eingTxt(v,e)+(bis?'–'+eingTxt(bis,e):'')+(u?' '+u:'') }
+function fddbText(r){ const z=Z(r), n0=r.portionen.anzahl, pf=z.f*n0/z.n, zeilen=[], add={kcal:0,eiweiss:0,kh:0,fett:0};
+  zutaten(r,z.v).forEach(x0=>{ const a=aenderung(z,x0), q=qVon(z,x0);
+    if(a?.art==='aus'){ if(a.d) NK.forEach(k=>add[k]+=a.d[k]*z.f*q); return }
+    const x=a?.t?{...x0,...a.t,ca:false,mengeBis:0,fix:false}:x0, f=(x.fix?1:z.f)*q;
+    // Nährwert-Differenzen wie in der Anzeige
+    if(!a&&Math.abs(q-1)>1e-9){ const w=zutatNW(z,x0); if(w) NK.forEach(k=>add[k]+=w[k]*z.f*(q-1)) }
+    if(a){ if(a.d) NK.forEach(k=>add[k]+=a.d[k]*z.f); if(a.t&&Math.abs(q-1)>1e-9){ const w=zutatNW(z,x0); if(w) NK.forEach(k=>add[k]+=w[k]*z.f*(q-1)) } }
+    const name=a?.t?a.t.db:x0.name, d=a?.t?dbVon(a.t.db):(x0.nw?.db?dbVon(x0.nw.db):null), prod=fddbProdukt(d);
+    zeilen.push('- '+(x.menge?(x.ca&&!a?.t?'ca. ':'')+fddbMenge(x.menge*f,x.einheit,x.mengeBis?x.mengeBis*f:0)+' ':'')+name+(prod?' ('+prod+')':'')) });
+  z.extra.forEach(x=>{ const v=extraNW(x,z.f); if(!v.grund) NK.forEach(k=>add[k]+=v[k]); const d=DB.find(d=>d.name===x.db)||dbFind(x.name), prod=fddbProdukt(d);
+    if(x.menge*z.f>0) zeilen.push('- '+fddbMenge(x.menge*z.f,x.einheit)+' '+x.name+(prod&&norm(prod)!==norm(x.name)?' ('+prod+')':'')) });
+  const b=basis(r,z.v), P={}, G={};
+  if(b){ for(const k in b.portion) P[k]=mal(b.portion[k],pf); NK.forEach(k=>{P[k]=null0(plus(P[k],add[k]/z.n))}); for(const k in P) G[k]=mal(P[k],z.n) }
+  const nw=o=>fddbZahl(o.kcal)+' kcal, '+fddbZahl(o.eiweiss)+' g Eiweiß, '+fddbZahl(o.kh)+' g KH, '+fddbZahl(o.fett)+' g Fett';
+  const vt=r.varianten?' ('+r.varianten[z.v].titel+')':'';
+  return ['FDDB-Sync','Rezept: '+r.titel+vt,'Portionen: '+de(z.n,2).replace(/\.(?=\d{3})/g,'')+(r.portionen.einheit!=='Portion'?' ('+r.portionen.mehrzahl+')':''),'Zutaten:',...(zeilen.length?zeilen:['- keine']),
+    'Nährwerte pro Portion: '+(b?nw(P):'nicht angegeben'),'Gesamt: '+(b?nw(G):'nicht angegeben')].join('\n') }
+async function fddbSenden(r){ const text=fddbText(r);
+  if(navigator.share){ try{ await navigator.share({text}); return }catch(e){ if(e&&e.name==='AbortError') return } }
+  try{ await navigator.clipboard.writeText(text); toast('Kopiert – jetzt in den Chat einfügen') }
+  catch(_){ fddbKopierSheet(text) } }
+// Falls weder Teilen noch Zwischenablage geht: Text zum Markieren anzeigen
+function fddbKopierSheet(text){ sheet(`<div class="shk"><h2>An FDDB senden</h2><button data-zu>Fertig</button></div><p class="fuss">Text kopieren und in den Chat einfügen:</p><textarea class="feld fddbt" readonly rows="12">${esc(text)}</textarea>`,true); const t=$('.fddbt'); t.focus(); t.select() }
 
 /* ---------- Reiter „Zutaten“ ---------- */
 const bildVon=d=>d?.img||(d?.bild?'fotos/zutaten/'+d.bild.datei:'');
