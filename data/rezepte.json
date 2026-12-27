@@ -3931,6 +3931,7 @@
     },
     {
      "menge": 1.0,
+     "einheit": "Stück",
      "name": "High-Protein-Wrap",
      "zusatz": "ca. {40} g",
      "nw": {
@@ -4919,6 +4920,7 @@
    "zutaten": [
     {
      "menge": 2.0,
+     "einheit": "Stück",
      "name": "Protein-Wraps",
      "nw": {
       "db": "Protein-Wrap",
@@ -5085,6 +5087,7 @@
    "zutaten": [
     {
      "menge": 2.0,
+     "einheit": "Stück",
      "name": "Protein-Wraps",
      "zusatz": "je ca. 60 g",
      "nw": {
@@ -8693,6 +8696,7 @@
     },
     {
      "menge": 7.0,
+     "einheit": "Stück",
      "name": "Protein-Wraps",
      "zusatz": "{280} g",
      "nw": {
@@ -14730,6 +14734,7 @@
    "zutaten": [
     {
      "menge": 4.0,
+     "einheit": "Stück",
      "name": "große Protein-Wraps",
      "zusatz": "je ca. 70 g",
      "nw": {
