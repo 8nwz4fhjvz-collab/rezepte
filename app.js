@@ -335,7 +335,10 @@ function auffrischen(fokus){ const {r}=akt, z=Z(r), n0=r.portionen.anzahl, pf=z.
     if(v.grund){ohne++; s.className='un'; s.textContent='⚠ '+v.grund+' · nicht mitgezählt'} else {mit++; NK.forEach(k=>add[k]+=v[k]); s.className='ok'; s.textContent='+ '+kc(v.kcal)+' kcal · '+gr(v.eiweiss)+' g Eiweiß'} });
   // Nährwerte
   const b=basis(r,z.v), P={},G={}; let hatNW=!!b;
-  if(b){ for(const k in b.portion){ P[k]=mal(b.portion[k],pf); G[k]=mal(b.gesamt[k],z.f) } NK.forEach(k=>{P[k]=null0(plus(P[k],add[k]/z.n));G[k]=null0(plus(G[k],add[k]))}) }
+  // Pro Portion aus den Portionswerten (wie Liste/Filter). Gesamt immer = pro Portion × Portionszahl,
+  // damit beide Kästen zusammenpassen. Die gespeicherten Gesamtwerte sind oft unabhängig gerundet
+  // (z. B. 45 g Eiweiß pro Burrito, aber 179 g gesamt bei 4) und würden sonst bei 1 Portion abweichen.
+  if(b){ for(const k in b.portion){ P[k]=mal(b.portion[k],pf) } NK.forEach(k=>{P[k]=null0(plus(P[k],add[k]/z.n))}); for(const k in P) G[k]=mal(P[k],z.n) }
   const ein=r.portionen.einheit;
   const kachel=(titel,o,c)=>`<div class="nz ${c}"><h2>${titel}</h2>${[['kcal','kcal',kc(o.kcal)],['eiweiss','Eiweiß',gr(o.eiweiss)+' g'],['kh','Kohlenh.',gr(o.kh)+' g'],['fett','Fett',gr(o.fett)+' g']].map(([k,t,v])=>`<div class="${k==='eiweiss'?'p':''}"><b${v.length>7?' style="font-size:13.5px"':''}>${v}</b><span>${t}</span></div>`).join('')}</div>`;
   $('#naehr').innerHTML=hatNW?kachel('Pro '+esc(ein),P,'')+kachel('Gesamt <small>für '+esc(de(z.n,2)+' '+(z.n>1?r.portionen.mehrzahl:ein))+'</small>',G,'ges'):'<div class="leerw">Nährwerte nicht angegeben</div>';
