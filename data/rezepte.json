@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25",
+ "stand": "2026-12-27",
  "rezepte": [
   {
    "id": "butter-chicken-lasagna",
@@ -15831,6 +15831,160 @@
    ],
    "hinweis": "Angaben in der Caption (pro Stück): 325 kcal · 32 g Eiweiß · 32 g KH · 8 g Fett; dort ohne Eigelb und mit normalem Cheddar. Berechnet mit Magerquark, Dinkelmehl Type 630, Lidl Kochschinken (115 kcal / 20 g Eiweiß pro 100 g), Light-Streukäse, Cheddar light statt Cheddar und dem optionalen Eigelb (ca. 18 g). Salz und Mehl zum Ausrollen sind nicht eingerechnet. Alle Werte sind Schätzwerte.",
    "pdf": "High-Protein-Kaese-Schinken-Croissants.pdf"
+  },
+  {
+   "id": "high-protein-kaffee-schoko-cheesecake-bowl",
+   "titel": "High-Protein Kaffee-Schoko-Cheesecake-Bowl (Tiramisu-Style)",
+   "kategorie": "Frühstück",
+   "tags": [
+    "Thermomix",
+    "Meal Prep",
+    "Ohne Backen"
+   ],
+   "foto": "high-protein-kaffee-schoko-cheesecake-bowl.jpg",
+   "hinzugefuegt": "2026-12-27",
+   "info": [
+    "2 Portionen",
+    "Vorbereitung abends ca. 3 Min.",
+    "Über Nacht kühlen",
+    "Thermomix TM6 geeignet"
+   ],
+   "portionen": {
+    "anzahl": 2,
+    "einheit": "Portion",
+    "mehrzahl": "Portionen"
+   },
+   "hauptzutat": "Skyr natur",
+   "naehrwerte": {
+    "gesamt": {
+     "kcal": 995,
+     "eiweiss": 147,
+     "kh": 72,
+     "fett": 9.7
+    },
+    "portion": {
+     "kcal": 498,
+     "eiweiss": 74,
+     "kh": 36,
+     "fett": 4.8
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 500,
+     "einheit": "g",
+     "name": "Skyr natur",
+     "zusatz": "0,2 % Fett",
+     "gruppe": "Creme (abends)",
+     "nw": {
+      "db": "Skyr natur",
+      "g": 500
+     },
+     "tausch": "creme",
+     "weg": "basis"
+    },
+    {
+     "menge": 300,
+     "einheit": "g",
+     "name": "Exquisa Fitline 0,2 %",
+     "zusatz": "Frischkäse",
+     "gruppe": "Creme (abends)",
+     "nw": {
+      "db": "Exquisa Fitline 0,2 %",
+      "g": 300
+     },
+     "tausch": "frischkaese",
+     "frischwahl": true,
+     "weg": "basis"
+    },
+    {
+     "menge": 30,
+     "einheit": "g",
+     "name": "Kaffee-Whey",
+     "zusatz": "alternativ Vanille-Whey + 2 EL kalter Kaffee",
+     "gruppe": "Creme (abends)",
+     "nw": {
+      "db": "Whey Vanille",
+      "g": 30
+     },
+     "tausch": "whey",
+     "weg": "basis"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Chunky Flavour",
+     "zusatz": "1 Scoop",
+     "optional": true,
+     "gruppe": "Creme (abends)",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     },
+     "weg": true
+    },
+    {
+     "menge": 400,
+     "einheit": "g",
+     "name": "Schoko-Proteinpudding",
+     "zusatz": "2 Becher à 200 g – je 1 Becher pro Portion, erst morgens frisch draufgeben",
+     "gruppe": "Topping (erst morgens)",
+     "nw": {
+      "db": "Protein-Pudding Schoko",
+      "g": 400
+     },
+     "tausch": "proteinpudding",
+     "weg": true
+    },
+    {
+     "menge": 5,
+     "einheit": "g",
+     "name": "Backkakao",
+     "gruppe": "Topping (erst morgens)",
+     "nw": {
+      "db": "Backkakao",
+      "g": 5
+     },
+     "weg": true
+    },
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "ungesüßte Cornflakes",
+     "zusatz": "als Crunch, {p:10} g pro Portion – erst morgens draufstreuen",
+     "gruppe": "Topping (erst morgens)",
+     "nw": {
+      "db": "Cornflakes",
+      "g": 20
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "tm": true,
+       "text": "Creme anrühren (abends): {500} g Skyr, {300} g Exquisa Fitline 0,2 % und {30} g Kaffee-Whey (ggf. mit Chunky Flavour) in den Mixtopf geben und 20 Sek./Stufe 4 glatt und fest verrühren (ohne Thermomix: in einer Schüssel mit dem Schneebesen glatt rühren). Keine zusätzliche Flüssigkeit zugeben, damit die Creme schön fest wird."
+      },
+      {
+       "tm": false,
+       "text": "Kühlen: Creme auf zwei Glas-Meal-Prep-Boxen oder Gläser verteilen, glattstreichen und über Nacht abgedeckt in den Kühlschrank stellen. Sie zieht über Nacht zu einer festen Cheesecake-Creme an (ohne Thermomix)."
+      },
+      {
+       "tm": false,
+       "text": "Morgens fertigstellen: Erst kurz vor dem Essen je 1 Becher (200 g) Schoko-Proteinpudding frisch auf die feste Creme geben (so bleibt der Pudding schön fest und die Schichten sauber getrennt). Backkakao dünn darübersieben und die ungesüßten Cornflakes erst ganz zum Schluss aufstreuen, damit sie knusprig bleiben (ohne Thermomix)."
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Fruchtige Variante: Vanille-Whey statt Kaffee-Whey verwenden und 150 g TK-Beeren statt Backkakao obenauf geben (Nährwerte ändern sich leicht).",
+    "Meal Prep: Den Proteinpudding erst morgens auf die fest gewordene Creme geben; Pudding, Kakao und Cornflakes bis dahin getrennt aufbewahren."
+   ],
+   "hinweis": "Berechnet mit Skyr natur, Exquisa Fitline 0,2 %, Whey (30 g), 2 Bechern Schoko-Proteinpudding (à 200 g), Backkakao, ungesüßten Cornflakes und dem optionalen Chunky Flavour (1 Scoop = 3 g). Alle Zutaten sind eingerechnet. Ohne Cornflakes: ca. 460 kcal · 73 g Eiweiß · 28 g KH · 4,8 g Fett pro Portion (gesamt ca. 920 kcal · 146 g Eiweiß · 55 g KH · 9,5 g Fett). Ohne Chunky Flavour: ca. 7 kcal weniger gesamt. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Kaffee-Schoko-Cheesecake-Bowl.pdf"
   }
  ]
 }
