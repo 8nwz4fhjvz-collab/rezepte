@@ -115,6 +115,8 @@ function ersatzMenge(x,t,d){ const nd=dbVon(d), w=wrapGramm(x,nd);
     if(t&&t.einheit==='Stück') st=t.menge; // bisheriger Ersatz in Stück (Protein-Wrap)
     else { const vg=t&&t.einheit==='g'?dbVon(t.db)?.gStueck:0; st=(vg>0?t.menge*(nd.gStueck/vg):w)/nd.gStueck } // Stückzahl bleibt gleich
     return istPW(d)?{menge:st,einheit:'Stück'}:{menge:st*nd.gStueck,einheit:'g'} }
+  // Dosen-Auswahl (z. B. Kidneybohnen normale Dose, 255 g): immer das Abtropfgewicht der ganzen Dose
+  if(nd?.gDose) return {menge:nd.gDose,einheit:'g'};
   return {menge:t?t.menge:x.nw.g,einheit:t?t.einheit:'g'} }
 // Gespeicherte Protein-Wrap-Ersetzungen, die noch in Gramm stehen, auf Stück umstellen (Nährwerte bleiben gleich)
 function pwTauschStueck(z,x){ const t=z.tausch?.[x.k]; if(!t||t.einheit==='Stück'||x.tausch!=='wraps'||!istPW(t.db)) return;
