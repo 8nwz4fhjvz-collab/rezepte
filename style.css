@@ -192,3 +192,11 @@ ul.tipps{margin:0;padding-left:19px}ul.tipps li{margin-bottom:9px;font-size:15px
 .fddb:active{filter:brightness(.93)}
 .fddbh{margin:8px 2px 0;text-align:center}
 .fddbt{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;white-space:pre;margin-top:6px}
+
+/* Dynamische Mengen & getauschte Zutaten in den Zubereitungsschritten */
+.schritt .sz{font-weight:500}
+.schritt .sz.tau{color:var(--g);font-weight:600}
+.schritt .sz.aus{color:var(--sub);text-decoration:line-through;font-weight:400}
+.schritt .sm{display:inline-block;font-size:13px;font-weight:700;line-height:1.25;background:#F0F3F1;color:#3d4b43;border-radius:6px;padding:1px 6px;vertical-align:baseline;text-decoration:none}
+.schritt .sm.neu{background:var(--g2);color:var(--g)}
+.schritt .sz.aus .sm{background:#F3F4F3;color:var(--sub);font-weight:600;text-decoration:none}
