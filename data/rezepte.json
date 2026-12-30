@@ -16838,6 +16838,187 @@
    ],
    "hinweis": "Alle Zutaten sind eingerechnet, einschließlich der Zartbitterschokolade für den Teig und zum Dekorieren. Die Nährwerte gelten für die Zubereitung mit Weizenmehl. Alle Werte sind Schätzwerte.",
    "pdf": "High-Protein-Schokobroetchen-Backofen.pdf"
+  },
+  {
+   "id": "high-protein-pfefferbroetchen",
+   "titel": "Pfefferbrötchen mit Hackfleisch-Füllung (High Protein)",
+   "kategorie": "Herzhafte Snacks",
+   "tags": [
+    "Familie",
+    "Backofen",
+    "Meal Prep"
+   ],
+   "foto": "high-protein-pfefferbroetchen.jpg",
+   "hinzugefuegt": "2026-12-30",
+   "quelle": "aymankrl7 (TikTok), angepasste Version",
+   "info": [
+    "ca. 15 Min. Vorbereitung",
+    "30–35 Min. Backzeit · 160 °C Umluft oder 175–180 °C Ober-/Unterhitze"
+   ],
+   "portionen": {
+    "anzahl": 4,
+    "einheit": "Brötchen",
+    "mehrzahl": "Brötchen"
+   },
+   "hauptzutat": "Lidl Rinderhack light",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 401.075,
+     "eiweiss": 35.18,
+     "kh": 33.9075,
+     "fett": 13.37
+    },
+    "gesamt": {
+     "kcal": 1604.3,
+     "eiweiss": 140.72,
+     "kh": 135.63,
+     "fett": 53.48
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 4,
+     "einheit": "Stück",
+     "name": "Weizenbrötchen",
+     "zusatz": "normale Brötchen, gesamt {240} g; gern vom Vortag oder Aufbackbrötchen",
+     "gruppe": "Brötchen",
+     "nw": {
+      "db": "Brötchen",
+      "g": 240
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 400,
+     "einheit": "g",
+     "name": "Lidl Rinderhack light",
+     "zusatz": "Lidl Metzgerfrisch Rinderhackfleisch light",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Lidl Rinderhack light",
+      "g": 400
+     },
+     "weg": "basis",
+     "tausch": "hack"
+    },
+    {
+     "menge": 100,
+     "einheit": "g",
+     "name": "Light-Streukäse",
+     "zusatz": "z. B. Mozzarella oder Gouda light, gerieben",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Light-Streukäse",
+      "g": 100
+     },
+     "weg": "basis",
+     "tausch": "kaese"
+    },
+    {
+     "menge": 60,
+     "einheit": "ml",
+     "name": "Milch 1,5 %",
+     "zusatz": "Milbona, zum Einweichen des Brötcheninneren",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Milbona Milch 1,5 %",
+      "g": 60
+     },
+     "weg": "struktur",
+     "tausch": "pudding-milch"
+    },
+    {
+     "menge": 2,
+     "einheit": "Stück",
+     "name": "Eier",
+     "zusatz": "Gr. M, ca. {110} g – die Hälfte für die Füllung, die Hälfte zum Bestreichen",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Ei (Gr. M)",
+      "g": 110
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 40,
+     "einheit": "g",
+     "name": "Zwiebel",
+     "zusatz": "fein gewürfelt",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Zwiebel",
+      "g": 40
+     },
+     "weg": true
+    },
+    {
+     "menge": 10,
+     "einheit": "g",
+     "name": "Petersilie, frisch",
+     "zusatz": "fein gehackt",
+     "gruppe": "Füllung",
+     "nw": {
+      "db": "Petersilie, frisch",
+      "g": 10
+     },
+     "weg": true
+    },
+    {
+     "name": "Salz, Pfeffer, Paprikapulver edelsüß, Knoblauchpulver",
+     "zusatz": "für die Füllung, nach Geschmack",
+     "gruppe": "Gewürze",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "name": "Chili",
+     "zusatz": "etwas, nach Geschmack für die Füllung",
+     "optional": true,
+     "gruppe": "Gewürze",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "name": "schwarzer Pfeffer, grob gemahlen",
+     "zusatz": "reichlich für die Kruste",
+     "gruppe": "Gewürze",
+     "ohneNw": true,
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Zubereitung",
+     "schritte": [
+      {
+       "text": "Backofen vorheizen: Ofen auf 160 °C Umluft (oder 175–180 °C Ober-/Unterhitze) vorheizen und ein Backblech mit Backpapier belegen.",
+       "tm": false
+      },
+      {
+       "text": "Brötchen aushöhlen: Von jedem Brötchen die Oberseite bzw. ein Ende abschneiden und die Krume vorsichtig herausholen, sodass ein stabiler Rand stehen bleibt. Das Brötcheninnere in einer Schüssel mit {60} ml Milch kurz einweichen.",
+       "tm": false
+      },
+      {
+       "text": "Füllung mischen: {400} g Lidl Rinderhack light, {40} g fein gewürfelte Zwiebel, {10} g gehackte Petersilie, {100} g Light-Streukäse, die Hälfte der Eier, das eingeweichte Brötcheninnere sowie Salz, Pfeffer, Paprikapulver und Knoblauchpulver (optional etwas Chili) gründlich verkneten.",
+       "tm": false
+      },
+      {
+       "text": "Füllen & Pfeffern: Die ausgehöhlten Brötchen prall mit der Hackfleischmasse füllen. Den Rest der Eier in einer kleinen Schüssel verquirlen, die Brötchen außen kurz darin eintunken oder rundherum einpinseln, auf das Blech setzen und großzügig mit grob gemahlenem schwarzem Pfeffer bestreuen.",
+       "tm": false
+      },
+      {
+       "text": "Backen: Auf mittlerer Schiene 30–35 Minuten goldbraun backen, bis die Brötchen knusprig sind und das Hackfleisch vollständig durchgegart ist.",
+       "tm": false
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Für Kinder: Die Brötchen einfach ohne Pfefferkruste und ohne Chili backen.",
+    "Servieren & Mitnehmen: Schmecken warm direkt aus dem Ofen, lassen sich aber auch super für die Arbeit am nächsten Tag mitnehmen."
+   ],
+   "hinweis": "Alle Zutaten sind eingerechnet, einschließlich beider Eier (Gewürze nach Geschmack unberücksichtigt). Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Pfefferbroetchen.pdf"
   }
  ]
 }
