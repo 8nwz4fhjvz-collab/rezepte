@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27",
+ "stand": "2026-12-30",
  "rezepte": [
   {
    "id": "butter-chicken-lasagna",
@@ -15991,6 +15991,515 @@
    ],
    "hinweis": "Berechnet mit Skyr natur, Exquisa Fitline 0,2 %, Whey (30 g), 2 Bechern Schoko-Proteinpudding (à 200 g), Backkakao, ungesüßten Cornflakes und dem optionalen Chunky Flavour (1 Scoop = 3 g). Alle Zutaten sind eingerechnet. Ohne Cornflakes: ca. 460 kcal · 73 g Eiweiß · 28 g KH · 4,8 g Fett pro Portion (gesamt ca. 920 kcal · 146 g Eiweiß · 55 g KH · 9,5 g Fett). Ohne Chunky Flavour: ca. 7 kcal weniger gesamt. Alle Werte sind Schätzwerte.",
    "pdf": "High-Protein-Kaffee-Schoko-Cheesecake-Bowl.pdf"
+  },
+  {
+   "id": "erdnuss-karamell-overnight-oats-high-protein",
+   "titel": "Erdnuss-Karamell-Overnight-Oats (High Protein)",
+   "kategorie": "Frühstück",
+   "tags": [
+    "Overnight Oats",
+    "Ohne Backen",
+    "Meal Prep",
+    "Thermomix"
+   ],
+   "foto": "erdnuss-karamell-overnight-oats-high-protein.jpg",
+   "hinzugefuegt": "2026-12-30",
+   "quelle": "fitfuelbyjuliana (TikTok), angepasste Version",
+   "info": [
+    "1 Portion (370-ml-Glasbox / Schüssel)",
+    "ca. 5 Min. + über Nacht kühlen"
+   ],
+   "portionen": {
+    "anzahl": 1,
+    "einheit": "Portion",
+    "mehrzahl": "Portionen"
+   },
+   "hauptzutat": "zarte Haferflocken",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 569.9,
+     "eiweiss": 48.72,
+     "kh": 51.64,
+     "fett": 17.15
+    },
+    "gesamt": {
+     "kcal": 569.9,
+     "eiweiss": 48.72,
+     "kh": 51.64,
+     "fett": 17.15
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 50,
+     "einheit": "g",
+     "name": "zarte Haferflocken",
+     "zusatz": "optional für eine Kuchenteig-Konsistenz kurz im Thermomix oder Mixer mahlen",
+     "gruppe": "Haferbasis",
+     "nw": {
+      "db": "Haferflocken",
+      "g": 50
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 30,
+     "einheit": "g",
+     "name": "Vanille-Whey",
+     "gruppe": "Haferbasis",
+     "nw": {
+      "db": "Whey Vanille",
+      "g": 30
+     },
+     "tausch": "whey",
+     "weg": "basis"
+    },
+    {
+     "menge": 150,
+     "einheit": "g",
+     "name": "Skyr natur",
+     "gruppe": "Haferbasis",
+     "nw": {
+      "db": "Skyr natur",
+      "g": 150
+     },
+     "tausch": "creme",
+     "weg": "basis"
+    },
+    {
+     "menge": 90,
+     "einheit": "ml",
+     "name": "Wasser",
+     "zusatz": "alternativ 1,5 % Milch",
+     "gruppe": "Haferbasis",
+     "nw": {
+      "db": "Wasser",
+      "g": 90
+     },
+     "tausch": "overnight-wasser",
+     "weg": "struktur"
+    },
+    {
+     "menge": 10,
+     "einheit": "g",
+     "name": "Erdnussbutter",
+     "zusatz": "cremig",
+     "gruppe": "Erdnuss-Karamell-Schicht",
+     "nw": {
+      "db": "Erdnussbutter",
+      "g": 10
+     },
+     "tausch": "nussmus",
+     "weg": true
+    },
+    {
+     "menge": 5,
+     "einheit": "g",
+     "name": "Honig",
+     "zusatz": "für die Karamell-Note",
+     "gruppe": "Erdnuss-Karamell-Schicht",
+     "nw": {
+      "db": "Honig",
+      "g": 5
+     },
+     "tausch": "suessfluessig",
+     "weg": true
+    },
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "Zartbitterschokolade",
+     "gruppe": "Schoko-Kruste",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 20
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Zubereitung",
+     "schritte": [
+      {
+       "text": "Haferbasis: {50} g Haferflocken nach Wunsch kurz im Thermomix ca. 10 Sek./Stufe 8–10 fein mahlen. Mit {30} g Vanille-Whey, {150} g Skyr und {90} ml Wasser (oder Milch) in einer Schüssel oder Glasbox glatt verrühren und glatt streichen. 1–2 Stunden im Kühlschrank anziehen lassen oder direkt weitermachen.",
+       "tm": true
+      },
+      {
+       "text": "Erdnuss-Karamell-Schicht: {10} g Erdnussbutter mit {5} g Honig und {5} ml warmem Wasser glatt rühren und dünn auf die Hafermasse streichen.",
+       "tm": false
+      },
+      {
+       "text": "Schoko-Kruste: {20} g Zartbitterschokolade in der Mikrowelle (bei 500–600 W in 20-Sekunden-Schritten, dazwischen umrühren) oder im Wasserbad schmelzen. Über die Erdnussschicht gießen und gleichmäßig verteilen.",
+       "tm": false
+      },
+      {
+       "text": "Kühlen: Über Nacht im Kühlschrank fest werden lassen. Vor dem Essen die Schoko-Kruste mit dem Löffel aufknacken.",
+       "tm": false
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Meal Prep: Am Vorabend direkt in der 370-ml-Glasbox zubereiten und verschlossen in den Kühlschrank stellen.",
+    "Konsistenz: Ohne Mahlen bleiben die Haferflocken etwas bissfester.",
+    "Mit Milch: Die 90 ml Wasser 1:1 durch Milch 1,5 % ersetzen (ca. 612 kcal · 51,8 g Eiweiß · 56,0 g KH · 18,5 g Fett)."
+   ],
+   "hinweis": "Alle Zutaten sind eingerechnet. Die Hauptwerte gelten für die Zubereitung mit Wasser. Alle Werte sind Schätzwerte.",
+   "pdf": "Erdnuss-Karamell-Overnight-Oats-High-Protein.pdf"
+  },
+  {
+   "id": "vanille-proteinpudding-ohne-proteinpulver-high-protein",
+   "titel": "Vanille-Proteinpudding ohne Proteinpulver (High Protein)",
+   "kategorie": "Desserts",
+   "tags": [
+    "Thermomix",
+    "Familie",
+    "Ohne Backen"
+   ],
+   "foto": "vanille-proteinpudding-ohne-proteinpulver-high-protein.jpg",
+   "hinzugefuegt": "2026-12-30",
+   "quelle": "dinassnacks (TikTok), angepasste Version",
+   "info": [
+    "2 Portionen (ca. 330 g) oder 1 große Portion",
+    "ca. 10 Min. · Topf oder Thermomix TM6"
+   ],
+   "portionen": {
+    "anzahl": 2,
+    "einheit": "Portion",
+    "mehrzahl": "Portionen"
+   },
+   "weiterePortion": {
+    "name": "große Portion (ganzes Rezept)",
+    "faktor": 2
+   },
+   "hauptzutat": "Magerquark",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 240.12,
+     "eiweiss": 21.146,
+     "kh": 30.43,
+     "fett": 3.1945
+    },
+    "gesamt": {
+     "kcal": 480.24,
+     "eiweiss": 42.292,
+     "kh": 60.86,
+     "fett": 6.389
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 370,
+     "einheit": "ml",
+     "name": "Milch 1,5 %",
+     "zusatz": "Milbona",
+     "nw": {
+      "db": "Milbona Milch 1,5 %",
+      "g": 370
+     },
+     "tausch": "pudding-milch",
+     "weg": "basis"
+    },
+    {
+     "menge": 37,
+     "einheit": "g",
+     "name": "Vanillepuddingpulver",
+     "zusatz": "1 Päckchen",
+     "nw": {
+      "db": "Vanille-Puddingpulver",
+      "g": 37
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Chunky Flavour",
+     "zusatz": "1 Scoop; z. B. Vanille oder Milchreis-Zimt",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     },
+     "weg": true
+    },
+    {
+     "menge": 250,
+     "einheit": "g",
+     "name": "Magerquark",
+     "zusatz": "Milbona",
+     "nw": {
+      "db": "Milbona Magerquark",
+      "g": 250
+     },
+     "tausch": "pudding-quark",
+     "weg": "basis"
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Thermomix TM6",
+     "schritte": [
+      {
+       "text": "{370} ml Milch und {37} g Vanillepuddingpulver in den Mixtopf geben und 7 Min. / 90 °C / Stufe 3 kochen.",
+       "tm": true
+      },
+      {
+       "text": "Abkühlen: Den Pudding 2–3 Minuten abkühlen lassen. Ist er noch kochend heiß, kann der Quark ausflocken.",
+       "tm": false
+      },
+      {
+       "text": "{3} g Chunky Flavour und {250} g Magerquark zügig glatt unterrühren: 15 Sek. / Stufe 4.",
+       "tm": true
+      },
+      {
+       "text": "Auf Schüsseln oder Gläser verteilen ({p:1} Portion je Schüssel; Grundrezept: 2 Portionen). Warm genießen oder abgedeckt im Kühlschrank fest werden lassen.",
+       "tm": false
+      }
+     ]
+    },
+    {
+     "titel": "Topf",
+     "schritte": [
+      {
+       "text": "{37} g Vanillepuddingpulver mit etwas von den {370} ml kalter Milch (4–5 EL bei 2 Portionen) glatt rühren. Restliche Milch aufkochen, angerührtes Pulver einrühren und unter ständigem Rühren ca. 1 Minute aufkochen lassen, bis der Pudding andickt. Vom Herd ziehen.",
+       "tm": false
+      },
+      {
+       "text": "Abkühlen: Den Pudding 2–3 Minuten abkühlen lassen. Ist er noch kochend heiß, kann der Quark ausflocken.",
+       "tm": false
+      },
+      {
+       "text": "{3} g Chunky Flavour und {250} g Magerquark zügig glatt unterrühren.",
+       "tm": false
+      },
+      {
+       "text": "Auf Schüsseln oder Gläser verteilen ({p:1} Portion je Schüssel; Grundrezept: 2 Portionen). Warm genießen oder abgedeckt im Kühlschrank fest werden lassen.",
+       "tm": false
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Topping (optional): Mit etwas Zimt und frischen Beeren servieren.",
+    "Mit Mandelmilch: Für die klassische kalorienärmere Variante wie im Original die Milch 1:1 durch ungesüßte Mandelmilch ersetzen. Das spart insgesamt ca. 122 kcal, liefert aber ca. 11 g weniger Eiweiß."
+   ],
+   "hinweis": "Berechnet mit Milch 1,5 % und Magerquark von Milbona, Vanillepuddingpulver und Chunky Flavour (1 Scoop = 3 g). Alle Grundzutaten sind eingerechnet; das optionale Topping aus dem Tipp (Zimt und frische Beeren) ist wie im PDF nicht eingerechnet. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Vanillepudding.pdf"
+  },
+  {
+   "id": "protein-brownie-cookie-aus-der-mikrowelle-high-protein",
+   "titel": "Protein Brownie-Cookie aus der Mikrowelle (High Protein)",
+   "kategorie": "Desserts",
+   "tags": [],
+   "foto": "protein-brownie-cookie-aus-der-mikrowelle-high-protein.jpg",
+   "hinzugefuegt": "2026-12-30",
+   "quelle": "l.leviiiiiii_ (TikTok), angepasste Version",
+   "info": [
+    "2 Portionen (oder 1 große Portion)",
+    "ca. 10 Min. (Mikrowelle)"
+   ],
+   "portionen": {
+    "anzahl": 2,
+    "einheit": "Portion",
+    "mehrzahl": "Portionen"
+   },
+   "weiterePortion": {
+    "name": "große Portion (ganzes Rezept)",
+    "faktor": 2
+   },
+   "hauptzutat": "Skyr natur",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 338.195,
+     "eiweiss": 42.1885,
+     "kh": 18.585,
+     "fett": 8.9575
+    },
+    "gesamt": {
+     "kcal": 676.39,
+     "eiweiss": 84.377,
+     "kh": 37.17,
+     "fett": 17.915
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 55,
+     "einheit": "g",
+     "name": "Ei",
+     "zusatz": "Gr. M, ca. 1 Ei",
+     "gruppe": "Brownie",
+     "nw": {
+      "db": "Ei (Gr. M)",
+      "g": 55
+     },
+     "weg": "struktur",
+     "ca": true
+    },
+    {
+     "menge": 30,
+     "einheit": "g",
+     "name": "Backkakao",
+     "gruppe": "Brownie",
+     "nw": {
+      "db": "Backkakao",
+      "g": 30
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 200,
+     "einheit": "g",
+     "name": "Skyr natur",
+     "zusatz": "alternativ 200 g Schoko-Proteinpudding",
+     "gruppe": "Brownie",
+     "nw": {
+      "db": "Skyr natur",
+      "g": 200
+     },
+     "tausch": "brownie-skyr",
+     "weg": "basis"
+    },
+    {
+     "menge": 40,
+     "einheit": "g",
+     "name": "Schoko-Whey",
+     "gruppe": "Brownie",
+     "nw": {
+      "db": "Whey Schoko",
+      "g": 40
+     },
+     "tausch": "whey",
+     "weg": "struktur"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Chunky Flavour",
+     "zusatz": "1 Scoop; z. B. Schoko oder Vanille",
+     "gruppe": "Brownie",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     },
+     "weg": true
+    },
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "Weizenmehl",
+     "gruppe": "Cookie",
+     "nw": {
+      "db": "Weizenmehl Type 405",
+      "g": 20
+     },
+     "weg": "struktur",
+     "zusatz": "Type 405"
+    },
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "Vanille-Whey",
+     "gruppe": "Cookie",
+     "nw": {
+      "db": "Whey Vanille",
+      "g": 20
+     },
+     "tausch": "whey",
+     "weg": "struktur"
+    },
+    {
+     "menge": 35,
+     "einheit": "g",
+     "name": "Erythrit",
+     "gruppe": "Cookie",
+     "nw": {
+      "db": "Erythrit",
+      "g": 35
+     },
+     "tausch": "suesse",
+     "weg": true
+    },
+    {
+     "menge": 25,
+     "einheit": "ml",
+     "name": "Wasser",
+     "zusatz": "je nach Konsistenz {20}–{30} ml",
+     "gruppe": "Cookie",
+     "nw": {
+      "db": "Wasser",
+      "g": 25
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 15,
+     "einheit": "g",
+     "name": "Zartbitterschokolade",
+     "zusatz": "grob gehackt oder Schokodrops",
+     "gruppe": "Cookie",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 15
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Mikrowelle",
+     "schritte": [
+      {
+       "text": "Brownie-Teig: {55} g Ei, {30} g Backkakao, {200} g Skyr, {40} g Schoko-Whey und {3} g Chunky Flavour in einer mikrowellengeeigneten Schüssel oder kleinen Glasbox glatt verrühren.",
+       "tm": false
+      },
+      {
+       "text": "Erstes Garen: Den Brownie-Teig ca. 3 Minuten bei 800–900 Watt in der Mikrowelle garen, bis der Rand fest und die Mitte noch leicht saftig ist.",
+       "tm": false
+      },
+      {
+       "text": "Cookie-Teig: Währenddessen {20} g Weizenmehl (Type 405), {20} g Vanille-Whey, {35} g Erythrit und {25} ml Wasser zu einem dickflüssigen Cookie-Teig verrühren. Auf den heißen Brownie streichen und {15} g gehackte Zartbitterschokolade darauf verteilen.",
+       "tm": false
+      },
+      {
+       "text": "Fertiggaren: Nochmals ca. 45–60 Sekunden bei 800–900 Watt in die Mikrowelle geben, bis die Cookie-Schicht gestockt ist und die Schokolade leicht schmilzt.",
+       "tm": false
+      },
+      {
+       "text": "Servieren: Am besten lauwarm löffeln – dann bleibt der Brownie unten schön fudgy.",
+       "tm": false
+      }
+     ]
+    },
+    {
+     "titel": "Backofen",
+     "schritte": [
+      {
+       "text": "Backofen auf 180 °C Ober-/Unterhitze vorheizen. {55} g Ei, {30} g Backkakao, {200} g Skyr, {40} g Schoko-Whey und {3} g Chunky Flavour glatt verrühren und in eine kleine ofenfeste Form geben.",
+       "tm": false
+      },
+      {
+       "text": "Den Brownie-Teig ca. 12 Minuten backen.",
+       "tm": false
+      },
+      {
+       "text": "Währenddessen {20} g Weizenmehl (Type 405), {20} g Vanille-Whey, {35} g Erythrit und {25} ml Wasser verrühren. Auf den Brownie streichen und {15} g gehackte Zartbitterschokolade darauf verteilen.",
+       "tm": false
+      },
+      {
+       "text": "Weitere 5–6 Minuten fertigbacken und am besten lauwarm servieren.",
+       "tm": false
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Schokoladiger: Mit Schoko-Proteinpudding statt Skyr wird der Brownie noch schokoladiger.",
+    "Backofen: Alternativ bei 180 °C Ober-/Unterhitze erst ca. 12 Min. backen, Cookie-Teig drauf und weitere 5–6 Min. fertigbacken."
+   ],
+   "hinweis": "Alle Zutaten sind eingerechnet. Die Nährwerte gelten für die Zubereitung mit Skyr natur. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Brownie-Cookie.pdf"
   }
  ]
 }

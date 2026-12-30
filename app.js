@@ -61,15 +61,15 @@ const FAM=[
  ['frischkaese','Frischkäse',['frischkaese']],
  ['huettenkaese','Hüttenkäse (körniger Frischkäse)',['huettenkaese']],
  ['whey','Whey / Proteinpulver',['whey']],
- ['quark','Skyr, Quark & Joghurt',['joghurt','creme','teig']],
- ['milch','Milch & Pflanzendrinks',['milch']],
+ ['quark','Skyr, Quark & Joghurt',['joghurt','creme','teig','pudding-quark','brownie-skyr']],
+ ['milch','Milch & Pflanzendrinks',['milch','overnight-wasser','pudding-milch']],
  ['sahne','Kochsahne',['sahne']],
  ['streukaese','Streukäse & Käse zum Überbacken',['kaese']],
  ['scheibenkaese','Käsescheiben',['scheibenkaese']],
  ['aufschnitt','Kochschinken & Aufschnitt',['aufschnitt']],
  ['hack','Hackfleisch',['hack']],
  ['gefluegel','Geflügel',['gefluegel','gefluegelgegart']],
- ['proteinpudding','Protein-Pudding',['proteinpudding']],
+ ['proteinpudding','Protein-Pudding',['proteinpudding','brownie-skyr']],
  ['wraps','Wraps & Tortillas',['wraps']]];
 function erkenneFam(name,marke){ const t=' '+norm([name,marke].filter(Boolean).join(' '))+' ';
   const h=re=>re.test(t);
