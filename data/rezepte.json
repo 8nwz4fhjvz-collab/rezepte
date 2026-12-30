@@ -16500,6 +16500,344 @@
    ],
    "hinweis": "Alle Zutaten sind eingerechnet. Die Nährwerte gelten für die Zubereitung mit Skyr natur. Alle Werte sind Schätzwerte.",
    "pdf": "High-Protein-Brownie-Cookie.pdf"
+  },
+  {
+   "id": "high-protein-cookie-dough-bars",
+   "titel": "Cookie Dough Bars ohne Backen (High Protein)",
+   "kategorie": "Desserts",
+   "tags": [
+    "Thermomix",
+    "Ohne Backen",
+    "Meal Prep"
+   ],
+   "foto": "high-protein-cookie-dough-bars.jpg",
+   "hinzugefuegt": "2026-12-30",
+   "quelle": "kimbendlova (TikTok), angepasste Version",
+   "info": [
+    "ca. 10 Min. + ca. 1–2 Std. Kühl-/Gefrierzeit"
+   ],
+   "portionen": {
+    "anzahl": 6,
+    "einheit": "Riegel",
+    "mehrzahl": "Riegel"
+   },
+   "hauptzutat": "körniger Frischkäse light",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 197.956667,
+     "eiweiss": 15.4545,
+     "kh": 9.82,
+     "fett": 10.235833
+    },
+    "gesamt": {
+     "kcal": 1187.74,
+     "eiweiss": 92.727,
+     "kh": 58.92,
+     "fett": 61.415
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 200,
+     "einheit": "g",
+     "name": "körniger Frischkäse light",
+     "zusatz": "Hüttenkäse light",
+     "tausch": "huettenkaese",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Hüttenkäse light",
+      "g": 200
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 60,
+     "einheit": "g",
+     "name": "Vanille-Whey",
+     "tausch": "whey",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Whey Vanille",
+      "g": 60
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 50,
+     "einheit": "g",
+     "name": "gemahlene Mandeln",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Mandeln",
+      "g": 50
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 30,
+     "einheit": "g",
+     "name": "zarte Haferflocken",
+     "zusatz": "fein gemahlen",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Haferflocken",
+      "g": 30
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 15,
+     "einheit": "g",
+     "name": "Erdnussbutter",
+     "zusatz": "cremig",
+     "tausch": "nussmus",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Erdnussbutter",
+      "g": 15
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Chunky Flavour Vanille",
+     "zusatz": "1 Scoop",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     },
+     "weg": true
+    },
+    {
+     "menge": 1,
+     "einheit": "Prise",
+     "name": "Salz",
+     "fix": true,
+     "gruppe": "Für den Teig",
+     "ohneNw": true,
+     "weg": true
+    },
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "Zartbitterschokolade",
+     "zusatz": "fein gehackt, für den Teig",
+     "gruppe": "Für den Teig",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 20
+     },
+     "weg": true
+    },
+    {
+     "menge": 40,
+     "einheit": "g",
+     "name": "Zartbitterschokolade",
+     "zusatz": "zum Schmelzen",
+     "gruppe": "Für die Schoko-Decke",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 40
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Zubereitung",
+     "schritte": [
+      {
+       "text": "Teig mixen: {30} g Haferflocken im Thermomix (TM6: 10 Sek. / Stufe 10) oder Mixer fein mahlen. {200} g körnigen Frischkäse light, {60} g Vanille-Whey, {50} g gemahlene Mandeln, {15} g Erdnussbutter, {3} g Chunky Flavour Vanille und Salz zugeben und alles cremig pürieren (TM6: 20 Sek. / Stufe 6–7, zwischendurch mit dem Spatel runterschieben).",
+       "tm": true
+      },
+      {
+       "text": "Schokostückchen unterheben: {20} g gehackte Zartbitterschokolade per Hand oder im Linkslauf (Stufe 2) unter den Teig rühren.",
+       "tm": true
+      },
+      {
+       "text": "Formen & Anfrieren: Eine kleine eckige Form oder Glasbox (ca. 15 × 15 cm) mit leicht angefeuchtetem Backpapier auslegen, den Teig gleichmäßig festdrücken und ca. 30–45 Minuten ins Gefrierfach stellen.",
+       "tm": false
+      },
+      {
+       "text": "Schoko-Decke: {40} g Zartbitterschokolade in der Mikrowelle (500–600 W in 20-Sekunden-Schritten) oder im Wasserbad schmelzen, dünn über die gekühlte Masse streichen und nochmals ca. 30–45 Minuten fest werden lassen.",
+       "tm": false
+      },
+      {
+       "text": "Schneiden: Aus der Form heben und mit einem kurz in heißes Wasser getauchten Messer in Riegel schneiden (ganzes Rezept: 6 Riegel). Im Kühlschrank aufbewahren (halten sich ca. 4–5 Tage).",
+       "tm": false
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Konsistenz: Falls die Masse je nach Whey etwas weich wirkt, einfach 10 g mehr Haferflocken einarbeiten.",
+    "Einfrieren: Die Riegel lassen sich auch gut einzeln einfrieren und 10 Min. vor dem Essen antauen."
+   ],
+   "hinweis": "Alle Zutaten sind eingerechnet, einschließlich der Zartbitterschokolade für den Teig und die Schoko-Decke. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Cookie-Dough-Bars.pdf"
+  },
+  {
+   "id": "high-protein-schokobroetchen",
+   "titel": "Protein-Schokobrötchen aus dem Backofen (High Protein)",
+   "kategorie": "Kuchen & Gebäck",
+   "tags": [
+    "Familie",
+    "Backofen"
+   ],
+   "foto": "high-protein-schokobroetchen.jpg",
+   "hinzugefuegt": "2026-12-30",
+   "quelle": "l.leviiiiiii_ (TikTok), angepasste Version",
+   "info": [
+    "ca. 20–25 Min. (inkl. Backzeit)",
+    "180 °C Ober-/Unterhitze oder 165 °C Umluft"
+   ],
+   "portionen": {
+    "anzahl": 4,
+    "einheit": "Brötchen",
+    "mehrzahl": "Brötchen"
+   },
+   "hauptzutat": "Skyr natur",
+   "naehrwerte": {
+    "portion": {
+     "kcal": 153.2475,
+     "eiweiss": 15.95925,
+     "kh": 12.5775,
+     "fett": 3.9225
+    },
+    "gesamt": {
+     "kcal": 612.99,
+     "eiweiss": 63.837,
+     "kh": 50.31,
+     "fett": 15.69
+    }
+   },
+   "zutaten": [
+    {
+     "menge": 200,
+     "einheit": "g",
+     "name": "Skyr natur",
+     "tausch": "teig",
+     "nw": {
+      "db": "Skyr natur",
+      "g": 200
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 40,
+     "einheit": "g",
+     "name": "Weizenmehl",
+     "zusatz": "Type 405, oder Dinkelmehl",
+     "nw": {
+      "db": "Weizenmehl Type 405",
+      "g": 40
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 40,
+     "einheit": "g",
+     "name": "Vanille-Whey",
+     "tausch": "whey",
+     "nw": {
+      "db": "Whey Vanille",
+      "g": 40
+     },
+     "weg": "basis"
+    },
+    {
+     "menge": 55,
+     "einheit": "g",
+     "name": "Ei",
+     "zusatz": "Gr. M, ca. 1 Ei",
+     "ca": true,
+     "nw": {
+      "db": "Ei (Gr. M)",
+      "g": 55
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 5,
+     "einheit": "g",
+     "name": "Backpulver",
+     "zusatz": "ca. 1 TL",
+     "nw": {
+      "db": "Backpulver",
+      "g": 5
+     },
+     "weg": "struktur"
+    },
+    {
+     "menge": 3,
+     "einheit": "g",
+     "name": "Chunky Flavour Vanille",
+     "zusatz": "1 Scoop",
+     "nw": {
+      "db": "Flavor Powder",
+      "g": 3
+     },
+     "weg": true
+    },
+    {
+     "menge": 15,
+     "einheit": "g",
+     "name": "Erythrit",
+     "zusatz": "für leichte Grundsüße",
+     "tausch": "suesse",
+     "nw": {
+      "db": "Erythrit",
+      "g": 15
+     },
+     "weg": true
+    },
+    {
+     "menge": 20,
+     "einheit": "g",
+     "name": "Zartbitterschokolade",
+     "zusatz": "grob gehackt oder Schokodrops",
+     "nw": {
+      "db": "Zartbitterschokolade",
+      "g": 20
+     },
+     "weg": true
+    }
+   ],
+   "zubereitung": [
+    {
+     "titel": "Zubereitung",
+     "schritte": [
+      {
+       "text": "Backofen vorheizen: Ofen auf 180 °C Ober-/Unterhitze (oder 165 °C Umluft) vorheizen und ein Backblech mit Backpapier belegen.",
+       "tm": false
+      },
+      {
+       "text": "Teig anrühren: {200} g Skyr natur, {40} g Weizenmehl (oder Dinkelmehl), {40} g Vanille-Whey, {55} g Ei, {5} g Backpulver, {3} g Chunky Flavour Vanille und {15} g Erythrit in einer Schüssel glatt verrühren. Die Hälfte der gehackten Zartbitterschokolade ({10} g) unterheben.",
+       "tm": false
+      },
+      {
+       "text": "Formen: Mit zwei Esslöffeln oder leicht angefeuchteten Händen kleine Brötchen (ganzes Rezept: 4 Brötchen) mit etwas Abstand auf das Backblech setzen und die restlichen {10} g Schokostückchen oben leicht eindrücken.",
+       "tm": false
+      },
+      {
+       "text": "Backen: Auf mittlerer Schiene 15–18 Minuten goldbraun backen (Stäbchenprobe machen).",
+       "tm": false
+      },
+      {
+       "text": "Auskühlen: Kurz 5 Minuten auf dem Blech ruhen lassen und am besten noch leicht warm genießen.",
+       "tm": false
+      }
+     ]
+    }
+   ],
+   "tipps": [
+    "Konsistenz: Falls der Teig je nach Whey etwas weich zum Formen ist, einfach 10 g Mehl mehr einrühren oder die Masse in 4 gefettete Muffinförmchen füllen.",
+    "Für Kinder: Auch super für Kinder zum Nachmittagssnack!"
+   ],
+   "hinweis": "Alle Zutaten sind eingerechnet, einschließlich der Zartbitterschokolade für den Teig und zum Dekorieren. Die Nährwerte gelten für die Zubereitung mit Weizenmehl. Alle Werte sind Schätzwerte.",
+   "pdf": "High-Protein-Schokobroetchen-Backofen.pdf"
   }
  ]
 }
