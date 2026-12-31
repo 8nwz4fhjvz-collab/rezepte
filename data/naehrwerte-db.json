@@ -4067,6 +4067,19 @@
         "lidl magerquark",
         "milbona speisequark magerstufe"
       ]
+    },
+    {
+      "name": "Apfelmus ungesüßt",
+      "kcal": 55,
+      "eiweiss": 0.3,
+      "kh": 11.6,
+      "fett": 0.4,
+      "alias": [
+        "apfelmus",
+        "ungesüßtes apfelmus",
+        "apfelmark",
+        "ungesüßtes apfelmark"
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-30",
+  "stand": "2026-12-31",
   "rezepte": [
     {
       "id": "butter-chicken-lasagna",
@@ -17043,6 +17043,188 @@
       ],
       "hinweis": "Alle Zutaten sind eingerechnet, einschließlich beider Eier (Gewürze nach Geschmack unberücksichtigt). Alle Werte sind Schätzwerte.",
       "pdf": "High-Protein-Pfefferbroetchen.pdf"
+    },
+    {
+      "id": "high-protein-apfel-tiramisu",
+      "titel": "Apfel-Tiramisu (High Protein)",
+      "kategorie": "Frühstück",
+      "tags": [
+        "Overnight Oats",
+        "Ohne Backen",
+        "Pfanne",
+        "Meal Prep"
+      ],
+      "foto": "high-protein-apfel-tiramisu.jpg",
+      "hinzugefuegt": "2026-12-31",
+      "quelle": "alextms94 (TikTok), angepasste Version",
+      "info": [
+        "2 Portionen",
+        "ca. 10 Min.",
+        "optional über Nacht kühlen"
+      ],
+      "portionen": {
+        "anzahl": 2,
+        "einheit": "Portion",
+        "mehrzahl": "Portionen"
+      },
+      "hauptzutat": "Skyr natur",
+      "naehrwerte": {
+        "portion": {
+          "kcal": 515.625,
+          "eiweiss": 43.8175,
+          "kh": 63.71,
+          "fett": 7.525
+        },
+        "gesamt": {
+          "kcal": 1031.25,
+          "eiweiss": 87.635,
+          "kh": 127.42,
+          "fett": 15.05
+        }
+      },
+      "zutaten": [
+        {
+          "menge": 2,
+          "einheit": "Stück",
+          "name": "Äpfel",
+          "zusatz": "ca. {300} g, geschält, gewürfelt",
+          "gruppe": "Apfelschicht",
+          "nw": {
+            "db": "Apfel",
+            "g": 300
+          },
+          "weg": "basis"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Butter",
+          "gruppe": "Apfelschicht",
+          "nw": {
+            "db": "Butter",
+            "g": 5
+          },
+          "weg": "struktur"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Apfelmus ungesüßt",
+          "gruppe": "Apfelschicht",
+          "nw": {
+            "db": "Apfelmus ungesüßt",
+            "g": 100
+          },
+          "weg": "basis"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Erythrit",
+          "gruppe": "Apfelschicht",
+          "nw": {
+            "db": "Erythrit",
+            "g": 15
+          },
+          "tausch": "suesse",
+          "weg": true
+        },
+        {
+          "name": "Zimt",
+          "zusatz": "nach Geschmack",
+          "gruppe": "Apfelschicht",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Skyr natur",
+          "gruppe": "Creme",
+          "nw": {
+            "db": "Skyr natur",
+            "g": 500
+          },
+          "tausch": "creme",
+          "weg": "basis"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "zarte Haferflocken",
+          "gruppe": "Creme",
+          "nw": {
+            "db": "Haferflocken",
+            "g": 100
+          },
+          "weg": "basis"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Vanille-Whey",
+          "gruppe": "Creme",
+          "nw": {
+            "db": "Whey Vanille",
+            "g": 30
+          },
+          "tausch": "whey",
+          "weg": "basis"
+        },
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Erythrit",
+          "gruppe": "Creme",
+          "nw": {
+            "db": "Erythrit",
+            "g": 15
+          },
+          "tausch": "suesse",
+          "weg": true
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Vanilleextrakt",
+          "zusatz": "oder einige Tropfen Vanillearoma",
+          "gruppe": "Creme",
+          "ohneNw": true,
+          "weg": true
+        }
+      ],
+      "zubereitung": [
+        {
+          "titel": "Zubereitung",
+          "schritte": [
+            {
+              "text": "{300} g Äpfel schälen und klein würfeln. Butter in einer Pfanne schmelzen, Äpfel darin kurz anbraten.",
+              "tm": false
+            },
+            {
+              "text": "Apfelmus und Erythrit dazugeben, umrühren und mit Deckel ca. 5–7 Min. weich dünsten.",
+              "tm": false
+            },
+            {
+              "text": "Skyr, Haferflocken, Vanille-Whey, Erythrit und Vanilleextrakt in einer Schüssel glatt verrühren und auf 2 Meal-Prep-Boxen verteilen.",
+              "tm": false
+            },
+            {
+              "text": "Die Apfelmasse darauf verteilen und großzügig mit Zimt bestäuben.",
+              "tm": false
+            },
+            {
+              "text": "Direkt lauwarm genießen oder abgedeckt über Nacht im Kühlschrank ziehen lassen – dann werden die Haferflocken schön weich (ideal für die Frühschicht).",
+              "tm": false
+            }
+          ]
+        }
+      ],
+      "tipps": [
+        "Weniger süß: Wer es weniger süß mag, lässt das Erythrit in der Creme weg."
+      ],
+      "hinweis": "Alle Zutaten sind eingerechnet. Erythrit, Zimt nach Geschmack und Vanilleextrakt sind wie in der PDF mit ca. 0 gerechnet. Alle Werte sind Schätzwerte.",
+      "pdf": "High-Protein-Apfel-Tiramisu.pdf"
     }
   ]
 }
