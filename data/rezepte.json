@@ -17225,6 +17225,251 @@
       ],
       "hinweis": "Alle Zutaten sind eingerechnet. Erythrit, Zimt nach Geschmack und Vanilleextrakt sind wie in der PDF mit ca. 0 gerechnet. Alle Werte sind Schätzwerte.",
       "pdf": "High-Protein-Apfel-Tiramisu.pdf"
+    },
+    {
+      "id": "haehnchen-reispapier-poppers",
+      "titel": "Hähnchen-Reispapier-Poppers mit Joghurt-Dill-Dip",
+      "kategorie": "Herzhafte Snacks",
+      "tags": [
+        "Familie",
+        "Backofen"
+      ],
+      "foto": "haehnchen-reispapier-poppers.jpg",
+      "hinzugefuegt": "2026-12-31",
+      "quelle": "itzpmartin (TikTok), angepasste Version",
+      "info": [
+        "6 Portionen (als Snack)",
+        "ca. 15 Min. Vorbereitung + 18–20 Min. bei 200 °C Umluft"
+      ],
+      "portionen": {
+        "anzahl": 6,
+        "einheit": "Portion",
+        "mehrzahl": "Portionen"
+      },
+      "hauptzutat": "Hähnchenhackfleisch",
+      "naehrwerte": {
+        "portion": {
+          "kcal": 161.374667,
+          "eiweiss": 19.452,
+          "kh": 6.597767,
+          "fett": 6.496217
+        },
+        "gesamt": {
+          "kcal": 968.248,
+          "eiweiss": 116.712,
+          "kh": 39.5866,
+          "fett": 38.9773
+        }
+      },
+      "zutaten": [
+        {
+          "menge": 500,
+          "einheit": "g",
+          "name": "Hähnchenhackfleisch",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Geflügelhackfleisch",
+            "g": 500
+          },
+          "weg": "basis",
+          "tausch": "hack"
+        },
+        {
+          "menge": 4,
+          "einheit": "Blatt",
+          "name": "Reispapier",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Reispapier",
+            "g": 30
+          },
+          "weg": "basis",
+          "zusatz": "ca. {30} g"
+        },
+        {
+          "menge": 2,
+          "einheit": "Zehe",
+          "name": "Knoblauch",
+          "zusatz": "gerieben",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Knoblauch",
+            "g": 8
+          },
+          "weg": true
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "Petersilie, frisch",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Petersilie, frisch",
+            "g": 10
+          },
+          "weg": true,
+          "ca": true,
+          "zusatz": "1 Handvoll, gehackt"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Kreuzkümmel",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Kreuzkümmel",
+            "g": 2
+          },
+          "weg": true,
+          "zusatz": "1 TL"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Koriander, gemahlen",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Koriander, gemahlen",
+            "g": 2
+          },
+          "weg": true,
+          "zusatz": "1 TL"
+        },
+        {
+          "menge": 1,
+          "einheit": "g",
+          "name": "Piment",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Piment",
+            "g": 1
+          },
+          "weg": true,
+          "zusatz": "½ TL"
+        },
+        {
+          "name": "Salz",
+          "zusatz": "nach Geschmack",
+          "gruppe": "Poppers",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "Pfeffer",
+          "zusatz": "nach Geschmack",
+          "gruppe": "Poppers",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 0.1,
+          "einheit": "g",
+          "name": "Cayennepfeffer",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Cayennepfeffer",
+            "g": 0.1
+          },
+          "weg": true,
+          "ca": true,
+          "optional": true,
+          "zusatz": "1 Prise angenommen, nur für Erwachsene"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Öl",
+          "gruppe": "Poppers",
+          "nw": {
+            "db": "Rapsöl",
+            "g": 5
+          },
+          "weg": true,
+          "zusatz": "zum Bepinseln"
+        },
+        {
+          "menge": 150,
+          "einheit": "g",
+          "name": "Skyr natur",
+          "gruppe": "Joghurt-Dill-Dip",
+          "nw": {
+            "db": "Skyr natur",
+            "g": 150
+          },
+          "weg": "basis",
+          "tausch": "joghurt"
+        },
+        {
+          "menge": 5,
+          "einheit": "ml",
+          "name": "Apfelessig",
+          "gruppe": "Joghurt-Dill-Dip",
+          "nw": {
+            "db": "Apfelessig",
+            "g": 5
+          },
+          "weg": true,
+          "zusatz": "1 TL"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Dill",
+          "gruppe": "Joghurt-Dill-Dip",
+          "nw": {
+            "db": "Dill",
+            "g": 3
+          },
+          "weg": true,
+          "ca": true,
+          "zusatz": "1 EL, frisch oder TK"
+        },
+        {
+          "name": "Salz",
+          "zusatz": "nach Geschmack",
+          "gruppe": "Joghurt-Dill-Dip",
+          "ohneNw": true,
+          "weg": true
+        }
+      ],
+      "zubereitung": [
+        {
+          "titel": "Zubereitung",
+          "schritte": [
+            {
+              "text": "Backofen auf 200 °C Umluft vorheizen und ein Blech mit Backpapier belegen.",
+              "tm": false
+            },
+            {
+              "text": "Hähnchenhackfleisch mit Knoblauch, Petersilie und allen Gewürzen gründlich verkneten.",
+              "tm": false
+            },
+            {
+              "text": "Reispapier nur kurz (2–3 Sek.) durch Wasser ziehen, nicht einweichen lassen und flach auslegen.",
+              "tm": false
+            },
+            {
+              "text": "Je ein Viertel der Hackmasse als Strang auf ein Reispapierblatt geben und fest einrollen (Seiten dabei einschlagen). Die Rollen in ca. 3–4 cm breite Stücke schneiden.",
+              "tm": false
+            },
+            {
+              "text": "Poppers auf das Blech setzen, dünn mit Öl bepinseln und 18–20 Min. backen. Nach der Hälfte der Zeit wenden. Backen, bis sie knusprig sind und das Hähnchenhackfleisch vollständig durchgegart ist.",
+              "tm": false
+            },
+            {
+              "text": "Für den Dip Skyr mit Apfelessig, Dill und Salz verrühren.",
+              "tm": false
+            }
+          ]
+        }
+      ],
+      "tipps": [
+        "Für die Kinder den Cayennepfeffer weglassen.",
+        "Reste im Ofen bei 200 °C ca. 5 Min. aufbacken, dann werden sie wieder knusprig.",
+        "Das Hähnchenhackfleisch lässt sich durch Lidl Metzgerfrisch Rinderhackfleisch light ersetzen. Backzeit und Temperatur bleiben gleich."
+      ],
+      "hinweis": "Alle Zutaten sind eingerechnet, einschließlich einer Prise Cayennepfeffer (ca. 0,1 g). Salz und Pfeffer nach Geschmack sind unberücksichtigt. Alle Werte sind Schätzwerte.",
+      "pdf": "Haehnchen-Reispapier-Poppers.pdf"
     }
   ]
 }

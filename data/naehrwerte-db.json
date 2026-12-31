@@ -4080,6 +4080,88 @@
         "apfelmark",
         "ungesüßtes apfelmark"
       ]
+    },
+    {
+      "name": "Reispapier",
+      "kcal": 340,
+      "eiweiss": 0.5,
+      "kh": 83,
+      "fett": 0.5,
+      "gStueck": 7.5,
+      "alias": [
+        "reisblätter",
+        "reisblätter aus reismehl",
+        "reispapierblätter",
+        "reisrollenblätter"
+      ]
+    },
+    {
+      "name": "Kreuzkümmel",
+      "kcal": 375,
+      "eiweiss": 17.8,
+      "kh": 44.2,
+      "fett": 22.3,
+      "alias": [
+        "kreuzkümmel gemahlen",
+        "cumino",
+        "cumin"
+      ]
+    },
+    {
+      "name": "Koriander, gemahlen",
+      "kcal": 298,
+      "eiweiss": 12.4,
+      "kh": 55.0,
+      "fett": 17.8,
+      "alias": [
+        "gemahlener koriander",
+        "korianderpulver",
+        "koriandersamen"
+      ]
+    },
+    {
+      "name": "Piment",
+      "kcal": 263,
+      "eiweiss": 6.1,
+      "kh": 72.1,
+      "fett": 8.7,
+      "alias": [
+        "piment gemahlen",
+        "allgewürz"
+      ]
+    },
+    {
+      "name": "Cayennepfeffer",
+      "kcal": 318,
+      "eiweiss": 12.0,
+      "kh": 56.6,
+      "fett": 17.3,
+      "alias": [
+        "cayenne",
+        "cayenne pfeffer"
+      ]
+    },
+    {
+      "name": "Apfelessig",
+      "kcal": 21,
+      "eiweiss": 0,
+      "kh": 0.9,
+      "fett": 0,
+      "alias": [
+        "apfel essig"
+      ]
+    },
+    {
+      "name": "Dill",
+      "kcal": 43,
+      "eiweiss": 3.5,
+      "kh": 7.0,
+      "fett": 1.1,
+      "alias": [
+        "dill frisch",
+        "frischer dill",
+        "tk-dill"
+      ]
     }
   ]
 }
