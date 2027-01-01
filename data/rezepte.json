@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-31",
+  "stand": "2027-01-01",
   "rezepte": [
     {
       "id": "butter-chicken-lasagna",
@@ -17470,6 +17470,178 @@
       ],
       "hinweis": "Alle Zutaten sind eingerechnet, einschließlich einer Prise Cayennepfeffer (ca. 0,1 g). Salz und Pfeffer nach Geschmack sind unberücksichtigt. Alle Werte sind Schätzwerte.",
       "pdf": "Haehnchen-Reispapier-Poppers.pdf"
+    },
+    {
+      "id": "frikadellen-aus-dem-backofen",
+      "titel": "Frikadellen aus dem Backofen",
+      "kategorie": "Hauptgerichte",
+      "tags": [
+        "Familie",
+        "Thermomix",
+        "Backofen",
+        "Meal Prep"
+      ],
+      "foto": "frikadellen-aus-dem-backofen.jpg",
+      "hinzugefuegt": "2027-01-01",
+      "quelle": "eigenes Rezept",
+      "info": [
+        "4 Portionen (ca. 8 Frikadellen, 2 Frikadellen pro Portion)",
+        "ca. 10 Min. Vorbereitung + 20–25 Min. bei 200 °C Ober-/Unterhitze oder 180 °C Umluft"
+      ],
+      "portionen": {
+        "anzahl": 4,
+        "einheit": "Portion",
+        "mehrzahl": "Portionen"
+      },
+      "hauptzutat": "Lidl Rinderhack light",
+      "naehrwerte": {
+        "portion": {
+          "kcal": 186.36325,
+          "eiweiss": 21.06894,
+          "kh": 7.262288,
+          "fett": 8.007659
+        },
+        "gesamt": {
+          "kcal": 745.453,
+          "eiweiss": 84.27576,
+          "kh": 29.04915,
+          "fett": 32.030635
+        }
+      },
+      "zutaten": [
+        {
+          "menge": 400,
+          "einheit": "g",
+          "name": "Lidl Rinderhack light",
+          "nw": {
+            "db": "Lidl Rinderhack light",
+            "g": 400
+          },
+          "weg": "basis",
+          "zusatz": "Lidl Metzgerfrisch Rinderhackfleisch light",
+          "tausch": "hack"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Zwiebel",
+          "nw": {
+            "db": "Zwiebel",
+            "g": 80
+          },
+          "weg": true,
+          "zusatz": "ca. {80} g"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Ei",
+          "nw": {
+            "db": "Ei (Gr. M)",
+            "g": 55
+          },
+          "weg": "struktur",
+          "zusatz": "Gr. M"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Paniermehl",
+          "nw": {
+            "db": "Paniermehl",
+            "g": 30
+          },
+          "weg": "struktur"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Senf",
+          "nw": {
+            "db": "Senf",
+            "g": 5
+          },
+          "weg": true,
+          "zusatz": "1 TL mittelscharfer Senf"
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Salz",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "Pfeffer",
+          "zusatz": "nach Geschmack",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 0.5,
+          "einheit": "TL",
+          "name": "Paprikapulver edelsüß",
+          "nw": {
+            "db": "Paprikapulver edelsüß",
+            "g": 1.15
+          },
+          "weg": true
+        },
+        {
+          "menge": 1,
+          "einheit": "TL",
+          "name": "Petersilie, getrocknet",
+          "nw": {
+            "db": "Petersilie, getrocknet",
+            "g": 0.5
+          },
+          "weg": true
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Öl",
+          "nw": {
+            "db": "Rapsöl",
+            "g": 5
+          },
+          "weg": true,
+          "zusatz": "zum Bepinseln"
+        }
+      ],
+      "zubereitung": [
+        {
+          "titel": "Thermomix TM6",
+          "schritte": [
+            {
+              "text": "Backofen auf 200 °C Ober-/Unterhitze (180 °C Umluft) vorheizen, Blech mit Backpapier belegen.",
+              "tm": false
+            },
+            {
+              "text": "{1} Zwiebel halbieren, in den Mixtopf geben, 4 Sek./Stufe 5 zerkleinern, mit dem Spatel nach unten schieben.",
+              "tm": true
+            },
+            {
+              "text": "{400} g Lidl Rinderhack light, {1} Ei, {30} g Paniermehl, {5} g Senf, {1} TL Salz, Pfeffer, {0.5} TL Paprikapulver edelsüß und {1} TL getrocknete Petersilie zugeben und 30 Sek./Linkslauf/Stufe 3 vermischen (alternativ mit den Händen verkneten).",
+              "tm": true
+            },
+            {
+              "text": "Mit feuchten Händen ca. {8} gleich große Frikadellen formen, auf das Blech setzen und leicht flach drücken, dünn mit {5} g Öl bepinseln.",
+              "tm": false
+            },
+            {
+              "text": "20–25 Min. backen, nach ca. 12 Min. wenden, bis sie goldbraun und vollständig durchgegart sind.",
+              "tm": false
+            }
+          ]
+        }
+      ],
+      "tipps": [
+        "Für kleine Kinder das Salz auf ½ TL reduzieren.",
+        "Passt super zu Kartoffelpüree und Gemüse; kalt auch prima für die Brotdose."
+      ],
+      "hinweis": "Alle Zutaten sind eingerechnet. Salz und Pfeffer sind wie in der PDF unberücksichtigt. Alle Werte sind Schätzwerte.",
+      "pdf": "Ofen-Frikadellen.pdf"
     }
   ]
 }

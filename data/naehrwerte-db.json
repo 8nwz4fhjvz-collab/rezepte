@@ -4162,6 +4162,38 @@
         "frischer dill",
         "tk-dill"
       ]
+    },
+    {
+      "name": "Paniermehl",
+      "kcal": 356,
+      "eiweiss": 11.9,
+      "kh": 71.7,
+      "fett": 1.4,
+      "alias": [
+        "paniermehl vom lidl",
+        "lidl paniermehl"
+      ]
+    },
+    {
+      "name": "Paprikapulver edelsüß",
+      "kcal": 282,
+      "eiweiss": 14.14,
+      "kh": 19.1,
+      "fett": 12.89,
+      "alias": [
+        "paprikapulver",
+        "paprika edelsüß"
+      ]
+    },
+    {
+      "name": "Petersilie, getrocknet",
+      "kcal": 292,
+      "eiweiss": 26.63,
+      "kh": 23.9,
+      "fett": 5.48,
+      "alias": [
+        "getrocknete petersilie"
+      ]
     }
   ]
 }
