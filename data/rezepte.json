@@ -18198,6 +18198,227 @@
       ],
       "hinweis": "Alle Zutaten sind eingerechnet. Mit ungesüßter Mandelmilch (Original): ca. 328 kcal und 34,6 g Eiweiß. Alle Werte sind Schätzwerte.",
       "pdf": "High-Protein-Oreo-Kuchenbowl.pdf"
+    },
+    {
+      "id": "high-protein-butterkeks-kuchenbowl",
+      "titel": "High-Protein-Butterkeks-Kuchenbowl",
+      "kategorie": "Frühstück",
+      "tags": [
+        "Thermomix",
+        "Backofen",
+        "Meal Prep"
+      ],
+      "foto": "high-protein-butterkeks-kuchenbowl.jpg",
+      "hinzugefuegt": "2027-01-01",
+      "quelle": "aboutjessey (TikTok), angepasste Version",
+      "info": [
+        "1 Bowl (1 Portion)",
+        "ca. 10 Min. Vorbereitung + 18–22 Min. bei 180 °C Ober-/Unterhitze oder 160 °C Umluft"
+      ],
+      "portionen": {
+        "anzahl": 1,
+        "einheit": "Bowl",
+        "mehrzahl": "Bowls"
+      },
+      "hauptzutat": "Skyr natur",
+      "naehrwerte": {
+        "portion": {
+          "kcal": 389.98,
+          "eiweiss": 46.206,
+          "kh": 35.32,
+          "fett": 5.875
+        },
+        "gesamt": {
+          "kcal": 389.98,
+          "eiweiss": 46.206,
+          "kh": 35.32,
+          "fett": 5.875
+        }
+      },
+      "zutaten": [
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Haferflocken",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Haferflocken",
+            "g": 30
+          },
+          "weg": "struktur"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Vanille-Whey",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Whey Vanille",
+            "g": 30
+          },
+          "weg": "basis",
+          "tausch": "whey",
+          "zusatz": "im Original Proteinpulver Butterkeks"
+        },
+        {
+          "menge": 2,
+          "einheit": "g",
+          "name": "Backpulver",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Backpulver",
+            "g": 2
+          },
+          "weg": "struktur",
+          "ca": true,
+          "zusatz": "½ TL"
+        },
+        {
+          "menge": 100,
+          "einheit": "g",
+          "name": "Skyr natur",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Skyr natur",
+            "g": 100
+          },
+          "weg": "basis",
+          "tausch": "teig"
+        },
+        {
+          "menge": 100,
+          "einheit": "ml",
+          "name": "Milch 1,5 %",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Milbona Milch 1,5 %",
+            "g": 100
+          },
+          "weg": "basis",
+          "tausch": "pudding-milch",
+          "zusatz": "Milbona; im Original ungesüßte Mandelmilch"
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Skyr natur",
+          "gruppe": "Topping",
+          "nw": {
+            "db": "Skyr natur",
+            "g": 50
+          },
+          "weg": "basis",
+          "tausch": "creme"
+        },
+        {
+          "menge": 1,
+          "einheit": "Scoop",
+          "name": "Vanille-Geschmackspulver",
+          "gruppe": "Topping",
+          "nw": {
+            "db": "Flavor Powder",
+            "g": 3
+          },
+          "weg": true,
+          "zusatz": "{3} g; z. B. Chunky Flavour Vanille"
+        },
+        {
+          "name": "Zimt-Erythrit",
+          "zusatz": "etwas, zum Bestreuen",
+          "gruppe": "Topping",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "Schokosoße",
+          "zusatz": "etwas, kalorienarm; Produkt und Menge nicht angegeben",
+          "optional": true,
+          "gruppe": "Topping",
+          "weg": true
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Butterkeks",
+          "gruppe": "Topping",
+          "nw": {
+            "db": "Butterkeks",
+            "g": 5
+          },
+          "weg": true,
+          "ca": true,
+          "optional": true,
+          "zusatz": "1 Butterkeks, zerbröselt"
+        }
+      ],
+      "zubereitung": [
+        {
+          "titel": "Zubereitung",
+          "schritte": [
+            {
+              "text": "Backofen auf 180 °C Ober-/Unterhitze (160 °C Umluft) vorheizen.",
+              "tm": false
+            },
+            {
+              "text": "{30} g Haferflocken, {30} g Vanille-Whey, {2} g Backpulver, {100} g Skyr natur und {100} ml Milch für den Kuchen zu einem glatten Teig verrühren.",
+              "tm": false
+            },
+            {
+              "text": "Den Teig in eine kleine, ofenfeste Form (z. B. Glas-Meal-Prep-Box) geben und glatt streichen.",
+              "tm": false
+            },
+            {
+              "text": "18–22 Min. backen, bis der Kuchen fest ist und die Stäbchenprobe sauber bleibt. Anschließend kurz abkühlen lassen.",
+              "tm": false
+            },
+            {
+              "text": "Für das Topping {50} g Skyr natur mit {1} Scoop Vanille-Geschmackspulver glatt verrühren und auf dem Kuchen verteilen.",
+              "tm": false
+            },
+            {
+              "text": "Mit Zimt-Erythrit bestreuen und nach Wunsch mit Schokosoße beträufeln. Zum Schluss nach Wunsch zerbröseln und darübergeben: {5} g Butterkeks.",
+              "tm": false
+            }
+          ]
+        },
+        {
+          "titel": "Thermomix TM6",
+          "schritte": [
+            {
+              "text": "Backofen auf 180 °C Ober-/Unterhitze (160 °C Umluft) vorheizen.",
+              "tm": false
+            },
+            {
+              "text": "{30} g Haferflocken im Mixtopf 10 Sek./Stufe 10 zu Mehl mahlen, dann {30} g Vanille-Whey, {2} g Backpulver, {100} g Skyr natur und {100} ml Milch für den Kuchen zugeben und 20 Sek./Stufe 4 zu einem glatten Teig verrühren.",
+              "tm": true
+            },
+            {
+              "text": "Den Teig in eine kleine, ofenfeste Form (z. B. Glas-Meal-Prep-Box) geben und glatt streichen.",
+              "tm": false
+            },
+            {
+              "text": "18–22 Min. backen, bis der Kuchen fest ist und die Stäbchenprobe sauber bleibt. Anschließend kurz abkühlen lassen.",
+              "tm": false
+            },
+            {
+              "text": "Für das Topping {50} g Skyr natur mit {1} Scoop Vanille-Geschmackspulver 10 Sek./Stufe 3 im Mixtopf glatt rühren und auf dem Kuchen verteilen.",
+              "tm": true
+            },
+            {
+              "text": "Mit Zimt-Erythrit bestreuen und nach Wunsch mit Schokosoße beträufeln. Zum Schluss nach Wunsch zerbröseln und darübergeben: {5} g Butterkeks.",
+              "tm": false
+            }
+          ]
+        }
+      ],
+      "tipps": [
+        "Backofen statt Airfryer: Im Original wird im Airfryer gebacken. Im Backofen dauert es etwas länger, deshalb nach ca. 18 Min. mit der Stäbchenprobe prüfen.",
+        "Butterkeks-Geschmack: Ohne Butterkeks-Proteinpulver sorgt Vanille-Whey für eine ähnliche, milde Note.",
+        "Mit ungesüßter Mandelmilch statt 1,5-%-Milch sind es ca. 33 kcal weniger.",
+        "Meal Prep: Am Vorabend backen, abkühlen lassen, toppen und abgedeckt in den Kühlschrank stellen – ideal für die Frühschicht."
+      ],
+      "hinweis": "Alle Zutaten einschließlich des optionalen Butterkeks (ca. 5 g, 22 kcal) sind eingerechnet. Ohne Butterkeks: ca. 368 kcal und 45,8 g Eiweiß. Zimt-Erythrit ist wie in der PDF mit ca. 0 gerechnet. Für die optionale kalorienarme Schokosoße sind Produkt und Menge nicht bekannt, daher ist sie wie in der PDF nicht eingerechnet. Alle Werte sind Schätzwerte.",
+      "pdf": "High-Protein-Butterkeks-Kuchenbowl.pdf"
     }
   ]
 }
