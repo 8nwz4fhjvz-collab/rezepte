@@ -17642,6 +17642,562 @@
       ],
       "hinweis": "Alle Zutaten sind eingerechnet. Salz und Pfeffer sind wie in der PDF unberücksichtigt. Alle Werte sind Schätzwerte.",
       "pdf": "Ofen-Frikadellen.pdf"
+    },
+    {
+      "id": "buffalo-chicken-hot-pockets-high-protein",
+      "titel": "Buffalo-Chicken-Hot-Pockets (High Protein)",
+      "kategorie": "Hauptgerichte",
+      "tags": [
+        "Thermomix",
+        "Meal Prep",
+        "Pfanne"
+      ],
+      "foto": "buffalo-chicken-hot-pockets-high-protein.jpg",
+      "hinzugefuegt": "2027-01-01",
+      "quelle": "fairfiteats (TikTok), angepasste Version",
+      "info": [
+        "5 Stück inkl. Dip",
+        "ca. 35 Min. + 25 Min. Garen im Thermomix"
+      ],
+      "portionen": {
+        "anzahl": 5,
+        "einheit": "Stück",
+        "mehrzahl": "Stück"
+      },
+      "hauptzutat": "Hähnchenbrustfilet",
+      "naehrwerte": {
+        "portion": {
+          "kcal": 472.458,
+          "eiweiss": 53.98662,
+          "kh": 40.8583,
+          "fett": 8.96967
+        },
+        "gesamt": {
+          "kcal": 2362.29,
+          "eiweiss": 269.9331,
+          "kh": 204.2915,
+          "fett": 44.84835
+        }
+      },
+      "zutaten": [
+        {
+          "menge": 250,
+          "einheit": "g",
+          "name": "Weizenmehl Type 405",
+          "gruppe": "Teig",
+          "nw": {
+            "db": "Weizenmehl Type 405",
+            "g": 250
+          },
+          "weg": "struktur"
+        },
+        {
+          "menge": 8,
+          "einheit": "g",
+          "name": "Backpulver",
+          "gruppe": "Teig",
+          "nw": {
+            "db": "Backpulver",
+            "g": 8
+          },
+          "weg": "struktur",
+          "ca": true,
+          "zusatz": "2 TL"
+        },
+        {
+          "menge": 260,
+          "einheit": "g",
+          "name": "Griechischer Joghurt 0,2 %",
+          "gruppe": "Teig",
+          "nw": {
+            "db": "Griechischer Joghurt 0,2 %",
+            "g": 260
+          },
+          "weg": "basis",
+          "tausch": "joghurt",
+          "zusatz": "Lidl Milbona"
+        },
+        {
+          "name": "Knoblauchsalz",
+          "gruppe": "Teig",
+          "menge": 7,
+          "einheit": "g",
+          "ca": true,
+          "zusatz": "1 TL",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "italienische Kräuter",
+          "gruppe": "Teig",
+          "menge": 4,
+          "einheit": "g",
+          "ca": true,
+          "zusatz": "1 TL",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 570,
+          "einheit": "g",
+          "name": "Hähnchenbrustfilet",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Hähnchenbrust, roh",
+            "g": 570
+          },
+          "weg": "basis",
+          "tausch": "gefluegel"
+        },
+        {
+          "name": "Knoblauchsalz",
+          "gruppe": "Füllung",
+          "menge": 3.5,
+          "einheit": "g",
+          "ca": true,
+          "zusatz": "½ TL",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 1.5,
+          "einheit": "g",
+          "name": "Paprikapulver",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Paprikapulver edelsüß",
+            "g": 1.5
+          },
+          "weg": true,
+          "ca": true,
+          "zusatz": "geräuchert, ½ TL"
+        },
+        {
+          "name": "Kräuter-Gewürzmischung",
+          "gruppe": "Füllung",
+          "menge": 4,
+          "einheit": "g",
+          "ca": true,
+          "zusatz": "1 TL; z. B. Kräuter der Provence mit Knoblauch, statt Ranch-Gewürz",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "Pfeffer",
+          "gruppe": "Füllung",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Milde Tomatensalsa",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Milde Tomatensalsa",
+            "g": 30
+          },
+          "weg": true
+        },
+        {
+          "menge": 50,
+          "einheit": "g",
+          "name": "Zwiebel",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Zwiebel",
+            "g": 50
+          },
+          "weg": true,
+          "ca": true,
+          "zusatz": "1 kleine Zwiebel, gewürfelt"
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Buffalo-Sauce",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Buffalo-Sauce",
+            "g": 60
+          },
+          "weg": true,
+          "tausch": "buffalo-sauce"
+        },
+        {
+          "menge": 200,
+          "einheit": "g",
+          "name": "Light-Streukäse",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Light-Streukäse",
+            "g": 200
+          },
+          "weg": true,
+          "tausch": "kaese",
+          "zusatz": "{150} g für die Füllung, {50} g zum Füllen der Taschen"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Schnittlauch",
+          "gruppe": "Füllung",
+          "nw": {
+            "db": "Schnittlauch",
+            "g": 5
+          },
+          "weg": true,
+          "ca": true
+        },
+        {
+          "menge": 170,
+          "einheit": "g",
+          "name": "körniger Frischkäse light",
+          "gruppe": "Dip",
+          "nw": {
+            "db": "Hüttenkäse light",
+            "g": 170
+          },
+          "weg": "basis",
+          "tausch": "huettenkaese",
+          "zusatz": "Hüttenkäse light"
+        },
+        {
+          "menge": 30,
+          "einheit": "g",
+          "name": "Exquisa Fitline 0,2 %",
+          "gruppe": "Dip",
+          "nw": {
+            "db": "Exquisa Fitline 0,2 %",
+            "g": 30
+          },
+          "weg": "basis",
+          "tausch": "frischkaese",
+          "frischwahl": true,
+          "zusatz": "Frischkäse"
+        },
+        {
+          "name": "Knoblauchsalz",
+          "gruppe": "Dip",
+          "menge": 3.5,
+          "einheit": "g",
+          "ca": true,
+          "zusatz": "½ TL",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "Zwiebelpulver",
+          "gruppe": "Dip",
+          "menge": 0.5,
+          "einheit": "TL",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "name": "Pfeffer",
+          "gruppe": "Dip",
+          "ohneNw": true,
+          "weg": true
+        },
+        {
+          "menge": 60,
+          "einheit": "g",
+          "name": "Buffalo-Sauce",
+          "gruppe": "Dip",
+          "nw": {
+            "db": "Buffalo-Sauce",
+            "g": 60
+          },
+          "weg": true,
+          "tausch": "buffalo-sauce"
+        },
+        {
+          "menge": 30,
+          "einheit": "ml",
+          "name": "Milch 1,5 %",
+          "gruppe": "Dip",
+          "nw": {
+            "db": "Milch 1,5 %",
+            "g": 30
+          },
+          "weg": true,
+          "tausch": "milch"
+        }
+      ],
+      "zubereitung": [
+        {
+          "titel": "Thermomix TM6",
+          "schritte": [
+            {
+              "text": "{50} g Zwiebel halbieren, in den Mixtopf geben und 4 Sek./Stufe 5 zerkleinern.",
+              "tm": true
+            },
+            {
+              "text": "{570} g Hähnchenbrustfilet in grobe Stücke schneiden und in den Mixtopf geben. Hinzufügen: {3.5} g Knoblauchsalz, {1.5} g Paprikapulver, {4} g Kräuter-Gewürzmischung, Pfeffer, {30} g Milde Tomatensalsa und {60} g Buffalo-Sauce. 25 Min./100 °C/Linkslauf/Stufe 1 garen (ohne Thermomix: im Topf mit wenig Wasser ca. 20–25 Min. köcheln).",
+              "tm": true
+            },
+            {
+              "text": "Für den Dip {170} g körnigen Frischkäse, {30} g Frischkäse, {3.5} g Knoblauchsalz, {0.5} TL Zwiebelpulver, Pfeffer, {60} g Buffalo-Sauce und {30} ml Milch 1,5 % in einen Mixbecher geben und pürieren. Kalt stellen. Mixtopf leeren und säubern.",
+              "tm": false
+            },
+            {
+              "text": "Hähnchen herausnehmen, etwas abkühlen lassen und mit zwei Gabeln zerzupfen. Mit dem Sud, {150} g Light-Streukäse und {5} g Schnittlauch vermengen.",
+              "tm": false
+            },
+            {
+              "text": "Für den Teig {250} g Weizenmehl Type 405, {8} g Backpulver, {260} g Griechischer Joghurt 0,2 %, {7} g Knoblauchsalz und {4} g italienische Kräuter in den Mixtopf geben und 2 Min./Teigknetstufe zu einem glatten Teig verkneten (ohne Thermomix: mit den Händen kneten).",
+              "tm": true
+            },
+            {
+              "text": "Teig in {5} gleich große Stücke teilen, zu Kugeln formen und auf wenig Mehl sehr dünn rund ausrollen. Die Füllung und {50} g Light-Streukäse gleichmäßig darauf verteilen, Ränder hochziehen und gut zusammendrücken.",
+              "tm": false
+            },
+            {
+              "text": "In einer beschichteten Pfanne ohne Fett bei mittlerer Hitze je Seite ca. 3–4 Min. goldbraun rösten, dabei mit einem Pfannenwender leicht andrücken.",
+              "tm": false
+            },
+            {
+              "text": "Halbiert mit dem Buffalo-Dip servieren.",
+              "tm": false
+            }
+          ]
+        }
+      ],
+      "tipps": [
+        "Meal Prep: Einzeln in Folie oder im Gefrierbeutel bis zu 1 Monat einfrieren. Gefroren in ein feuchtes Küchentuch wickeln, 3–4 Min. in der Mikrowelle erwärmen und nach Wunsch in der Pfanne knusprig rösten.",
+        "Für die Kinder: Buffalo-Sauce ist scharf. Für die Kids die Buffalo-Sauce in der Füllung und im Dip weglassen oder durch milde Tomatensalsa ersetzen.",
+        "Statt selbst gegartem Hähnchen geht auch Fleisch vom Brathähnchen."
+      ],
+      "hinweis": "Alle Zutaten einschließlich Dip sind eingerechnet. Die Nährwerte sind mit dem App-Standard Exquisa Fitline 0,2 % statt Frischkäse light berechnet. Milde Tomatensalsa ist wie in der PDF mit den Werten von passierten Tomaten berechnet. Knoblauchsalz, italienische Kräuter, Kräuter-Gewürzmischung, Zwiebelpulver und Pfeffer sind wie in der PDF nicht separat berechnet. Alle Werte sind Schätzwerte.",
+      "pdf": "Buffalo-Chicken-Hot-Pockets-High-Protein.pdf"
+    },
+    {
+      "id": "high-protein-oreo-kuchenbowl",
+      "titel": "High-Protein-Oreo-Kuchenbowl",
+      "kategorie": "Frühstück",
+      "tags": [
+        "Thermomix",
+        "Backofen",
+        "Meal Prep"
+      ],
+      "foto": "high-protein-oreo-kuchenbowl.jpg",
+      "hinzugefuegt": "2027-01-01",
+      "quelle": "marinaa.th (TikTok), angepasste Version",
+      "info": [
+        "1 Bowl (1 Portion)",
+        "ca. 10 Min. Vorbereitung + 18–22 Min. bei 180 °C Ober-/Unterhitze oder 160 °C Umluft"
+      ],
+      "portionen": {
+        "anzahl": 1,
+        "einheit": "Bowl",
+        "mehrzahl": "Bowls"
+      },
+      "hauptzutat": "Milbona Magerquark",
+      "naehrwerte": {
+        "portion": {
+          "kcal": 334.16,
+          "eiweiss": 35.177,
+          "kh": 24.5,
+          "fett": 9.11
+        },
+        "gesamt": {
+          "kcal": 334.16,
+          "eiweiss": 35.177,
+          "kh": 24.5,
+          "fett": 9.11
+        }
+      },
+      "zutaten": [
+        {
+          "menge": 15,
+          "einheit": "g",
+          "name": "Weizenmehl Type 405",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Weizenmehl Type 405",
+            "g": 15
+          },
+          "weg": "struktur"
+        },
+        {
+          "menge": 10,
+          "einheit": "g",
+          "name": "More Protein Milkshake Style Chocolate Drink",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "More Protein Milkshake Style Chocolate Drink",
+            "g": 10
+          },
+          "weg": "basis",
+          "tausch": "whey",
+          "zusatz": "alternativ ESN Schoko-Whey"
+        },
+        {
+          "menge": 5,
+          "einheit": "g",
+          "name": "Backkakao",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Backkakao",
+            "g": 5
+          },
+          "weg": true
+        },
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Milbona Magerquark",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Milbona Magerquark",
+            "g": 70
+          },
+          "weg": "basis",
+          "tausch": "pudding-quark"
+        },
+        {
+          "menge": 20,
+          "einheit": "ml",
+          "name": "Milbona Milch 1,5 %",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Milbona Milch 1,5 %",
+            "g": 20
+          },
+          "weg": "basis",
+          "tausch": "pudding-milch",
+          "zusatz": "im Original ungesüßte Mandelmilch"
+        },
+        {
+          "menge": 1,
+          "einheit": "Stück",
+          "name": "Ei",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Ei (Gr. M)",
+            "g": 55
+          },
+          "weg": "struktur",
+          "zusatz": "Gr. M"
+        },
+        {
+          "menge": 3,
+          "einheit": "g",
+          "name": "Backpulver",
+          "gruppe": "Kuchen",
+          "nw": {
+            "db": "Backpulver",
+            "g": 3
+          },
+          "weg": "struktur",
+          "zusatz": "knapp 1 TL"
+        },
+        {
+          "menge": 70,
+          "einheit": "g",
+          "name": "Milbona Magerquark",
+          "gruppe": "Topping",
+          "nw": {
+            "db": "Milbona Magerquark",
+            "g": 70
+          },
+          "weg": "basis",
+          "tausch": "pudding-quark"
+        },
+        {
+          "menge": 1,
+          "einheit": "Scoop",
+          "name": "Chunky Flavour",
+          "gruppe": "Topping",
+          "nw": {
+            "db": "Flavor Powder",
+            "g": 3
+          },
+          "weg": true,
+          "zusatz": "{3} g More Chunky Flavour Ultra Dark Chocolate"
+        },
+        {
+          "menge": 6,
+          "einheit": "g",
+          "name": "Oreo-Keks",
+          "gruppe": "Topping",
+          "nw": {
+            "db": "Oreo-Keks",
+            "g": 6
+          },
+          "weg": true,
+          "zusatz": "ca. ½ Keks"
+        }
+      ],
+      "zubereitung": [
+        {
+          "titel": "Zubereitung",
+          "schritte": [
+            {
+              "text": "Backofen auf 180 °C Ober-/Unterhitze (160 °C Umluft) vorheizen.",
+              "tm": false
+            },
+            {
+              "text": "{15} g Weizenmehl Type 405, {10} g More Protein Milkshake Style Chocolate Drink, {5} g Backkakao, {70} g Milbona Magerquark, {20} ml Milbona Milch 1,5 %, {1} Ei und {3} g Backpulver für den Kuchen zu einem glatten Teig verrühren.",
+              "tm": false
+            },
+            {
+              "text": "Den Teig in eine kleine, ofenfeste Form (z. B. Glas-Meal-Prep-Box, ca. 370 ml) geben und glatt streichen.",
+              "tm": false
+            },
+            {
+              "text": "18–22 Min. backen, bis der Kuchen fest ist und die Stäbchenprobe sauber bleibt. Anschließend kurz abkühlen lassen.",
+              "tm": false
+            },
+            {
+              "text": "Für das Topping {70} g Milbona Magerquark mit {1} Scoop Chunky Flavour glatt verrühren und auf dem Kuchen verteilen.",
+              "tm": false
+            },
+            {
+              "text": "{6} g Oreo-Keks zerbröseln, darübergeben und genießen.",
+              "tm": false
+            }
+          ]
+        },
+        {
+          "titel": "Thermomix TM6",
+          "schritte": [
+            {
+              "text": "Backofen auf 180 °C Ober-/Unterhitze (160 °C Umluft) vorheizen.",
+              "tm": false
+            },
+            {
+              "text": "{15} g Weizenmehl Type 405, {10} g More Protein Milkshake Style Chocolate Drink, {5} g Backkakao, {70} g Milbona Magerquark, {20} ml Milbona Milch 1,5 %, {1} Ei und {3} g Backpulver für den Kuchen in den Mixtopf geben und 20 Sek./Stufe 4 verrühren.",
+              "tm": true
+            },
+            {
+              "text": "Den Teig in eine kleine, ofenfeste Form (z. B. Glas-Meal-Prep-Box, ca. 370 ml) umfüllen und glatt streichen.",
+              "tm": false
+            },
+            {
+              "text": "18–22 Min. backen, bis der Kuchen fest ist und die Stäbchenprobe sauber bleibt. Anschließend kurz abkühlen lassen.",
+              "tm": false
+            },
+            {
+              "text": "Für das Topping {70} g Milbona Magerquark mit {1} Scoop Chunky Flavour 10 Sek./Stufe 3 im Mixtopf glatt rühren und auf dem Kuchen verteilen.",
+              "tm": true
+            },
+            {
+              "text": "{6} g Oreo-Keks zerbröseln, darübergeben und genießen.",
+              "tm": false
+            }
+          ]
+        }
+      ],
+      "tipps": [
+        "Backofen statt Airfryer: Im Original wird 10–15 Min. bei 180 °C im Airfryer gebacken. Im Backofen dauert es etwas länger, deshalb nach ca. 18 Min. mit der Stäbchenprobe prüfen.",
+        "Ohne More-Produkte: Statt Milkshake Style Chocolate Drink geht auch Schoko-Whey (z. B. ESN). Das Chunky Flavour lässt sich durch ein anderes Schoko-Süßungsmittel ersetzen.",
+        "Meal Prep: Am Vorabend backen, abkühlen lassen, toppen und abgedeckt in den Kühlschrank stellen – ideal für die Frühschicht. Kalt schmeckt die Bowl besonders gut.",
+        "Für die Kinder: Mild und schokoladig, gut geeignet; für das Kleinkind die Oreo-Stückchen fein zerbröseln."
+      ],
+      "hinweis": "Alle Zutaten sind eingerechnet. Mit ungesüßter Mandelmilch (Original): ca. 328 kcal und 34,6 g Eiweiß. Alle Werte sind Schätzwerte.",
+      "pdf": "High-Protein-Oreo-Kuchenbowl.pdf"
     }
   ]
 }

@@ -238,7 +238,8 @@
         "ESN Designer Whey Almond Coconut",
         "Whey Schoko",
         "More Protein Vanilla Ice Cream",
-        "More Protein Sahne"
+        "More Protein Sahne",
+        "More Protein Milkshake Style Chocolate Drink"
       ]
     },
     "suessfluessig": {
@@ -331,6 +332,13 @@
       "zutaten": [
         "Backkakao",
         "Whey Schoko"
+      ]
+    },
+    "buffalo-sauce": {
+      "titel": "Buffalo-Sauce & milde Tomatensalsa",
+      "zutaten": [
+        "Buffalo-Sauce",
+        "Milde Tomatensalsa"
       ]
     }
   },
@@ -4193,6 +4201,47 @@
       "fett": 5.48,
       "alias": [
         "getrocknete petersilie"
+      ]
+    },
+    {
+      "name": "Schnittlauch",
+      "kcal": 30,
+      "eiweiss": 3.3,
+      "kh": 1.9,
+      "fett": 0.7,
+      "alias": [
+        "frischer schnittlauch"
+      ]
+    },
+    {
+      "name": "Buffalo-Sauce",
+      "kcal": 20,
+      "eiweiss": 1,
+      "kh": 1,
+      "fett": 0.5,
+      "alias": []
+    },
+    {
+      "name": "Milde Tomatensalsa",
+      "kcal": 27,
+      "eiweiss": 1.5,
+      "kh": 3.8,
+      "fett": 0.5,
+      "alias": [
+        "tomatensalsa",
+        "milde salsa",
+        "tomatensalsa mild"
+      ]
+    },
+    {
+      "name": "More Protein Milkshake Style Chocolate Drink",
+      "kcal": 370,
+      "eiweiss": 76,
+      "kh": 5.7,
+      "fett": 4.4,
+      "alias": [
+        "milkshake style chocolate drink",
+        "milkshake style chocolate"
       ]
     }
   ]
